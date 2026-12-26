@@ -131,7 +131,7 @@ export const ar: Record<string, string> = {
   'home.onTrack': 'على المسار',
   'home.simplePricing': 'أسعار بسيطة',
   'home.onePlanEverythingIncluded': 'خطة واحدة، كل شيء مشمول',
-  'home.noHiddenFees': 'بدون رسوم خفية. بدون مفاجآت. فقط مختبرون موثوقون ووصول للإنتاج.',
+  'home.noHiddenFees': 'بدون رسوم خفية. بدون مفاجآت. مختبرون موثوقون للاختبار المغلق. Google تقرر الوصول للإنتاج.',
   'home.androidPlan': 'خطة أندرويد',
   'home.perApp': '/تطبيق',
   'home.productionAccessGuaranteed': 'سياسة استرداد إذا لم تُقدَّم تغطية الاختبار',
@@ -147,7 +147,7 @@ export const ar: Record<string, string> = {
   'home.trustedByDevelopers': 'ثقة المطورين',
   'home.helpedDevelopers': 'نساعد مطوّري Android على إكمال الاختبار المغلق في Google Play حتى يتمكنوا من طلب الوصول للإنتاج.',
   'home.seeMoreReviews': 'عرض المزيد من المراجعات',
-  'home.rating': '4.6/5 Trustpilot',
+  'home.rating': '4.3/5 Trustpilot',
   'home.availableNow': 'متاح الآن',
   'home.readyForAccess': 'هل أنت مستعد للوصول للإنتاج؟',
   'home.joinThousands': 'انضم إلى آلاف المطورين الذين نشروا تطبيقاتهم بنجاح على Google Play.',
@@ -213,7 +213,7 @@ export const ar: Record<string, string> = {
   'homeTrust.stripeSecure': 'دفع آمن عبر Stripe',
   'homeTrust.developers': '15 مختبراً / 16 يوماً',
   'homeTrust.guarantee': 'تطبق سياسة الاسترداد',
-  'homeTrust.rating': '4.6★ على Trustpilot',
+  'homeTrust.rating': '4.3★ على Trustpilot',
 
   'homeFaq.badge': 'الأسئلة الشائعة',
   'homeFaq.title': 'أسئلة شائعة قبل البدء',
@@ -284,10 +284,10 @@ export const ar: Record<string, string> = {
 'seoLanding.badge': 'دليل Google Play',
   'seoLanding.faqTitle': 'الأسئلة الشائعة',
   'seoLanding.relatedTitle': 'أدلة ذات صلة',
-  'seoLanding.ctaTitle': 'احصل على 12 مختبراً حقيقياً في ~ساعة واحدة',
+  'seoLanding.ctaTitle': 'احصل على 15 مختبراً حقيقياً في ~ساعة واحدة',
   'seoLanding.ctaSubtitle': '$15 دفعة واحدة · 12+ مختبر / 14 يوماً لدى Google · تطبق سياسة الاسترداد',
   'seoLanding.bullet1': 'مختبرون Android حقيقيون',
-  'seoLanding.bullet2': 'الامتثال لـ 14 يوماً',
+  'seoLanding.bullet2': 'تغطية 16 يوماً لمتطلب Google البالغ 14 يوماً',
   'seoLanding.bullet3': 'دفع آمن عبر Stripe',
   'seoLanding.bullet4': '15 مختبراً / $15',
 
@@ -1164,7 +1164,7 @@ export const ar: Record<string, string> = {
   'login.trustPrivacy': 'حماية الخصوصية',
   'login.trustStripe': 'مدفوعات آمنة عبر Stripe',
   'login.joinDevelopers': 'انضم إلى المطوّرين الذين يثقون بـ Fast Testers',
-  'login.rating': 'تقييم 4.6/5 Trustpilot',
+  'login.rating': 'تقييم 4.3/5 Trustpilot',
 
   // ═══════════════════════════════════════════════════════════════════════
   // SIGNUP PAGE — Trust Signals & Guarantee
@@ -1175,7 +1175,7 @@ export const ar: Record<string, string> = {
   'signup.trustNoCard': 'لا حاجة لبطاقة ائتمان',
   'signup.trustEncryption': 'تشفير 256 بت',
   'signup.joinDevelopers': 'انضم إلى المطوّرين الذين يستخدمون Fast Testers',
-  'signup.rating': 'تقييم 4.6/5 Trustpilot',
+  'signup.rating': 'تقييم 4.3/5 Trustpilot',
   'signup.guarantee': 'سياسة الاسترداد إذا لم تُغطَّ فترة الاختبار المغلق — Google يقرر الموافقة',
 
   // ═══════════════════════════════════════════════════════════════════════

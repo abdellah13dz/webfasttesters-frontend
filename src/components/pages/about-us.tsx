@@ -31,7 +31,7 @@ import { AnimatedSection } from '@/components/animated-section';
 
 const stats = [
   { labelKey: 'aboutUs.appsPublished', value: '15 testers', icon: Smartphone },
-  { labelKey: 'aboutUs.starRating', value: '4.6', icon: Star },
+  { labelKey: 'aboutUs.starRating', value: '4.3', icon: Star },
   { labelKey: 'aboutUs.downloads', value: '16 days', icon: Download },
 ];
 

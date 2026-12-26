@@ -350,6 +350,8 @@ export default function BlogArticlePage({
               </div>
             ) : null}
 
+            <SubmitAppTestingCta variant="banner" className="mb-8" />
+
             <div itemProp="articleBody">
               {isHtmlArticleContent(article.content) ? (
                 <ArticleHtmlBody html={article.content} variant="surface" />

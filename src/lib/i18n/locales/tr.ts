@@ -130,7 +130,7 @@ export const tr: Record<string, string> = {
   'home.onTrack': 'Yolda',
   'home.simplePricing': 'Basit Fiyatlandırma',
   'home.onePlanEverythingIncluded': 'Tek Plan, Her Şey Dahil',
-  'home.noHiddenFees': 'Gizli ücret yok. Sürpriz yok. Sadece güvenilir testçiler ve üretim erişimi.',
+  'home.noHiddenFees': 'Gizli ücret yok. Sürpriz yok. Kapalı test için güvenilir testçiler. Üretim erişimine Google karar verir.',
   'home.androidPlan': 'Android Planı',
   'home.perApp': '/uygulama',
   'home.productionAccessGuaranteed': 'Test kapsamı sağlanmazsa iade politikası',
@@ -146,7 +146,7 @@ export const tr: Record<string, string> = {
   'home.trustedByDevelopers': 'Geliştiricilerin Güveni',
   'home.helpedDevelopers': 'Android geliştiricilerinin Google Play kapalı testini tamamlayıp üretim erişimi için başvurmasına yardımcı oluyoruz.',
   'home.seeMoreReviews': 'Daha Fazla İnceleme Gör',
-  'home.rating': '4.6/5 Trustpilot',
+  'home.rating': '4.3/5 Trustpilot',
   'home.availableNow': 'Şimdi Kullanılabilir',
   'home.readyForAccess': 'Üretim Erişimi Almaya Hazır mısınız?',
   'home.joinThousands': 'Uygulamalarını Google Play\'de başarıyla yayınlayan binlerce geliştiriciye katılın.',
@@ -212,7 +212,7 @@ export const tr: Record<string, string> = {
   'homeTrust.stripeSecure': 'Stripe Güvenli Ödeme',
   'homeTrust.developers': '15 testçi / 16 gün',
   'homeTrust.guarantee': 'İade politikası geçerlidir',
-  'homeTrust.rating': 'Trustpilot’ta 4.6★',
+  'homeTrust.rating': 'Trustpilot’ta 4.3★',
 
   'homeFaq.badge': 'SSS',
   'homeFaq.title': 'Başlamadan Önce Sık Sorulan Sorular',
@@ -283,10 +283,10 @@ export const tr: Record<string, string> = {
 'seoLanding.badge': 'Google Play Rehberi',
   'seoLanding.faqTitle': 'Sık Sorulan Sorular',
   'seoLanding.relatedTitle': 'İlgili Rehberler',
-  'seoLanding.ctaTitle': '~1 Saatte 12 Gerçek Testçi Edinin',
+  'seoLanding.ctaTitle': '~1 Saatte 15 Gerçek Testçi Edinin',
   'seoLanding.ctaSubtitle': 'Tek seferlik $15 · Google 12+ / 14 gün · İade politikası geçerlidir',
   'seoLanding.bullet1': 'Gerçek Android testçileri',
-  'seoLanding.bullet2': '14 günlük uyumluluk',
+  'seoLanding.bullet2': 'Google’ın 14 gününü kapsayan 16 gün',
   'seoLanding.bullet3': 'Stripe güvenli ödeme',
   'seoLanding.bullet4': '15 testçi / $15',
 
@@ -1159,7 +1159,7 @@ export const tr: Record<string, string> = {
   'login.trustPrivacy': 'Gizlilik korunuyor',
   'login.trustStripe': 'Stripe güvenli ödemeler',
   'login.joinDevelopers': 'Fast Testers’a güvenen geliştiricilere katılın',
-  'login.rating': '4.6/5 Trustpilot',
+  'login.rating': '4.3/5 Trustpilot',
 
   // ═══════════════════════════════════════════════════════════════════════
   // SIGNUP PAGE - Trust Signals & Guarantee
@@ -1170,7 +1170,7 @@ export const tr: Record<string, string> = {
   'signup.trustNoCard': 'Kredi kartı gerekmez',
   'signup.trustEncryption': '256-bit şifreleme',
   'signup.joinDevelopers': 'Fast Testers kullanan geliştiricilere katılın',
-  'signup.rating': '4.6/5 Trustpilot',
+  'signup.rating': '4.3/5 Trustpilot',
   'signup.guarantee': 'Kapalı test kapsamı karşılanmazsa iade politikası — onaya Google karar verir',
 
   // ═══════════════════════════════════════════════════════════════════════

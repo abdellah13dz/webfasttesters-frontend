@@ -111,22 +111,8 @@ export function appendUtmToUrl(url: string): string {
   }
 
   const utm = getStoredUtm();
-  const isAppHost = parsed.hostname === 'app.fasttesters.com';
-
-  if (
-    isAppHost &&
-    !utm.utm_source &&
-    !parsed.searchParams.get('utm_source')
-  ) {
-    parsed.searchParams.set('utm_source', 'website');
-    parsed.searchParams.set('utm_medium', 'cta');
-    parsed.searchParams.set('utm_campaign', 'site_to_app');
-    if (!parsed.searchParams.get('utm_content')) {
-      const page = window.location.pathname.replace(/^\//, '') || 'home';
-      parsed.searchParams.set('utm_content', page);
-    }
-  }
-
+  // Only forward real campaign UTMs. Never add default UTMs to our own links:
+  // GA4 would treat them as a new source and overwrite e.g. google / organic.
   for (const [key, value] of Object.entries(utm)) {
     if (value && !parsed.searchParams.has(key)) {
       parsed.searchParams.set(key, value);

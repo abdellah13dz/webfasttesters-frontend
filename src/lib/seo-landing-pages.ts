@@ -31,7 +31,7 @@ Fast Testers assigns **15 real Android testers for 16 days** for a **one-time $1
 [Start Closed Testing →](https://app.fasttesters.com/)
 `;
 
-const DEFAULT_LAST_REVIEWED = '2026-08-04';
+const DEFAULT_LAST_REVIEWED = '2026-12-26';
 
 function withAiDefaults(
   config: Omit<SeoLandingPageConfig, 'keyTakeaways' | 'lastReviewed'> & {
@@ -59,9 +59,9 @@ function section(heading: string, body: string) {
 export const SEO_LANDING_PAGES: Record<string, SeoLandingPageConfig> = {
   'google-play-12-testers': {
     slug: 'google-play-12-testers',
-    title: 'Google Play 12 Testers Requirement — Complete Guide | Fast Testers',
+    title: 'Google Play 12 Testers for 14 Days (2026 Guide)',
     metaDescription:
-      'Google Play requires 12 testers for 14 days before production access. Learn the exact requirement, how to meet it, and how Fast Testers assigns real testers in ~1 hour.',
+      'Google Play requires 12 testers for 14 consecutive days before production access. Fast Testers assigns 15 testers for 16 days for $15 in about 1 hour.',
     keywords: ['google play 12 testers', '12 testers requirement', 'play store testers'],
     h1: 'Google Play 12 Testers Requirement: Complete 2026 Guide',
     intro:
@@ -149,9 +149,9 @@ That buffer is not a different Google policy. After the cycle, **you** apply for
 
   'google-play-14-day-testing': {
     slug: 'google-play-14-day-testing',
-    title: 'Google Play 14 Day Testing Requirement — Full Guide | Fast Testers',
+    title: 'Google Play 14-Day Closed Testing Requirement',
     metaDescription:
-      'Understand Google Play\'s mandatory 14-day closed testing period: timeline, rules, monitoring, and how to complete it with 12+ real testers fast.',
+      'Google Play’s 14 consecutive days of closed testing, how the clock starts, and how 15 testers for 16 days covers the rule.',
     keywords: ['google play 14 day testing', '14 day closed testing', 'play store testing period'],
     h1: 'Google Play 14-Day Testing Requirement Explained',
     intro:
@@ -269,9 +269,9 @@ Switching account types is not trivial. Most indie developers stay on personal a
 
   'google-play-testing-service': {
     slug: 'google-play-testing-service',
-    title: 'Google Play Testing Service — Professional Closed Testing | Fast Testers',
+    title: 'Google Play Testing Service: 15 Testers for $15',
     metaDescription:
-      'Professional Google Play testing service: 15 real Android testers for 16 days for $15, covering Google’s 12 testers / 14 consecutive days. Google decides production access.',
+      'Professional Google Play closed-testing service: 15 real Android testers for 16 days for $15, covering Google’s 12 testers / 14 consecutive days. Google decides production access.',
     keywords: ['google play testing service', 'professional app testers', 'closed testing service'],
     h1: 'Google Play Testing Service for Android Developers',
     intro:
@@ -297,7 +297,7 @@ No subscription. No hidden fees. One payment per app.`),
 - Developers rejected for insufficient testing
 - Non-English markets needing reliable testers
 
-Rated **4.6★ on Trustpilot**. Google decides production access; refund terms are on the refund policy page.`),
+Rated **4.3★ on Trustpilot** from 9 reviews. Google decides production access; refund terms are on the refund policy page.`),
       section('How we differ from freelancers and Fiverr gigs', `
 Many marketplace gigs offer "10 installs" via unreliable methods. Fast Testers testers:
 

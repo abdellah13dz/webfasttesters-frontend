@@ -1,0 +1,127 @@
+/**
+ * Duplicate / near-duplicate blog URLs 301 to one canonical URL per intent.
+ * Production-access requirement clones go to the money landing.
+ * 12-testers / 14-days clones go to the Search Console winner article.
+ */
+export const BLOG_CANONICAL_REDIRECTS: Record<string, string> = {
+  // 12 testers / 14 days cluster → winning article
+  'google-play-12-testers-14-days-production-access':
+    '/blog/google-play-12-testers-14-days-requirement',
+  'google-play-12-testers-14-days-requirement-revised':
+    '/blog/google-play-12-testers-14-days-requirement',
+  'google-play-12-testers-14-days-requirement-revised-8066':
+    '/blog/google-play-12-testers-14-days-requirement',
+  'google-play-12-testers-14-days-requirement-revised-5602':
+    '/blog/google-play-12-testers-14-days-requirement',
+  'google-play-s-12-testers-14-days-requirement-how-new-personal-accounts-unlock-production-access':
+    '/blog/google-play-12-testers-14-days-requirement',
+  'google-play-s-12-testers-14-days-requirement-how-personal-accounts-qualify-for-production-access':
+    '/blog/google-play-12-testers-14-days-requirement',
+  'google-play-s-12-testers-14-days-requirement-how-personal-developer-accounts-can-qualify-for-production-access':
+    '/blog/google-play-12-testers-14-days-requirement',
+  'google-play-s-12-testers-14-days-requirement-what-new-personal-developer-accounts-must-do-before-production':
+    '/blog/google-play-12-testers-14-days-requirement',
+  'google-play-s-12-testers-14-days-rule-how-new-personal-accounts-qualify-for-production-access':
+    '/blog/google-play-12-testers-14-days-requirement',
+  'google-play-testing-requirements-12-testers-14-days-policy':
+    '/blog/google-play-12-testers-14-days-requirement',
+
+  // Closed-testing requirements cluster → mandatory-gate winner
+  'google-play-closed-testing-requirements-new-personal-accounts':
+    '/blog/google-play-closed-testing-requirements-the-mandatory-gate-before-production-for-new-personal-accounts',
+  'google-play-closed-testing-requirements-new-personal-accounts-revised':
+    '/blog/google-play-closed-testing-requirements-the-mandatory-gate-before-production-for-new-personal-accounts',
+  'google-play-closed-testing-requirements-new-personal-accounts-revised-3380':
+    '/blog/google-play-closed-testing-requirements-the-mandatory-gate-before-production-for-new-personal-accounts',
+  'google-play-closed-testing-requirements-revised':
+    '/blog/google-play-closed-testing-requirements-the-mandatory-gate-before-production-for-new-personal-accounts',
+
+  // Closed-testing setup clone → closed-testing guide
+  'google-play-closed-testing-a-complete-setup-guide-for-developers':
+    '/blog/google-play-closed-testing',
+  'google-play-closed-testing-the-complete-setup-and-compliance-guide-for-new-developer-accounts':
+    '/blog/google-play-closed-testing',
+
+  // Production-access requirement clones → money landing
+  'google-play-production-access-requirements-12-tester-guide':
+    '/google-play-production-access-12-testers',
+  'google-play-production-access-requirements-12-testers-14-days':
+    '/google-play-production-access-12-testers',
+  'google-play-production-access-requirements-12-testers-14-days-revised':
+    '/google-play-production-access-12-testers',
+  'google-play-production-access-requirements-a-guide-for-new-personal-accounts':
+    '/google-play-production-access-12-testers',
+  'google-play-production-access-requirements-for-personal-accounts-the-12-testers-14-days-rule':
+    '/google-play-production-access-12-testers',
+  'google-play-production-access-requirements-mandatory-testing-policy-for-personal-accounts':
+    '/google-play-production-access-12-testers',
+  'google-play-production-access-requirements-mandatory-testing-workflow-for-personal-accounts':
+    '/google-play-production-access-12-testers',
+  'google-play-production-access-requirements-new-accounts':
+    '/google-play-production-access-12-testers',
+  'google-play-production-access-requirements-new-developer-accounts':
+    '/google-play-production-access-12-testers',
+  'google-play-production-access-requirements-personal-accounts':
+    '/google-play-production-access-12-testers',
+  'google-play-production-access-requirements-personal-accounts-revised':
+    '/google-play-production-access-12-testers',
+  'google-play-production-access-requirements-personal-accounts-revised-1755':
+    '/google-play-production-access-12-testers',
+  'google-play-production-access-requirements-personal-accounts-revised-5939':
+    '/google-play-production-access-12-testers',
+  'google-play-production-access-requirements-personal-accounts-revised-7840':
+    '/google-play-production-access-12-testers',
+  'google-play-production-access-requirements-personal-accounts-revised-8047':
+    '/google-play-production-access-12-testers',
+  'google-play-production-access-requirements-personal-developer-guide':
+    '/google-play-production-access-12-testers',
+  'google-play-production-access-requirements-personal-developers':
+    '/google-play-production-access-12-testers',
+  'google-play-production-access-requirements-the-12-testers-14-days-policy':
+    '/google-play-production-access-12-testers',
+  'google-play-production-access-requirements-the-12-testers-and-14-day-rule':
+    '/google-play-production-access-12-testers',
+  'google-play-production-access-requirements-the-12-testers-and-14-days-rule':
+    '/google-play-production-access-12-testers',
+  'google-play-production-access-requirements-the-mandatory-12-tester-14-day-compliance-guide':
+    '/google-play-production-access-12-testers',
+  'google-play-production-access-requirements-the-mandatory-12-tester-14-day-compliance-guide-revised':
+    '/google-play-production-access-12-testers',
+  'google-play-production-access-requirements-the-mandatory-12-tester-workflow':
+    '/google-play-production-access-12-testers',
+
+  // Deleted slugs still seen in Search Console / GA4
+  'google-play-production-access-requirements-12-testers-14-days-revised-7666':
+    '/google-play-production-access-12-testers',
+  'google-play-production-access-requirements-12-testers-14-days-revised-7973':
+    '/google-play-production-access-12-testers',
+  'google-play-production-access-requirements-12-testers-14-days-revised-8148':
+    '/google-play-production-access-12-testers',
+  'google-play-closed-testing-guide-revised': '/blog/google-play-closed-testing',
+  'google-play-closed-testing-guide-revised-4831': '/blog/google-play-closed-testing',
+  'google-play-testing-track': '/blog/google-play-closed-testing',
+  'need-12-testers-google-play-fastest-solution':
+    '/blog/need-12-testers-for-google-play-fastest-solution',
+  'how-to-get-12-testers-for-google-play':
+    '/blog/need-12-testers-for-google-play-fastest-solution',
+  'android-service-testing-servicetestrule-revised':
+    '/blog/android-service-testing-servicetestrule',
+  'google-play-beta-testing-recruitment-device-coverage':
+    '/blog/google-play-beta-testing-structured-tester-recruitment-device-coverage',
+};
+
+export const BLOG_CANONICAL_REDIRECT_SLUGS = new Set(
+  Object.keys(BLOG_CANONICAL_REDIRECTS)
+);
+
+export function getBlogCanonicalRedirect(slug: string): string | undefined {
+  return BLOG_CANONICAL_REDIRECTS[slug];
+}
+
+export function blogCanonicalNextRedirects() {
+  return Object.entries(BLOG_CANONICAL_REDIRECTS).map(([slug, destination]) => ({
+    source: `/blog/${slug}`,
+    destination,
+    permanent: true as const,
+  }));
+}

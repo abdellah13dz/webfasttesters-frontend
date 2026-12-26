@@ -130,7 +130,7 @@ export const es: Record<string, string> = {
   'home.onTrack': 'En camino',
   'home.simplePricing': 'Precios simples',
   'home.onePlanEverythingIncluded': 'Un plan, todo incluido',
-  'home.noHiddenFees': 'Sin tarifas ocultas. Sin sorpresas. Solo testers confiables y acceso a producción.',
+  'home.noHiddenFees': 'Sin tarifas ocultas. Sin sorpresas. Testers confiables para closed testing. Google decide el acceso a producción.',
   'home.androidPlan': 'Plan Android',
   'home.perApp': '/app',
   'home.productionAccessGuaranteed': 'Política de reembolso si no se entrega la cobertura de pruebas',
@@ -146,7 +146,7 @@ export const es: Record<string, string> = {
   'home.trustedByDevelopers': 'Confianza de desarrolladores',
   'home.helpedDevelopers': 'Ayudamos a desarrolladores Android a completar las pruebas cerradas de Google Play para que puedan solicitar acceso a producción.',
   'home.seeMoreReviews': 'Ver más reseñas',
-  'home.rating': '4.6/5 Trustpilot',
+  'home.rating': '4.3/5 Trustpilot',
   'home.availableNow': 'Disponible ahora',
   'home.readyForAccess': '¿Listo para obtener acceso a producción?',
   'home.joinThousands': 'Únete a miles de desarrolladores que han publicado exitosamente sus apps en Google Play.',
@@ -212,7 +212,7 @@ export const es: Record<string, string> = {
   'homeTrust.stripeSecure': 'Pago seguro con Stripe',
   'homeTrust.developers': '15 testers / 16 días',
   'homeTrust.guarantee': 'Aplica la política de reembolso',
-  'homeTrust.rating': '4.6★ en Trustpilot',
+  'homeTrust.rating': '4.3★ en Trustpilot',
 
   'homeFaq.badge': 'Preguntas frecuentes',
   'homeFaq.title': 'Preguntas comunes antes de empezar',
@@ -283,10 +283,10 @@ export const es: Record<string, string> = {
 'seoLanding.badge': 'Guía de Google Play',
   'seoLanding.faqTitle': 'Preguntas frecuentes',
   'seoLanding.relatedTitle': 'Guías relacionadas',
-  'seoLanding.ctaTitle': 'Obtén 12 testers reales en ~1 hora',
+  'seoLanding.ctaTitle': 'Obtén 15 testers reales en ~1 hora',
   'seoLanding.ctaSubtitle': '$15 único · 12+ testers / 14 días de Google · Aplica la política de reembolso',
   'seoLanding.bullet1': 'Testers Android reales',
-  'seoLanding.bullet2': 'Cumplimiento de 14 días',
+  'seoLanding.bullet2': '16 días que cubren los 14 de Google',
   'seoLanding.bullet3': 'Pago seguro con Stripe',
   'seoLanding.bullet4': '15 testers / $15',
 
@@ -1159,7 +1159,7 @@ export const es: Record<string, string> = {
   'login.trustPrivacy': 'Privacidad protegida',
   'login.trustStripe': 'Pagos seguros con Stripe',
   'login.joinDevelopers': 'Únete a desarrolladores que confían en Fast Testers',
-  'login.rating': '4.6/5 Trustpilot',
+  'login.rating': '4.3/5 Trustpilot',
 
   // ═══════════════════════════════════════════════════════════════════════
   // SIGNUP PAGE — Trust signals & guarantee
@@ -1170,7 +1170,7 @@ export const es: Record<string, string> = {
   'signup.trustNoCard': 'No se requiere tarjeta de crédito',
   'signup.trustEncryption': 'Cifrado de 256 bits',
   'signup.joinDevelopers': 'Únete a desarrolladores que usan Fast Testers',
-  'signup.rating': '4.6/5 Trustpilot',
+  'signup.rating': '4.3/5 Trustpilot',
   'signup.guarantee': 'Política de reembolso si no se cubre el testing cerrado — Google decide la aprobación',
 
   // ═══════════════════════════════════════════════════════════════════════

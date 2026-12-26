@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import BlogArticlePage from '@/components/pages/blog-article';
 import { JsonLdForPath } from '@/components/site-json-ld';
+import { getBlogCanonicalRedirect } from '@/lib/blog-canonical-redirects';
 import {
   blogArticleKeywords,
   fetchArticleBySlug,
@@ -17,6 +18,10 @@ export const revalidate = 3600;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
+  const canonical = getBlogCanonicalRedirect(slug);
+  if (canonical) {
+    permanentRedirect(canonical);
+  }
   const article = await fetchArticleBySlug(slug);
 
   if (!article) {
@@ -32,6 +37,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogSlugPage({ params }: Props) {
   const { slug } = await params;
+  const canonical = getBlogCanonicalRedirect(slug);
+  if (canonical) {
+    permanentRedirect(canonical);
+  }
   const article = await fetchArticleBySlug(slug);
 
   if (!article) {

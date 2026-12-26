@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { blogCanonicalNextRedirects } from "./src/lib/blog-canonical-redirects";
 
 const API_BASE = (
   process.env.NEXT_PUBLIC_API_URL || "https://webapi.fasttesters.com"
@@ -221,6 +222,7 @@ const nextConfig: NextConfig = {
         destination: "/google-play-12-testers",
         permanent: true,
       },
+      ...blogCanonicalNextRedirects(),
     ];
   },
 };

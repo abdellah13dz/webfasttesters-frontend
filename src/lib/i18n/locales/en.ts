@@ -141,7 +141,7 @@ export const en: Record<string, string> = {
   'home.onTrack': 'On Track',
   'home.simplePricing': 'Simple Pricing',
   'home.onePlanEverythingIncluded': 'One Plan, Everything Included',
-  'home.noHiddenFees': 'No hidden fees. No surprises. Just reliable testers and production access.',
+  'home.noHiddenFees': 'No hidden fees. No surprises. Reliable testers for closed testing. Google decides production access.',
   'home.androidPlan': 'Android Plan',
   'home.perApp': '/app',
   'home.productionAccessGuaranteed': 'Refund policy if testing coverage is not delivered',
@@ -157,7 +157,7 @@ export const en: Record<string, string> = {
   'home.trustedByDevelopers': 'Trusted by Developers',
   'home.helpedDevelopers': 'We help Android developers complete Google Play closed testing so they can apply for production access.',
   'home.seeMoreReviews': 'See More Reviews',
-  'home.rating': '4.6/5 Trustpilot',
+  'home.rating': '4.3/5 Trustpilot',
   'home.availableNow': 'Available Now',
   'home.readyForAccess': 'Ready to Get Production Access?',
   'home.joinThousands': 'Android developers use Fast Testers to complete Google Play closed testing.',
@@ -232,7 +232,7 @@ export const en: Record<string, string> = {
   'homeTrust.stripeSecure': 'Stripe Secure Checkout',
   'homeTrust.developers': '15 testers / 16 days',
   'homeTrust.guarantee': 'Refund policy applies',
-  'homeTrust.rating': '4.6★ on Trustpilot',
+  'homeTrust.rating': '4.3★ on Trustpilot',
 
   // Home FAQ
   'homeFaq.badge': 'FAQ',
@@ -308,7 +308,7 @@ export const en: Record<string, string> = {
   'seoLanding.ctaTitle': 'Get 15 Real Testers in ~1 Hour',
   'seoLanding.ctaSubtitle': 'One-time $15 · Meets Google’s 12+ for 14 days · Refund policy applies',
   'seoLanding.bullet1': 'Real Android testers',
-  'seoLanding.bullet2': '14-day compliance',
+  'seoLanding.bullet2': '16-day coverage of Google’s 14 days',
   'seoLanding.bullet3': 'Stripe secure checkout',
   'seoLanding.bullet4': '15 testers / $15',
 
@@ -347,7 +347,7 @@ export const en: Record<string, string> = {
 
   // Full interactive dashboard demo (app.fasttesters.com/demo)
   'fullDemo.badge': 'Full Dashboard Demo',
-  'fullDemo.title': 'Try the Complete Close Testing Dashboard',
+  'fullDemo.title': 'Try the Complete Closed Testing Dashboard',
   'fullDemo.subtitle':
     'Open our full-screen interactive demo — the same dashboard layout you get after submitting your app. Explore progress, testers, reports, and instructions with no sign-up.',
   'fullDemo.note':
@@ -611,7 +611,7 @@ export const en: Record<string, string> = {
   'faq.q1': 'What is 12 testers for 14 days policy by Google Play?',
   'faq.a1': 'Google Play\'s policy requires at least 12 real users testing your app for 14 consecutive days before you can publish to production. This policy applies to personal accounts created after November 13, 2023. The testers must be real people who actively engage with your app — not bots or fake accounts. This is where Fast Testers comes in, providing real, professional testers who genuinely use and test your app.',
   'faq.q2': 'How does Fast Testers work?',
-  'faq.a2': 'The process is simple: Pay $15, submit your Google Play closed testing link, and 15 quality testers are assigned instantly. They test your app for 14 days, then you can apply for production access. We handle all the coordination — you just share your testing link and we take care of the rest.',
+  'faq.a2': 'The process is simple: Pay $15, submit your Google Play closed testing link, and 15 quality testers are assigned instantly. They test your app for 16 days, covering Google’s 14 consecutive days, then you can apply for production access. We handle all the coordination — you just share your testing link and we take care of the rest.',
   'faq.q3': 'What\'s the difference between free and paid testing?',
   'faq.a3': 'Free testing: You can try to find testers on your own through forums and social media groups. This can take longer and has no guarantee. Our Google Play Closed Testing service ($15): 15 quality testers assigned instantly. Google decides production access; refund terms are on the refund policy page.',
   'faq.q4': 'What if my app gets rejected?',
@@ -857,7 +857,7 @@ export const en: Record<string, string> = {
   'login.trustPrivacy': 'Privacy protected',
   'login.trustStripe': 'Stripe secure payments',
   'login.joinDevelopers': 'Join developers who trust Fast Testers',
-  'login.rating': '4.6/5 Trustpilot',
+  'login.rating': '4.3/5 Trustpilot',
 
   // ═══════════════════════════════════════════════════════════════════════
   // SIGNUP PAGE
@@ -893,7 +893,7 @@ export const en: Record<string, string> = {
   'signup.trustNoCard': 'No credit card required',
   'signup.trustEncryption': '256-bit encryption',
   'signup.joinDevelopers': 'Join developers who use Fast Testers',
-  'signup.rating': '4.6/5 Trustpilot',
+  'signup.rating': '4.3/5 Trustpilot',
   'signup.guarantee': 'Refund policy if closed-testing coverage is not met — Google decides approval',
 
   // ═══════════════════════════════════════════════════════════════════════

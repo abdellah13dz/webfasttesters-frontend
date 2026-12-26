@@ -213,10 +213,9 @@ export const pageSeoConfig: Record<string, PageSeo> = {
   },
 
   '/blog/google-play-12-testers-policy': {
-    title:
-      'Google Play 12-Testers Policy Explained - Fast Testers | Complete Guide',
+    title: 'Google Play 12 Testers Policy: The 14-Day Rule',
     description:
-      'Everything you need to know about Google Play 12-tester policy: requirements, timelines, exemptions, and how to meet the standard quickly.',
+      'The Google Play 12 testers policy for new personal accounts: 14 consecutive days of closed testing before you can request production access.',
     keywords: mergeKeywords('google play 12 testers policy', '12 tester requirement explained'),
     ogImage: '/images/blog/blog-12-testers.png',
     type: 'article',
@@ -233,20 +232,18 @@ export const pageSeoConfig: Record<string, PageSeo> = {
   },
 
   '/blog/google-play-closed-testing': {
-    title:
-      'Google Play Closed Testing - Fast Testers | Complete Closed Testing Guide',
+    title: 'Google Play Closed Testing: 12 Testers, 14 Days',
     description:
-      'Master Google Play closed testing with our complete guide. Learn requirements, setup steps, tester management, and how to graduate to production access.',
+      'Set up a Google Play closed test with 12 testers for 14 consecutive days, then apply for production. Fast Testers assigns 15 testers for 16 days for $15.',
     keywords: mergeKeywords('closed testing guide', 'play store closed test setup'),
     ogImage: '/images/blog/closed-testing.png',
     type: 'article',
   },
 
   '/blog/app-rejected-google-play': {
-    title:
-      'App Rejected by Google Play? - Fast Testers | Fix Rejections Fast',
+    title: 'App Rejected by Google Play? How to Fix It',
     description:
-      'Your app was rejected by Google Play? Learn common rejection reasons and how Fast Testers helps you fix issues and get approved for production access.',
+      'Common Google Play rejection reasons and the closed-testing fixes that help you reapply. Google decides approval after you meet 12 testers / 14 days.',
     keywords: mergeKeywords('app rejected google play', 'fix app rejection', 'play store rejected'),
     ogImage: '/images/illustrations/app-rejected.png',
     type: 'article',
@@ -263,20 +260,18 @@ export const pageSeoConfig: Record<string, PageSeo> = {
   },
 
   '/blog/publish-app-google-play': {
-    title:
-      'How to Publish an App on Google Play - Fast Testers | Complete Guide',
+    title: 'How to Publish an App on Google Play (2026)',
     description:
-      'Step-by-step guide to publish your Android app on Google Play, including 12-tester requirement, closed testing, and production access walkthrough.',
+      'Publish an Android app on Google Play: account setup, closed testing with 12 testers for 14 days, then production access. Google decides approval.',
     keywords: mergeKeywords('publish app google play', 'play store developer setup'),
     ogImage: '/images/blog/guide-publish.png',
     type: 'article',
   },
 
   '/android-app-testers': {
-    title:
-      'Android App Testers - Fast Testers | Google Play Closed Testing Service',
+    title: 'Hire Android App Testers for Google Play Closed Testing',
     description:
-      'Google Play Closed Testing service with real Android testers assigned instantly. 15 quality testers for $15 — meet the 12-tester, 14-day requirement with production access.',
+      'Hire 15 real Android testers for 16 days for $15. Covers Google’s 12 testers / 14 consecutive days closed-testing rule. Google decides production access.',
     keywords: mergeKeywords('hire android testers', 'real app testers google play'),
     ogImage: '/images/illustrations/app-testing.png',
     type: 'website',
@@ -293,10 +288,9 @@ export const pageSeoConfig: Record<string, PageSeo> = {
   },
 
   '/google-play-production-access-12-testers': {
-    title:
-      'Google Play Production Access with 12 Testers - Fast Testers | Guide',
+    title: 'Google Play Production Access: 12 Testers, 14 Days',
     description:
-      'Achieve Google Play production access by meeting the 12-tester requirement. Our guide covers the exact steps to move from closed testing to production.',
+      'Get Google Play production access after closed testing. Google requires 12 testers for 14 days; Fast Testers provides 15 testers for 16 days for $15.',
     keywords: mergeKeywords(
       'google play production access guide',
       '12 testers production',
@@ -347,18 +341,18 @@ export const pageSeoConfig: Record<string, PageSeo> = {
   },
 
   '/google-play-12-testers': {
-    title: 'Google Play 12 Testers Requirement — Complete Guide | Fast Testers',
+    title: 'Google Play 12 Testers for 14 Days (2026 Guide)',
     description:
-      'Google Play requires 12 testers for 14 days before production access. Learn the exact requirement and how Fast Testers assigns real testers in ~1 hour.',
+      'Google Play requires 12 testers for 14 consecutive days before production access. Fast Testers assigns 15 testers for 16 days for $15 in about 1 hour.',
     keywords: mergeKeywords('google play 12 testers', '12 testers requirement'),
     ogImage: '/images/illustrations/app-testing.png',
     type: 'article',
   },
 
   '/google-play-14-day-testing': {
-    title: 'Google Play 14 Day Testing Requirement — Full Guide | Fast Testers',
+    title: 'Google Play 14-Day Closed Testing Requirement',
     description:
-      'Understand Google Play\'s mandatory 14-day closed testing period and how to complete it with 12+ real testers.',
+      'Google Play’s 14 consecutive days of closed testing, how the clock starts, and how 15 testers for 16 days covers the rule.',
     keywords: mergeKeywords('google play 14 day testing', '14 day closed testing'),
     ogImage: '/images/blog/closed-testing.png',
     type: 'article',
@@ -374,9 +368,9 @@ export const pageSeoConfig: Record<string, PageSeo> = {
   },
 
   '/google-play-testing-service': {
-    title: 'Google Play Testing Service — Professional Closed Testing | Fast Testers',
+    title: 'Google Play Testing Service: 15 Testers for $15',
     description:
-      'Professional Google Play testing service: 15 real Android testers for 16 days for $15. Google decides production access.',
+      'Professional Google Play closed-testing service: 15 real Android testers for 16 days for $15, covering the 12 testers / 14 days rule. Google decides approval.',
     keywords: mergeKeywords('google play testing service', 'professional app testers'),
     ogImage: '/images/illustrations/app-testing.png',
     type: 'website',

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { BLOG_CANONICAL_REDIRECT_SLUGS } from '@/lib/blog-canonical-redirects';
 import { fetchPublishedArticles } from '@/lib/blog';
 import { BRAND_OG_IMAGE_PATH } from '@/lib/brand';
 import { pageSeoConfig } from '@/lib/seo';
@@ -99,7 +100,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const dedupedArticles = articleEntries.filter((entry) => {
     const slug = entry.url.replace(`${baseUrl}/blog/`, '');
-    return !STATIC_BLOG_SLUGS.has(slug);
+    return !STATIC_BLOG_SLUGS.has(slug) && !BLOG_CANONICAL_REDIRECT_SLUGS.has(slug);
   });
 
   return [...staticEntries, ...dedupedArticles];
