@@ -22,7 +22,7 @@ import {
 } from 'lucide-react';
 import { NewsletterSection } from '@/components/newsletter-section';
 import { SubmitAppTestingCta } from '@/components/submit-app-testing-cta';
-import { BlogCoverImage } from '@/components/blog-cover-image';
+import { BlogCoverImage, DeferredBlogCover } from '@/components/blog-cover-image';
 import { BLOG_IMAGE_SIZES } from '@/lib/blog-image';
 
 const categoryLabelMap: Record<string, string> = {
@@ -35,6 +35,9 @@ const categoryLabelMap: Record<string, string> = {
   INTERNATIONAL: 'blog.categoryInternational',
   PUBLISHING: 'blog.categoryPublishing',
 };
+
+/** Cards whose cover is in the initial HTML; later covers load on scroll. */
+const EAGER_COVER_COUNT = 9;
 
 interface BlogPageProps {
   initialArticles?: ApiArticle[];
@@ -256,13 +259,16 @@ export default function BlogPage({ initialArticles = [] }: BlogPageProps) {
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {filteredPosts
               .filter((p) => !(featuredPost && activeCategory === 'ALL' && searchQuery === '' && p.slug === featuredPost.slug))
-              .map((post) => (
-                <Link key={post.slug} href={blogArticlePath(post.slug)} className="block h-full">
+              .map((post, index) => {
+                const Cover = index < EAGER_COVER_COUNT ? BlogCoverImage : DeferredBlogCover;
+                return (
+                // No prefetch: this page links to 200+ articles.
+                <Link key={post.slug} href={blogArticlePath(post.slug)} prefetch={false} className="block h-full">
                 <Card
                   className="group h-full border-border bg-card shadow-sm transition-all hover:border-blue-200 hover:shadow-md flex flex-col overflow-hidden dark:bg-card/50 dark:shadow-none dark:hover:border-blue-500/20 dark:hover:shadow-none"
                 >
                   <div className="relative overflow-hidden aspect-video bg-muted">
-                    <BlogCoverImage
+                    <Cover
                       src={post.image}
                       alt={post.title}
                       sizes={BLOG_IMAGE_SIZES.card}
@@ -304,7 +310,8 @@ export default function BlogPage({ initialArticles = [] }: BlogPageProps) {
                   </CardContent>
                 </Card>
                 </Link>
-              ))}
+                );
+              })}
           </div>
         )}
       </section>

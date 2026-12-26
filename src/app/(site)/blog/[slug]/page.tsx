@@ -16,6 +16,14 @@ type Props = { params: Promise<{ slug: string }> };
 /** ISR: re-fetch articles from API every hour */
 export const revalidate = 3600;
 
+/**
+ * Required for the ISR above to apply: without it Next.js re-renders this route
+ * on every request. Empty list = cache each article on its first visit.
+ */
+export function generateStaticParams(): { slug: string }[] {
+  return [];
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const canonical = getBlogCanonicalRedirect(slug);

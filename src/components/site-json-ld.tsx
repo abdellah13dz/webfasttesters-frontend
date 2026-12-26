@@ -1,4 +1,3 @@
-import { headers } from 'next/headers';
 import {
   getSchemasForPath,
   type BlogListArticle,
@@ -36,44 +35,5 @@ export function JsonLdForPath({ path, article, blogArticles, faq }: JsonLdProps)
         />
       ))}
     </>
-  );
-}
-
-interface SiteJsonLdProps {
-  /** Override pathname when set in a page (e.g. dynamic blog slug metadata). */
-  path?: string;
-  article?: JsonLdProps['article'];
-  blogArticles?: BlogListArticle[];
-  faq?: JsonLdProps['faq'];
-}
-
-/** Layout helper — reads pathname from middleware header when path not passed. */
-export async function SiteJsonLd({
-  path: pathProp,
-  article,
-  blogArticles,
-  faq,
-}: SiteJsonLdProps = {}) {
-  if (pathProp) {
-    return (
-      <JsonLdForPath
-        path={pathProp}
-        article={article}
-        blogArticles={blogArticles}
-        faq={faq}
-      />
-    );
-  }
-
-  const headersList = await headers();
-  const path = headersList.get('x-pathname') ?? '/';
-
-  return (
-    <JsonLdForPath
-      path={path}
-      article={article}
-      blogArticles={blogArticles}
-      faq={faq}
-    />
   );
 }

@@ -26,10 +26,18 @@ export default async function RoutePage() {
     datePublished: article.createdAt,
   }));
 
+  // Only what the list shows; everything passed here is also embedded in the page.
+  const listArticles = articles.map((article) => ({
+    ...article,
+    content: undefined,
+    seoTitle: undefined,
+    seoDescription: undefined,
+  }));
+
   return (
     <>
       <JsonLdForPath path="/blog" blogArticles={blogArticles} />
-      <Page initialArticles={articles} />
+      <Page initialArticles={listArticles} />
     </>
   );
 }

@@ -45,18 +45,19 @@ export async function fetchPublishedArticleSummaries(): Promise<ApiArticle[]> {
   }
 }
 
+/**
+ * Returns null only when the API confirms there is no such published article.
+ * API failures throw: pages are cached, so returning null would store a 404 for a
+ * live article. When a refresh throws, Next.js keeps serving the last good page.
+ */
 export async function fetchArticleBySlug(slug: string): Promise<ApiArticle | null> {
-  try {
-    const res = await fetch(apiUrl(`/api/articles?slug=${encodeURIComponent(slug)}`), {
-      next: { revalidate: BLOG_REVALIDATE_SECONDS },
-    });
-    if (!res.ok) return null;
-    const articles = (await res.json()) as ApiArticle[];
-    const article = articles.find((a) => a.slug === slug && a.status === 'published');
-    return article ?? null;
-  } catch {
-    return null;
-  }
+  const res = await fetch(apiUrl(`/api/articles?slug=${encodeURIComponent(slug)}`), {
+    next: { revalidate: BLOG_REVALIDATE_SECONDS },
+  });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`Articles API returned ${res.status} for "${slug}"`);
+  const articles = (await res.json()) as ApiArticle[];
+  return articles.find((a) => a.slug === slug && a.status === 'published') ?? null;
 }
 
 export interface ApiArticle {
@@ -85,6 +86,8 @@ export function mapApiArticle(article: ApiArticle) {
       year: 'numeric',
       month: 'long',
       day: 'numeric',
+      // Same date on server and in the browser, whatever the visitor's time zone.
+      timeZone: 'UTC',
     }),
     readTime: article.readTime?.trim() || '',
     categories: [article.category?.trim() || 'APP TESTING'],

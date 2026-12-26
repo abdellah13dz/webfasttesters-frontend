@@ -261,6 +261,7 @@ export default function BlogArticlePage({
                       year: 'numeric',
                       month: 'long',
                       day: 'numeric',
+                      timeZone: 'UTC',
                     })}
                   </time>
                 </div>

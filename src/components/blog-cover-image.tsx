@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import {
   BLOG_IMAGE_SIZES,
@@ -116,6 +116,35 @@ export function BlogCoverImage({
       onError={() => setFailed(true)}
     />
   );
+}
+
+/**
+ * Cover that is only added to the page when it is about to scroll into view.
+ * Keeps long lists from putting every image size of every article in the HTML,
+ * where crawlers fetch them all and use up the image quota.
+ */
+export function DeferredBlogCover(props: BlogCoverImageProps) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '600px 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  if (visible) return <BlogCoverImage {...props} />;
+  return <span ref={ref} className="absolute inset-0" aria-hidden="true" />;
 }
 
 /** Full-width static blog hero (local `/images/blog/*.png`). */
