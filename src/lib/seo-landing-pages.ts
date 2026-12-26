@@ -1,3 +1,6 @@
+import type { ArticleDiagram } from '@/lib/article-guides';
+import type { SiteVideoKey } from '@/lib/tutorial-video';
+
 export interface SeoLandingFaq {
   question: string;
   answer: string;
@@ -18,18 +21,16 @@ export interface SeoLandingPageConfig {
   faq: SeoLandingFaq[];
   relatedSlugs: string[];
   ogImage?: string;
+  diagram?: ArticleDiagram;
+  video?: SiteVideoKey;
   /** Override default hero CTA (Start Closed Testing → app). */
   heroCta?: { label: string; href: string };
   heroSecondaryCta?: { label: string; href: string };
 }
 
-const SHARED_CTA = `
-## Ready to Start Closed Testing?
-
-Fast Testers assigns **15 real Android testers for 16 days** for a **one-time $15 payment** (Google’s minimum is 12 testers for 14 consecutive days). Then apply for production access — Google decides approval.
-
-[Start Closed Testing →](https://app.fasttesters.com/)
-`;
+const SIGNUP = 'https://app.fasttesters.com/register?callbackUrl=%2Fdashboard%2Fbilling';
+const RULE_SOURCE =
+  '[Google’s testing requirements for new personal accounts](https://support.google.com/googleplay/android-developer/answer/14151465)';
 
 const DEFAULT_LAST_REVIEWED = '2026-12-26';
 
@@ -45,9 +46,9 @@ function withAiDefaults(
     keyTakeaways: config.keyTakeaways?.length
       ? config.keyTakeaways
       : [
-          'Google Play often requires at least 12 real testers for 14 consecutive days of closed testing before production access (personal accounts after Nov 13, 2023).',
-          'Fast Testers assigns 15 real Android testers for 16 days for a one-time $15 fee, covering Google’s 12 testers / 14 consecutive days requirement.',
-          'Google alone decides production approval; Fast Testers provides managed testing coverage and refund terms on the refund policy page.',
+          'Personal developer accounts created after November 13, 2023 need a closed test with at least 12 testers opted in for 14 days in a row before they can apply for production access.',
+          'Fast Testers provides 15 real Android testers for 16 days for $15 per app, which covers that minimum with some margin.',
+          'Google alone decides whether to grant production access. No testing service can promise it.',
         ],
   };
 }
@@ -65,85 +66,55 @@ export const SEO_LANDING_PAGES: Record<string, SeoLandingPageConfig> = {
     keywords: ['google play 12 testers', '12 testers requirement', 'play store testers'],
     h1: 'Google Play 12 Testers Requirement: Complete 2026 Guide',
     intro:
-      'Personal developer accounts created after November 2023 must run closed testing with at least **12 testers for 14 consecutive days** before Google allows a production access request. This guide explains what counts, what does not, and the fastest compliant path.',
+      'If your personal developer account was created after November 13, 2023, you need a closed test with **at least 12 testers opted in for 14 days in a row** before you can apply for production access. Here is who counts, who does not, and how to find them.',
+    diagram: 'rule-vs-service',
     sections: [
-      section('Why Google requires 12 testers', `
-Google introduced the 12-tester rule to reduce spam and low-quality apps on the Play Store. The requirement applies to **personal developer accounts** that have not yet earned production access. Google tracks whether real users install your app from the **closed testing track** and remain active during the testing window.
+      section('Who needs 12 testers?', `
+The rule applies to **personal developer accounts created after November 13, 2023**. Until you meet it, Production and Pre-registration stay disabled in Play Console.
 
-The rule is not optional. Developers who skip closed testing or use fake installs risk rejection, account flags, or delayed production access. Fast Testers exists specifically to help indie developers meet this requirement without spending weeks recruiting friends, posting on Reddit, or buying unreliable "install" services that Google can detect.`),
-      section('What counts as a valid tester', `
-A valid tester must:
+Google’s page only covers personal accounts. If you have an organization account, check your app’s Dashboard: it lists any testing requirement that applies to you.
 
-- Use a **real Google account** (not emulators or farm accounts)
-- **Install your app from Google Play** via your closed testing opt-in link
-- Remain in the testing track for the **full 14-day period**
-- Actually open and use the app (Google monitors engagement signals)
+Source: ${RULE_SOURCE}.`),
+      section('Who counts as a tester?', `
+A tester counts when they:
 
-Testers who uninstall immediately, never opt in, or join via sideloaded APKs **do not** satisfy the requirement. That is why professional closed testing services use real Android users who understand the Play Console flow.`),
-      section('The 14-day timeline explained', `
-The 14 days must be **consecutive**. If testers drop below 12 at any point, the clock may reset depending on your Play Console status. Plan for **15 testers** to absorb drop-off — Fast Testers assigns 15 for a $15 one-time fee so you maintain buffer above the minimum.
+- have a Google Account or Google Workspace account
+- are on your **closed testing** email list or in your Google Group
+- have accepted the opt-in link
+- have stayed opted in for the last 14 days without a break
 
-Typical timeline:
+These do **not** count: people you invited who never accepted, testers on your internal test, and anyone who left before 14 days.
 
-1. **Day 0** — Publish to closed testing, share opt-in link, testers join
-2. **Days 1–14** — Active testing period; monitor Play Console dashboard
-3. **Day 15+** — Request production access from Play Console
-4. **Review** — Google evaluates app quality, policy compliance, and testing history
+Google can also ask for more testing if your testers barely used the app, so choose people who will actually open it.`),
+      section('How do you find 12 testers yourself?', `
+| Where | Cost | What to expect |
+|---|---|---|
+| Friends, family, colleagues | Free | Easy to ask. You need to remind them to stay opted in |
+| Your own users or mailing list | Free | The most useful feedback, if you already have an audience |
+| Developer communities | Free | You usually test other people’s apps in return |
+| [Fast Testers community](/free-testers) | Free | Developers testing for each other, with no guaranteed number |
+| [Fast Testers service](/google-play-testing-service) | $15 per app | 15 testers for 16 days, usually assigned within about an hour |
 
-Most developers who follow this flow receive production access within days if the app meets policy guidelines.`),
-      section('How to recruit 12 testers yourself', `
-Manual recruitment options include friends and family, developer communities, Discord servers, Reddit (r/AndroidClosedTesting), and beta testing platforms. Each approach has trade-offs:
+If you recruit yourself, invite more than 12. One person leaving on day 13 can cost you another two weeks.`),
+      section('Mistakes that delay production access', `
+- Running an **internal test** and expecting it to count
+- Counting invitations instead of people who opted in
+- Recruiting exactly 12 testers, with no spare
+- Sending an APK file instead of the Google Play opt-in link
+- Pausing the closed test before Google has answered your application`),
+      section('Google’s rule and our service are different numbers', `
+Google requires **12 testers for 14 days**. Fast Testers provides **15 testers for 16 days for $15 per app**.
 
-| Method | Pros | Cons |
-|--------|------|------|
-| Friends & family | Free | Often ghost; may not use app |
-| Reddit / Discord | Large pool | Unreliable; high dropout |
-| Beta platforms | Structured | Slow; may not meet Play rules |
-| Fast Testers | Instant; real installs | One-time $15 fee |
-
-If you choose manual recruitment, create a clear onboarding email, send reminders on days 3, 7, and 12, and verify installs in Play Console → Testing → Closed testing → Testers.`),
-      section('Common mistakes that fail the 12-tester check', `
-- Publishing to **internal testing only** (does not satisfy production requirement)
-- Using **open testing** before closed testing is complete
-- Testers installing from **APK sideload** instead of Play Store link
-- Dropping below 12 testers mid-period due to no follow-up
-- Requesting production access **before** 14 days complete
-- Using incentivized install farms (high ban risk)
-
-Avoid these pitfalls by using Play Console's closed testing track exclusively and verifying tester count daily.`),
-      section('Fast Testers vs doing it yourself', `
-Fast Testers is a **one-time $15 per app** service — no subscription. After payment you submit your closed testing link; **testers are assigned in about one hour**. You receive dashboard tracking and reports. Google decides production access; refund terms are on the refund policy page.
-
-Compare:
-
-- **DIY**: 1–3 weeks recruiting, 40–60% dropout, stress monitoring Play Console
-- **Fast Testers**: ~1 hour to start, 15 real testers for 16 days, $15 one-time
-
-For developers who value speed and certainty, professional closed testing pays for itself in saved time and avoided resubmissions.`),
-      section('Step-by-step: meet the 12-tester rule today', `
-1. Create a **Google Play Developer account** (if you have not already)
-2. Upload your app to the **Closed testing** track (not internal)
-3. Generate the **opt-in URL** from Play Console
-4. Sign up at [app.fasttesters.com](https://app.fasttesters.com/) and pay $15
-5. Submit your opt-in link — testers join within ~1 hour
-6. Wait **14 consecutive days** while monitoring progress
-7. Request **production access** from Play Console
-
-Need help with Play Console setup? See our [Google Play Setup Guide](/google-play-setup-guide) and [Closed Testing Guide](/google-play-closed-testing).`),
-      section('12 testers / 14 days vs Fast Testers 15 / 16', `
-Google’s rule is **12 testers for 14 consecutive days**. Fast Testers is a **separate product**: **15 testers for 16 days for $15**. The extra testers and extra days are a buffer so one dropout or a missed day is less likely to reset Google’s clock.
-
-That buffer is not a different Google policy. After the cycle, **you** apply for production access in Play Console. **Google decides** approval. Refund terms are on the [refund policy](/refund-policy) page.`),
-      section('Ready to Start Closed Testing?', SHARED_CTA),
+The three extra testers and two extra days are a margin, not a Google rule. After the test, you apply for production access yourself and Google decides. If Google declines, our [refund policy](/refund-policy) explains when you can get your money back.`),
     ],
     faq: [
-      { question: 'Does Google strictly enforce 12 testers?', answer: 'Yes for new personal developer accounts. Production access requests are blocked until the closed testing criteria are met.' },
-      { question: 'Why does Fast Testers use 15 testers for 16 days if Google requires 12 for 14?', answer: 'Google’s minimum is 12 testers for 14 consecutive days. Fast Testers assigns 15 testers for 16 days so drop-off and a missed day are less likely to reset the clock. Google still decides production access.' },
-      { question: 'Can I use the same testers for multiple apps?', answer: 'Each app needs its own closed testing track and tester participation. Testers can join multiple tracks but each app requires independent 14-day periods.' },
-      { question: 'What if I only have 10 testers on day 14?', answer: 'You must maintain at least 12 throughout the period. Drop below 12 and you may need to restart the clock.' },
-      { question: 'Are Fast Testers testers real?', answer: 'Yes. Real people, real Android devices, real Play Store installs via your closed testing link.' },
+      { question: 'Is it still 20 testers?', answer: 'No. Google’s current minimum is 12 testers. Older guides and videos may still mention 20.' },
+      { question: 'What happens if I drop below 12 testers?', answer: 'You cannot apply until at least 12 testers are opted in and each has been opted in for the previous 14 days. A new tester has to complete their own 14 days.' },
+      { question: 'Can the same people test more than one of my apps?', answer: 'Yes, but each app needs its own closed test, and testers must opt in to each one.' },
+      { question: 'Why does Fast Testers use 15 testers for 16 days?', answer: 'It gives you a margin. If a tester leaves or joins late, you are less likely to fall below Google’s 12 testers for 14 days.' },
+      { question: 'Are Fast Testers’ testers real people?', answer: 'Yes. They are real people using real Android devices, and they install your app from Google Play through your closed testing link.' },
     ],
-    relatedSlugs: ['google-play-14-day-testing', 'google-play-closed-testing', 'google-play-production-access-12-testers'],
+    relatedSlugs: ['google-play-14-day-testing', 'google-play-personal-developer-account', 'google-play-testing-service', 'free-testers'],
     ogImage: '/images/illustrations/app-testing.png',
   },
 
@@ -155,63 +126,51 @@ That buffer is not a different Google policy. After the cycle, **you** apply for
     keywords: ['google play 14 day testing', '14 day closed testing', 'play store testing period'],
     h1: 'Google Play 14-Day Testing Requirement Explained',
     intro:
-      'Alongside the 12-tester minimum, Google requires **14 consecutive days** of closed testing before personal accounts can request production access. This page covers the full timeline, how Google verifies compliance, and strategies to finish without delays.',
+      'Google counts 14 days **per tester, in a row**. When you apply for production access, at least 12 people must have been opted in to your closed test for the previous 14 days without leaving.',
+    diagram: 'consecutive-days',
     sections: [
-      section('What the 14-day rule means', `
-The testing period starts when your closed testing track has the minimum number of opted-in testers actively enrolled. Google expects continuous testing activity over **14 calendar days** — not business days. Weekends count. Holidays count.
+      section('When do the 14 days start?', `
+They start when a tester **opts in**, not when you create the release or send the invitation. If your twelfth tester joins on day 4, you are waiting on that person’s 14 days.
 
-During this window Google evaluates:
+Allow for two waits first:
 
-- Tester opt-in and install rates
-- Retention on the testing track
-- App stability signals (crashes, ANRs)
-- Policy alignment of your store listing and build
+1. Google has to review your closed testing release.
+2. After your first release, the opt-in link can take several hours to work.`),
+      section('What interrupts the 14 days?', `
+Google’s answer is specific:
 
-The 14-day rule works together with the 12-tester rule. Both must be satisfied.`),
-      section('When does the clock start?', `
-The clock effectively starts once:
+- A tester who leaves before 14 days **does not count**.
+- A tester who leaves and comes back must complete **14 days in a row** again.
 
-1. Your app is published to **closed testing** (review approved)
-2. At least **12 testers** have opted in via your link
-3. Testers have **installed** the app from Play Store
+Other testers are not affected. If you have 15 and one leaves, the remaining 14 keep their days, and you are still above 12.
 
-Play Console shows testing metrics under **Release → Testing → Closed testing**. Check "Testers" and "Installs" tabs daily. Fast Testers dashboard mirrors this progress so you do not need to guess.`),
-      section('Monitoring progress during 14 days', `
-Best practices for the testing period:
+Source: ${RULE_SOURCE}.`),
+      section('What should you do during the test?', `
+| When | What to do |
+|---|---|
+| Before day 1 | Send the opt-in link and confirm at least 12 people accepted |
+| Days 1–3 | Check that testers can install and open the app |
+| Every few days | Check the number of opted-in testers and look at crashes |
+| Midway | Fix problems, release an update, and write down what you changed |
+| Day 14 onward | Confirm the count, then apply from the Dashboard |
 
-- **Day 1**: Confirm 12+ installs; fix any broken opt-in links
-- **Day 3**: Check crash reports in Play Console → Android vitals
-- **Day 7**: Mid-point review; push bugfix release if needed
-- **Day 10**: Remind testers (if self-managed); verify count ≥12
-- **Day 14**: Screenshot metrics; prepare production access request
-- **Day 15**: Submit production access application
+Keep notes as you go. Google asks what feedback you received and what you changed.`),
+      section('Can you make it shorter?', `
+No. Google describes no way to shorten the 14 days. You can only avoid adding to them: have testers ready before your release is approved, and keep a few more than 12.
 
-With Fast Testers, professional testers maintain engagement throughout the period, reducing dropout that resets your timeline.`),
-      section('Can you shorten the 14 days?', `
-**No.** Google does not offer waivers for personal developer accounts. Promotional programs, enterprise accounts, or legacy accounts may have different rules, but new indie developers must complete the full period.
+This is where Fast Testers helps. We usually assign 15 testers within about an hour of receiving a working closed testing link, and they stay for 16 days. The 14 days themselves still apply.`),
+      section('What happens after day 14?', `
+The option to **apply for production** appears on your app’s Dashboard. Google says its review usually takes seven days or less, and sometimes longer. The account owner gets an email with the result.
 
-Attempting to request production access early results in automatic rejection of the request. Plan your launch marketing **after** day 14, not before.`),
-      section('What happens after 14 days?', `
-Once testing is complete:
-
-1. Open Play Console → **Production** → **Apply for production access**
-2. Answer Google's questionnaire about testing
-3. Wait for review (typically 1–7 days)
-4. Upon approval, promote release to production track
-
-If rejected for policy reasons, fix issues and resubmit — your completed testing period still counts.`),
-      section('Pair 14 days with instant tester assignment', `
-The longest part of DIY testing is **waiting for testers to join**. Fast Testers removes that bottleneck: **15 testers assigned in ~1 hour** for $15 one-time. You still wait the mandatory 14 days, but you start the clock immediately instead of losing 1–3 weeks to recruitment.
-
-Related guides: [12 Testers Requirement](/google-play-12-testers) · [Production Access](/google-play-production-access-12-testers) · [Personal Developer Account](/google-play-personal-developer-account)`),
-      section('Ready to Start Closed Testing?', SHARED_CTA),
+Keep your closed test running until you have an answer. If Google asks for more testing, you will need it. See [how to apply for production access](/google-play-production-access-12-testers).`),
     ],
     faq: [
-      { question: 'Do weekends count toward the 14 days?', answer: 'Yes. The period is 14 consecutive calendar days.' },
-      { question: 'Can I pause testing and resume later?', answer: 'No. Continuous closed testing with 12+ testers is required.' },
-      { question: 'What if my app crashes during testing?', answer: 'Fix and upload a new release to the same closed track. Testers should update; the 14-day period continues.' },
+      { question: 'Do weekends and holidays count?', answer: 'Yes. They are 14 calendar days in a row.' },
+      { question: 'Can I update my app during the 14 days?', answer: 'Yes. Release the update on the same closed testing track. Testers stay opted in, and fixing problems gives you something concrete to tell Google.' },
+      { question: 'Does each app need its own 14 days?', answer: 'Yes. Each app needs its own closed test before you can apply for production access for it.' },
+      { question: 'Should I stop the test on day 14?', answer: 'No. At least 12 testers must still be opted in when you apply, so keep it running until Google has answered.' },
     ],
-    relatedSlugs: ['google-play-12-testers', 'google-play-personal-developer-account', 'google-play-testing-service'],
+    relatedSlugs: ['google-play-12-testers', 'google-play-testing-service', 'android-closed-testing', 'google-play-personal-developer-account'],
     ogImage: '/images/blog/closed-testing.png',
   },
 
@@ -223,47 +182,36 @@ Related guides: [12 Testers Requirement](/google-play-12-testers) · [Production
     keywords: ['personal developer account google play', 'play console personal account', 'new developer account testing'],
     h1: 'Google Play Personal Developer Account: Testing Rules & Requirements',
     intro:
-      'If you registered a **personal** Google Play Developer account after November 13, 2023, Google requires closed testing before you can publish to production. Organization accounts follow different rules. This guide focuses on personal accounts — the majority of indie Android developers.',
+      'Personal accounts created after **November 13, 2023** must run a closed test before they can publish to everyone on Google Play. This page helps you check whether that includes you and what to do next.',
+    diagram: 'application',
     sections: [
-      section('Personal vs organization accounts', `
-| Feature | Personal Account | Organization Account |
-|---------|------------------|----------------------|
-| Registration cost | $25 one-time | $25 one-time |
-| 12 tester / 14 day rule | **Yes** (new accounts) | Typically no |
-| D-U-N-S / verification | Not required | May be required |
-| Best for | Indie devs, solo founders | Companies, agencies |
+      section('Does the rule apply to your account?', `
+| Your account | Closed test required first? |
+|---|---|
+| Personal, created after November 13, 2023 | **Yes**: 12 testers for 14 days in a row |
+| Personal, created on or before that date | Not covered by this rule |
+| Organization | Not covered by this rule |
 
-Check your account type in Play Console → **Settings → Developer account**. If you see production access gated behind "Complete testing requirements," you are on the personal testing track.`),
-      section('Why Google tightened personal account rules', `
-Spam apps, malware, and low-effort clones flooded the Play Store. Google responded by forcing new personal developers to prove real user testing before wide release. The policy improves store quality while creating friction for legitimate developers — unless you plan for closed testing from day one.`),
-      section('Complete checklist for personal accounts', `
-1. Pay $25 and verify identity
-2. Create app listing (store assets, privacy policy)
-3. Upload AAB to **Closed testing** track
-4. Complete content rating questionnaire
-5. Recruit **12+ testers** for **14 days**
-6. Apply for **production access**
-7. Promote release to production
+Not sure? Open your app’s **Dashboard** in Play Console. If the requirement applies, it is listed there and Production is disabled.
 
-Missing any step blocks publishing. Fast Testers handles steps 5–6 with guaranteed support.`),
-      section('Production access application tips', `
-When applying for production access, Google asks:
-
-- How many testers participated
-- How long testing ran
-- What feedback you received
-- What changes you made
-
-Keep screenshots from Play Console testing dashboard. Fast Testers provides reports documenting tester activity you can reference.`),
-      section('Upgrade to organization account?', `
-Switching account types is not trivial. Most indie developers stay on personal accounts and complete closed testing once per app. At $15/app with Fast Testers, upgrading account type is rarely cost-effective compared to compliant testing.`),
-      section('Ready to Start Closed Testing?', SHARED_CTA),
+Source: ${RULE_SOURCE}.`),
+      section('What stays locked until you finish?', `
+**Production**, **Pre-registration** and **open testing** are unavailable until you have production access. You can use internal testing straight away and closed testing once your app setup is complete.`),
+      section('What do you need to do?', `
+1. Complete your app setup: store listing, content declarations and pricing.
+2. Create a release on the **Closed testing** track and send it for review.
+3. Get at least **12 testers** to accept the opt-in link.
+4. Keep them opted in for **14 days in a row** and collect feedback.
+5. Apply for production access from the Dashboard.
+6. When Google approves, create your production release.`),
+      section('Should you open an organization account instead?', `
+Only if you really are publishing for an organization. Google verifies organization accounts and asks for business details, including a D-U-N-S number. Choose the type that matches who you are, not the one that seems quicker.`),
     ],
     faq: [
-      { question: 'Do old personal accounts need 12 testers?', answer: 'Accounts created before the policy change may already have production access. New apps on new accounts follow current rules.' },
-      { question: 'Can I publish to internal testing only?', answer: 'Internal testing does not satisfy the production access requirement for new personal accounts.' },
+      { question: 'Do I need 12 testers for every app?', answer: 'Yes. On an affected account, each app needs its own closed test before you apply for its production access.' },
+      { question: 'Is internal testing enough?', answer: 'No. Internal testing is a useful first step, but only a closed test meets the requirement.' },
     ],
-    relatedSlugs: ['google-play-personal-developer-account', 'google-play-12-testers', 'google-play-testing-service'],
+    relatedSlugs: ['google-play-12-testers', 'google-play-14-day-testing', 'google-play-testing-service', 'android-closed-testing'],
     ogImage: '/images/blog/guide-publish.png',
   },
 
@@ -273,49 +221,61 @@ Switching account types is not trivial. Most indie developers stay on personal a
     metaDescription:
       'Professional Google Play closed-testing service: 15 real Android testers for 16 days for $15, covering Google’s 12 testers / 14 consecutive days. Google decides production access.',
     keywords: ['google play testing service', 'professional app testers', 'closed testing service'],
-    h1: 'Google Play Testing Service for Android Developers',
+    h1: 'Google Play Closed Testing Service for Android Developers',
     intro:
-      'Fast Testers is a specialized **Google Play testing service** built for the 12-tester, 14-day closed testing requirement. Unlike generic QA agencies, we focus exclusively on Play Console compliance for indie and small-team developers.',
+      'We add **15 real Android testers** to your closed test for **16 days**, for **$15 per app**. That covers Google’s minimum of 12 testers for 14 days, with some margin. You keep control of your Play Console, and Google decides on production access.',
+    video: 'walkthrough',
     sections: [
-      section('What our testing service includes', `
-Every $15 order includes:
+      section('What you get for $15', `
+- **15 real testers** on Android phones and tablets
+- **16 days** on your closed testing track
+- Testers usually assigned **within about an hour** of receiving a working link
+- A **dashboard** showing your test’s progress
+- **Reports** you can download and use when you answer Google’s questions
+- **Email support**, usually answered in 1–2 business days
 
-- **15 professional Android testers** (buffer above 12 minimum)
-- Assignment within **~1 hour** of submitting your closed testing link
-- **16-day** active testing period on real devices
-- **Dashboard** with progress, installs, and timeline
-- **Reports** documenting testing activity
-- **Refund policy** if Play rejects after a completed test (Google decides production access)
-- **Email support** with typical replies in 1–2 business days
+You pay once per app. There is no subscription.`),
+      section('What is not included', `
+- **A promise of production access.** Only Google can grant it.
+- **Full QA.** We do not run test plans, automated tests or security audits.
+- **Wear OS-only or Android TV-only apps.** Your app must run on an Android phone or tablet.
+- **Fixing your app or its policy issues.** We report what testers find; the changes are yours.`),
+      section('How it works', `
+1. **Create your account and pay $15.** Checkout is handled by Stripe.
+2. **Submit your app.** Set up your closed test, then add your opt-in link in our dashboard.
+3. **Testers join.** They opt in, install from Google Play and use your app during the 16 days.
+4. **Apply for production.** Download your reports, then apply from Play Console.
 
-No subscription. No hidden fees. One payment per app.`),
-      section('Who uses Fast Testers', `
-- First-time Play Store publishers
-- Indie game developers
-- SaaS and utility app builders
-- Agencies publishing client apps
-- Developers rejected for insufficient testing
-- Non-English markets needing reliable testers
+New to closed testing? Follow the [setup guide with screenshots](/blog/google-play-closed-testing).`),
+      section('What you need before you start', `
+- A Google Play developer account with your app setup finished
+- A build on the **Closed testing** track, approved by Google
+- Your closed testing **opt-in link**
+- Login details for testers, if your app needs an account`),
+      section('When can you get a refund?', `
+You can request a refund if Google declines your app after the full testing period and **all** of these are true:
 
-Rated **4.3★ on Trustpilot** from 9 reviews. Google decides production access; refund terms are on the refund policy page.`),
-      section('How we differ from freelancers and Fiverr gigs', `
-Many marketplace gigs offer "10 installs" via unreliable methods. Fast Testers testers:
+- you used the paid service for that app
+- the app meets Google Play’s basic requirements and content policies
+- the full 14–16 day test was completed
+- you addressed the critical feedback from testers
+- you asked within 30 days of the test ending
 
-- Join via official **Play Store closed testing link**
-- Use diverse Android devices and regions
-- Understand testing expectations
-- Stay engaged for the full period
+Refunds do not cover rejections for policy violations or apps that crash or lack basic functions. Read the full [refund policy](/refund-policy) before you pay.`),
+      section('Is it allowed by Google?', `
+Google lets you choose your own closed testers, by email list or Google Group, and does not say they must be people you know. What matters is that they are real people who opt in and use the app.
 
-We are Google Play policy-aware, not generic install sellers.`),
-      section('Enterprise and multi-app pricing', `
-Testing multiple apps? Contact us for volume pricing on 5+ apps. Enterprise onboarding guide available at [/guides/enterprise-onboarding](/guides/enterprise-onboarding).`),
-      section('Ready to Start Closed Testing?', SHARED_CTA),
+We do not use bots or emulators, and we do not sell installs, ratings or reviews. If a service offers those, avoid it: they can put your developer account at risk.`),
     ],
     faq: [
-      { question: 'Is this against Google Play policy?', answer: 'No. Closed testing with invited external testers is explicitly supported by Google.' },
-      { question: 'How fast do testers start?', answer: 'Typically within one hour after you submit your closed testing opt-in link.' },
+      { question: 'Do you guarantee production access?', answer: 'No, and no service can. We provide the testers and the testing period. Google reviews your app and decides.' },
+      { question: 'What if a tester drops out?', answer: 'You start with 15 testers, three more than Google’s minimum, so one or two leaving does not put you below 12.' },
+      { question: 'How soon do testers start?', answer: 'Usually within about an hour of submitting a working closed testing link. If your release is still in review, testers can only join after Google approves it.' },
+      { question: 'Will this put my developer account at risk?', answer: 'Our testers are real people who join through your official closed testing link, which is how closed testing is meant to work. We cannot control Google’s decisions, and your app still has to follow Google Play policy.' },
+      { question: 'Do you test Wear OS or Android TV apps?', answer: 'Only if the app also runs on an Android phone or tablet. We do not test Wear OS-only or Android TV-only apps.' },
+      { question: 'Can I test several apps?', answer: 'Yes. Each app is $15. Contact us before ordering if you have five or more.' },
     ],
-    relatedSlugs: ['android-closed-testing', 'android-app-testers', 'google-play-closed-testing'],
+    relatedSlugs: ['google-play-12-testers', 'google-play-14-day-testing', 'android-closed-testing', 'free-testers'],
     ogImage: '/images/illustrations/app-testing.png',
   },
 
@@ -325,50 +285,42 @@ Testing multiple apps? Contact us for volume pricing on 5+ apps. Enterprise onbo
     metaDescription:
       'Learn Android closed testing on Google Play: setup, tester management, 14-day rules, and how to graduate to production with real testers.',
     keywords: ['android closed testing', 'closed testing android app', 'google play closed test'],
-    h1: 'Android Closed Testing: The Complete Google Play Guide',
+    h1: 'Android Closed Testing: Which Track to Use and When',
     intro:
-      '**Closed testing** is the Google Play track where you invite a limited set of testers via email or link before public release. For new developers, it is not optional — it is the gateway to production access.',
+      'Google Play has three testing tracks. **Closed testing** is the one where you choose who can join, and the only one that counts toward production access on new personal accounts.',
     sections: [
-      section('Closed vs internal vs open testing', `
-| Track | Testers | Visibility | Counts for production? |
-|-------|---------|------------|-------------------------|
-| Internal | Up to 100 team | Hidden | **No** |
-| Closed | Invited users | Hidden | **Yes** |
-| Open | Anyone can join | Public beta | No (different path) |
+      section('Internal, closed or open testing?', `
+| Track | Who can join | Best for | Counts toward production access? |
+|---|---|---|---|
+| Internal | Up to 100 people you list | Quick checks with your team | No |
+| Closed | People you choose, by email list or Google Group | Real feedback before launch | **Yes** |
+| Open | Anyone on Google Play | Larger tests after launch approval | No, it needs production access first |
 
-Use **closed testing** for the 12/14 requirement.`),
-      section('Setting up closed testing in Play Console', `
-1. Play Console → Your app → **Testing → Closed testing**
-2. Create a new release → upload AAB
-3. Add release notes → **Review and roll out**
-4. Copy **opt-in URL** from Testers tab
-5. Share link with testers (or submit to Fast Testers)
+A sensible order is internal first to catch crashes, then closed for feedback and the 14 days.`),
+      section('How do testers join a closed test?', `
+Choose one of two methods in Play Console:
 
-Allow 1–24 hours for Google review of your first closed release.`),
-      section('Managing testers effectively', `
-- Maintain **15+** enrolled to absorb dropout
-- Send welcome email with opt-in instructions
-- Monitor install count daily
-- Push updates only when necessary mid-period
-- Never share APK directly — always use Play link
+- **Email lists:** up to 2,000 people per list and 50 lists per track.
+- **Google Groups:** no size limit. Testers must join the group **before** they open the opt-in link.
 
-Fast Testers automates recruitment and retention.`),
-      section('Graduating to production', `
-After 14 days with 12+ testers:
+Either way, each person needs a Google Account, has to accept the opt-in link, and installs the app from Google Play. Paid apps must be bought, even by closed testers.`),
+      section('What are you testing for?', `
+Use the time for more than the 14 days:
 
-1. Play Console → **Production** → **Apply for access**
-2. Complete questionnaire
-3. Wait for approval email
-4. Create production release from tested build
+- Does the app install and open on different phones and Android versions?
+- Can a new person finish the main task without help?
+- Do sign-in, payments and permissions work?
+- What crashes or confuses people?
 
-If denied, read rejection reason, fix, and reapply — testing period remains valid.`),
-      section('Ready to Start Closed Testing?', SHARED_CTA),
+Write down the feedback and what you changed. Google asks about both when you apply for production access. Feedback from testers does not affect your public rating.`),
+      section('Set it up', `
+Follow our [step-by-step closed testing guide](/blog/google-play-closed-testing) with Play Console screenshots and a two-minute video. If you do not have 12 people to invite, see the [closed testing service](/google-play-testing-service) or the [free community](/free-testers).`),
     ],
     faq: [
-      { question: 'Can closed testers see my unfinished app?', answer: 'Yes, invited testers can install and use the app. Use closed testing before your public marketing launch.' },
-      { question: 'How many closed testing tracks can I have?', answer: 'Multiple tracks are supported (e.g., alpha, beta). Ensure testers join the track tied to your production access application.' },
+      { question: 'Can the public find my app during a closed test?', answer: 'Only people on your tester list can install it. If the app has never been released, it does not appear in Google Play search, so testers need the opt-in link.' },
+      { question: 'Can I run internal and closed tests at the same time?', answer: 'Yes, with different versions of your app.' },
     ],
-    relatedSlugs: ['google-play-closed-testing', 'google-play-12-testers', 'google-play-testing-service'],
+    relatedSlugs: ['google-play-testing-service', 'google-play-12-testers', 'google-play-14-day-testing', 'google-play-personal-developer-account'],
     ogImage: '/images/blog/closed-testing.png',
   },
 
@@ -387,7 +339,7 @@ If denied, read rejection reason, fix, and reapply — testing period remains va
       'Fast Testers paid closed testing is 15 testers for 16 days for $15 one-time. Google decides production access.',
     ],
     heroCta: { label: 'Join the free tester community', href: 'https://community.fasttesters.com/' },
-    heroSecondaryCta: { label: 'Start closed testing — $15', href: 'https://app.fasttesters.com/' },
+    heroSecondaryCta: { label: 'Start closed testing — $15', href: SIGNUP },
     sections: [
       section('What the free community is', `
 The [Fast Testers community](https://community.fasttesters.com/) is a **peer tester group**. You can ask other Android developers to join your closed-testing opt-in link, and you can test their apps in return.
@@ -411,7 +363,7 @@ For a side-by-side of DIY, Fiverr, and groups, see [Compare](/compare).`),
       section('If you need testers now', `
 Personal Play accounts created after 13 November 2023 typically must complete **12 testers for 14 consecutive days** of **closed testing** before applying for production.
 
-[Start closed testing — $15](https://app.fasttesters.com/) · [Google’s 12 testers / 14 days rule](/google-play-12-testers)`),
+[Start closed testing — $15](${SIGNUP}) · [Google’s 12 testers / 14 days rule](/google-play-12-testers)`),
     ],
     faq: [
       {
@@ -427,7 +379,7 @@ Personal Play accounts created after 13 November 2023 typically must complete **
         answer: 'You can. Those groups have the same drop-off risk. Compare them with paid testing on /compare. Join the Fast Testers community if you want a free peer option first.',
       },
     ],
-    relatedSlugs: ['compare', 'google-play-12-testers', 'android-app-testers'],
+    relatedSlugs: ['google-play-12-testers', 'google-play-testing-service'],
     ogImage: '/images/illustrations/app-testing.png',
   },
 };

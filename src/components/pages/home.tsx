@@ -3,7 +3,6 @@
 import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { useRouter } from '@/lib/router';
-import { APP_HOST, APP_URL } from '@/lib/app-urls';
 import { useLanguage } from '@/lib/i18n/context';
 import { useAnalytics } from '@/lib/analytics';
 import { fetchPublicReviews } from '@/lib/reviews-api';
@@ -15,34 +14,7 @@ import { formatPlanPrice, parsePlanFeatures } from '@/lib/pricing';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Progress } from '@/components/ui/progress';
-import {
-  Star,
-  Users,
-  Globe,
-  CheckCircle,
-  Shield,
-  Clock,
-  Zap,
-  FileText,
-  MessageSquare,
-  ArrowRight,
-  TrendingUp,
-  Smartphone,
-  CreditCard,
-  ChevronRight,
-  Upload,
-  ExternalLink,
-  Trophy,
-  Briefcase,
-  Heart,
-  GraduationCap,
-  Gamepad2,
-  Wallet,
-  Wrench,
-  ShoppingBag,
-  XCircle,
-} from 'lucide-react';
+import { Star, Users, CheckCircle, Shield, Clock, Zap, FileText, MessageSquare, ArrowRight, Smartphone, CreditCard, ChevronRight, Upload, ExternalLink, Trophy } from 'lucide-react';
 import { NewsletterSection } from '@/components/newsletter-section';
 import { LiveDemoDashboard } from '@/components/live-demo-dashboard';
 import { FullDemoCta } from '@/components/full-demo-cta';
@@ -55,11 +27,7 @@ import { HomeClosedTestingExplained } from '@/components/home/home-closed-testin
 import { HeroVideoEmbed } from '@/components/home/hero-video-embed';
 import { FastTestersTutorial } from '@/components/video-tutorial/fast-testers-tutorial';
 import { useSectionViewTracking } from '@/hooks/use-section-view-tracking';
-import {
-  goToGetStartedPricing,
-  PRICING_SECTION_ID,
-  usePricingSectionScroll,
-} from '@/lib/pricing-navigation';
+import { goToGetStartedPricing, PRICING_SECTION_ID, usePricingSectionScroll } from '@/lib/pricing-navigation';
 import { AnimatedSection } from '@/components/animated-section';
 
 // ─── Android Plan Features ─────────────────────────────────────────────
@@ -82,16 +50,10 @@ export default function HomePage() {
   const [featuredReviews, setFeaturedReviews] = useState<Review[]>([]);
   const [caseStudyReviews, setCaseStudyReviews] = useState<Review[]>([]);
   const [reviewsLoading, setReviewsLoading] = useState(true);
-  const [dashboardProgress, setDashboardProgress] = useState(0);
-  const pricingSectionRef = useSectionViewTracking('pricing_view', '/');
+  const pricingSectionRef = useSectionViewTracking('view_pricing', '/');
   const reviewsSectionRef = useSectionViewTracking('reviews_view', '/');
   const caseStudiesSectionRef = useSectionViewTracking('case_studies_view', '/');
   usePricingSectionScroll('home');
-
-  useEffect(() => {
-    const timer = setTimeout(() => setDashboardProgress(56), 500);
-    return () => clearTimeout(timer);
-  }, []);
 
   useEffect(() => {
     (async () => {
@@ -254,67 +216,6 @@ export default function HomePage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════════
-          GLOBAL IMPACT STATS
-      ═══════════════════════════════════════════════════════════════════ */}
-      <section className="relative py-16 sm:py-20 border-t border-border/40 gradient-bg-section overflow-hidden">
-        {/* Floating decorative dots */}
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <svg className="absolute top-[20%] left-[10%] animate-float" width="8" height="8" viewBox="0 0 8 8" fill="none"><circle cx="4" cy="4" r="2" fill="rgba(59,130,246,0.1)" /></svg>
-          <svg className="absolute top-[60%] right-[8%] animate-float-delay" width="6" height="6" viewBox="0 0 6 6" fill="none"><circle cx="3" cy="3" r="1.5" fill="rgba(59,130,246,0.08)" /></svg>
-          <svg className="absolute bottom-[15%] left-[20%] animate-float-slow" width="10" height="10" viewBox="0 0 10 10" fill="none"><circle cx="5" cy="5" r="2.5" fill="rgba(59,130,246,0.06)" /></svg>
-        </div>
-
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
-            <AnimatedSection delay={0}>
-              <Card className="card-hover glow-blue bg-card/80 border-border/60 text-center">
-                <CardContent className="p-6">
-                  <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-blue-500/10">
-                    <TrendingUp className="h-6 w-6 text-blue-400" />
-                  </div>
-                  <div className="text-3xl sm:text-4xl font-bold gradient-text mb-1">
-                    $15
-                  </div>
-                  <p className="text-sm text-muted-foreground font-medium">{t('home.statPrice')}</p>
-                </CardContent>
-              </Card>
-            </AnimatedSection>
-
-            <AnimatedSection delay={100}>
-              <Card className="card-hover glow-blue bg-card/80 border-border/60 text-center">
-                <CardContent className="p-6">
-                  <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-blue-500/10">
-                    <Smartphone className="h-6 w-6 text-blue-400" />
-                  </div>
-                  <div className="text-3xl sm:text-4xl font-bold gradient-text mb-1">
-                    15
-                  </div>
-                  <p className="text-sm text-muted-foreground font-medium">{t('home.statTesters')}</p>
-                </CardContent>
-              </Card>
-            </AnimatedSection>
-
-            <AnimatedSection delay={200}>
-              <Card className="card-hover glow-blue bg-card/80 border-border/60 text-center">
-                <CardContent className="p-6">
-                  <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-blue-500/10">
-                    <Globe className="h-6 w-6 text-blue-400" />
-                  </div>
-                  <div className="text-3xl sm:text-4xl font-bold gradient-text mb-1">
-                    16 Days
-                  </div>
-                  <p className="text-sm text-muted-foreground font-medium">{t('home.statCycle')}</p>
-                </CardContent>
-              </Card>
-            </AnimatedSection>
-          </div>
-          <p className="mt-6 text-center text-sm text-muted-foreground max-w-2xl mx-auto">
-            {t('home.statsGoogleNote')}
-          </p>
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════════════════════════════
           AS SEEN ON / SOCIAL PROOF
       ═══════════════════════════════════════════════════════════════════ */}
       <section className="py-12 sm:py-16 border-t border-border/40">
@@ -464,192 +365,6 @@ export default function HomePage() {
         </AnimatedSection>
       </section>
 
-      {/* ═══════════════════════════════════════════════════════════════════
-          TRUST BADGES / CERTIFICATIONS
-      ═══════════════════════════════════════════════════════════════════ */}
-      <section className="py-12 sm:py-16 border-t border-border/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <AnimatedSection>
-            <div className="text-center mb-8">
-              <h3 className="text-lg font-semibold text-muted-foreground">{t('home.trustedCompliance')}</h3>
-            </div>
-          </AnimatedSection>
-
-          <AnimatedSection delay={100}>
-            <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-              {[
-                { icon: Shield, labelKey: 'home.googlePlayCompliant' },
-                { icon: Clock, labelKey: 'home.fourteenDayTesting' },
-                { icon: CheckCircle, labelKey: 'home.hundredPercentAccess' },
-                { icon: CreditCard, labelKey: 'home.securePaymentsBadge' },
-                { icon: MessageSquare, labelKey: 'home.support247' },
-                { icon: Shield, labelKey: 'home.moneyBack' },
-              ].map((badge, idx) => (
-                <div
-                  key={badge.labelKey}
-                  className="flex items-center gap-2 rounded-full border border-border/60 bg-card/80 px-4 py-2 shadow-sm hover:shadow-md transition-shadow"
-                >
-                  <badge.icon className="h-4 w-4 text-blue-400 shrink-0" />
-                  <span className="text-sm font-medium text-foreground whitespace-nowrap">{t(badge.labelKey)}</span>
-                </div>
-              ))}
-            </div>
-          </AnimatedSection>
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════════════════════════════
-          WHY CHOOSE FAST TESTERS (Comparison Table)
-      ═══════════════════════════════════════════════════════════════════ */}
-      <section className="py-16 sm:py-20 border-t border-border/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <AnimatedSection>
-            <div className="text-center mb-10">
-              <Badge variant="outline" className="mb-4 border-blue-500/30 text-blue-400 bg-blue-500/10">
-                Why Choose Us
-              </Badge>
-              <h2 className="text-3xl sm:text-4xl font-bold mb-3">
-                <span className="gradient-text">{t('home.whyDevelopersChoose')}</span>
-              </h2>
-            </div>
-          </AnimatedSection>
-
-          <AnimatedSection delay={100}>
-            <div className="hidden md:block">
-              <Card className="glow-blue bg-card/80 border-border/60 overflow-hidden">
-                <CardContent className="p-0">
-                  <table className="w-full">
-                    <thead>
-                      <tr className="border-b border-border/60">
-                        <th className="text-left py-4 px-6 text-sm font-semibold text-muted-foreground">{t('home.comparisonFeature')}</th>
-                        <th className="text-center py-4 px-4 text-sm font-semibold text-blue-400 bg-blue-500/10">{t('home.comparisonFastTesters')}</th>
-                        <th className="text-center py-4 px-4 text-sm font-semibold text-muted-foreground">{t('home.comparisonManual')}</th>
-                        <th className="text-center py-4 px-4 text-sm font-semibold text-muted-foreground">{t('home.comparisonOther')}</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {[
-                        { feature: 'home.compTesterTime', ft: 'home.compTesterTimeFT', manual: 'home.compTesterTimeManual', other: 'home.compTesterTimeOther' },
-                        { feature: 'home.compNumTesters', ft: 'home.compNumTestersFT', manual: 'home.compNumTestersManual', other: 'home.compNumTestersOther' },
-                        { feature: 'home.compTestingPeriod', ft: 'home.compTestingPeriodFT', manual: 'home.compTestingPeriodManual', other: 'home.compTestingPeriodOther' },
-                        { feature: 'home.compProductionAccess', ft: 'home.compProductionAccessFT', manual: 'home.compProductionAccessManual', other: 'home.compProductionAccessOther' },
-                        { feature: 'home.compReports', ft: 'home.compReportsFT', manual: 'home.compReportsManual', other: 'home.compReportsOther' },
-                        { feature: 'home.compSupport', ft: 'home.compSupportFT', manual: 'home.compSupportManual', other: 'home.compSupportOther' },
-                        { feature: 'home.compPrice', ft: 'home.compPriceFT', manual: 'home.compPriceManual', other: 'home.compPriceOther' },
-                        { feature: 'home.compMoneyBack', isYesNo: true },
-                      ].map((row, idx) => (
-                        <tr key={row.feature} className={idx % 2 === 0 ? 'bg-background/40' : ''}>
-                          <td className="py-3.5 px-6 text-sm font-medium text-foreground">{t(row.feature)}</td>
-                          <td className="py-3.5 px-4 text-center bg-blue-500/5">
-                            <span className="text-sm font-semibold text-blue-400 flex items-center justify-center gap-1.5">
-                              {row.isYesNo ? <CheckCircle className="h-3.5 w-3.5 text-green-400 shrink-0" /> : t(row.ft!)}
-                            </span>
-                          </td>
-                          <td className="py-3.5 px-4 text-center">
-                            <span className="text-sm text-muted-foreground flex items-center justify-center gap-1.5">
-                              {row.isYesNo ? <XCircle className="h-3.5 w-3.5 text-red-400 shrink-0" /> : t(row.manual!)}
-                            </span>
-                          </td>
-                          <td className="py-3.5 px-4 text-center">
-                            <span className="text-sm text-muted-foreground flex items-center justify-center gap-1.5">
-                              {row.isYesNo ? <XCircle className="h-3.5 w-3.5 text-red-400 shrink-0" /> : t(row.other!)}
-                            </span>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </CardContent>
-              </Card>
-            </div>
-          </AnimatedSection>
-
-          <div className="md:hidden space-y-3">
-            {[
-              { feature: 'home.compTesterTime', ft: 'home.compTesterTimeFT', manual: 'home.compTesterTimeManual', other: 'home.compTesterTimeOther' },
-              { feature: 'home.compNumTesters', ft: 'home.compNumTestersFT', manual: 'home.compNumTestersManual', other: 'home.compNumTestersOther' },
-              { feature: 'home.compTestingPeriod', ft: 'home.compTestingPeriodFT', manual: 'home.compTestingPeriodManual', other: 'home.compTestingPeriodOther' },
-              { feature: 'home.compProductionAccess', ft: 'home.compProductionAccessFT', manual: 'home.compProductionAccessManual', other: 'home.compProductionAccessOther' },
-              { feature: 'home.compReports', ft: 'home.compReportsFT', manual: 'home.compReportsManual', other: 'home.compReportsOther' },
-              { feature: 'home.compSupport', ft: 'home.compSupportFT', manual: 'home.compSupportManual', other: 'home.compSupportOther' },
-              { feature: 'home.compPrice', ft: 'home.compPriceFT', manual: 'home.compPriceManual', other: 'home.compPriceOther' },
-              { feature: 'home.compMoneyBack', isYesNo: true },
-            ].map((row, idx) => (
-              <AnimatedSection key={row.feature} delay={idx * 60}>
-                <Card className="bg-card/80 border-border/60">
-                  <CardContent className="p-4">
-                    <h4 className="text-sm font-semibold text-foreground mb-3">{t(row.feature)}</h4>
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between rounded-lg bg-blue-500/10 px-3 py-2">
-                        <span className="text-xs font-medium text-blue-400">{t('home.comparisonFastTesters')}</span>
-                        <span className="text-sm font-semibold text-blue-400 flex items-center gap-1">
-                          {row.isYesNo ? <CheckCircle className="h-3.5 w-3.5 text-green-400" /> : t(row.ft!)}
-                        </span>
-                      </div>
-                      <div className="flex items-center justify-between rounded-lg bg-background/60 px-3 py-2">
-                        <span className="text-xs font-medium text-muted-foreground">{t('home.comparisonManual')}</span>
-                        <span className="text-sm text-muted-foreground flex items-center gap-1">
-                          {row.isYesNo ? <XCircle className="h-3.5 w-3.5 text-red-400" /> : t(row.manual!)}
-                        </span>
-                      </div>
-                      <div className="flex items-center justify-between rounded-lg bg-background/60 px-3 py-2">
-                        <span className="text-xs font-medium text-muted-foreground">{t('home.comparisonOther')}</span>
-                        <span className="text-sm text-muted-foreground flex items-center gap-1">
-                          {row.isYesNo ? <XCircle className="h-3.5 w-3.5 text-red-400" /> : t(row.other!)}
-                        </span>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              </AnimatedSection>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════════════════════════════
-          APP CATEGORIES WE TEST
-      ═══════════════════════════════════════════════════════════════════ */}
-      <section className="py-16 sm:py-20 border-t border-border/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <AnimatedSection>
-            <div className="text-center mb-10">
-              <Badge variant="outline" className="mb-4 border-blue-500/30 text-blue-400 bg-blue-500/10">
-                {t('home.weTestAllApps')}
-              </Badge>
-              <h2 className="text-3xl sm:text-4xl font-bold mb-3">
-                <span className="gradient-text">{t('home.allAndroidCategories')}</span>
-              </h2>
-            </div>
-          </AnimatedSection>
-
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            {[
-              { icon: Briefcase, nameKey: 'home.catProductivity', descKey: 'home.catProductivityDesc' },
-              { icon: MessageSquare, nameKey: 'home.catSocial', descKey: 'home.catSocialDesc' },
-              { icon: Heart, nameKey: 'home.catHealth', descKey: 'home.catHealthDesc' },
-              { icon: GraduationCap, nameKey: 'home.catEducation', descKey: 'home.catEducationDesc' },
-              { icon: Gamepad2, nameKey: 'home.catEntertainment', descKey: 'home.catEntertainmentDesc' },
-              { icon: Wallet, nameKey: 'home.catFinance', descKey: 'home.catFinanceDesc' },
-              { icon: Wrench, nameKey: 'home.catUtilities', descKey: 'home.catUtilitiesDesc' },
-              { icon: ShoppingBag, nameKey: 'home.catLifestyle', descKey: 'home.catLifestyleDesc' },
-            ].map((cat, idx) => (
-              <AnimatedSection key={cat.nameKey} delay={idx * 70}>
-                <Card className="card-hover bg-card/80 border-border/60 h-full">
-                  <CardContent className="p-5 flex flex-col items-center text-center">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/10 mb-3">
-                      <cat.icon className="h-6 w-6 text-blue-400" />
-                    </div>
-                    <h3 className="text-sm font-semibold text-foreground mb-1">{t(cat.nameKey)}</h3>
-                    <p className="text-xs text-muted-foreground leading-relaxed">{t(cat.descKey)}</p>
-                  </CardContent>
-                </Card>
-              </AnimatedSection>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Google Play requirement vs Fast Testers service */}
       <section className="py-16 sm:py-20 border-t border-border/40">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
@@ -773,117 +488,6 @@ export default function HomePage() {
       <FullDemoCta trackingId="home_full_demo" />
 
       {/* ═══════════════════════════════════════════════════════════════════
-          DASHBOARD PREVIEW
-      ═══════════════════════════════════════════════════════════════════ */}
-      <section className="py-16 sm:py-20 border-t border-border/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <AnimatedSection>
-            <div className="text-center mb-10">
-              <Badge variant="outline" className="mb-4 border-blue-500/30 text-blue-400 bg-blue-500/10">
-                {t('home.liveDashboard')}
-              </Badge>
-              <h2 className="text-3xl sm:text-4xl font-bold mb-3">
-                Track Your <span className="gradient-text">{t('home.testingProgress')}</span>
-              </h2>
-              <p className="text-muted-foreground max-w-xl mx-auto">
-                {t('home.trackDescription')}
-              </p>
-            </div>
-          </AnimatedSection>
-
-          <AnimatedSection delay={200}>
-            <div className="relative">
-              {/* Floating particles around dashboard */}
-              <div className="absolute -inset-8 pointer-events-none">
-                <svg className="absolute top-0 left-[20%] animate-particle" width="6" height="6" viewBox="0 0 6 6" fill="none"><circle cx="3" cy="3" r="2" fill="rgba(59,130,246,0.15)" /></svg>
-                <svg className="absolute top-[30%] right-[5%] animate-particle" style={{ animationDelay: '1s' }} width="8" height="8" viewBox="0 0 8 8" fill="none"><circle cx="4" cy="4" r="2.5" fill="rgba(59,130,246,0.12)" /></svg>
-                <svg className="absolute bottom-[10%] left-[8%] animate-particle" style={{ animationDelay: '2s' }} width="5" height="5" viewBox="0 0 5 5" fill="none"><circle cx="2.5" cy="2.5" r="1.5" fill="rgba(59,130,246,0.1)" /></svg>
-                <svg className="absolute top-[60%] right-[15%] animate-particle" style={{ animationDelay: '0.5s' }} width="4" height="4" viewBox="0 0 4 4" fill="none"><circle cx="2" cy="2" r="1" fill="rgba(34,211,238,0.12)" /></svg>
-              </div>
-
-              <div className="device-frame max-w-4xl mx-auto overflow-hidden rounded-xl">
-                <Card className="bg-card/90 border-0 overflow-hidden p-0 gap-0 py-0 shadow-none">
-                  {/* Browser-like top bar */}
-                  <div className="bg-muted/50 px-4 py-2.5 flex items-center gap-2 border-b border-border/40">
-                    <div className="flex gap-1.5">
-                      <div className="h-2.5 w-2.5 rounded-full bg-red-400/60" />
-                      <div className="h-2.5 w-2.5 rounded-full bg-yellow-400/60" />
-                      <div className="h-2.5 w-2.5 rounded-full bg-green-400/60" />
-                    </div>
-                    <div className="flex-1 mx-2">
-                      <div className="bg-background/60 rounded-md px-3 py-1 text-xs text-muted-foreground text-center truncate">
-                        {APP_HOST}
-                      </div>
-                    </div>
-                  </div>
-                  {/* Dashboard Header */}
-                  <div className="border-b border-border/40 px-6 py-4 flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-500/10">
-                        <Smartphone className="h-5 w-5 text-blue-400" />
-                      </div>
-                      <div>
-                        <CardTitle className="text-base">{t('home.myAndroidApp')}</CardTitle>
-                        <p className="text-xs text-muted-foreground">com.example.myapp</p>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="h-2 w-2 rounded-full bg-blue-400 animate-pulse-blue" />
-                      <span className="text-xs font-medium text-blue-400">{t('home.activeTesting')}</span>
-                    </div>
-                  </div>
-
-                  <CardContent className="p-6">
-                    {/* Progress Row */}
-                    <div className="mb-6">
-                      <div className="flex items-center justify-between mb-2">
-                        <span className="text-sm font-medium text-foreground">{t('home.testingProgress')}</span>
-                        <span className="text-sm font-semibold text-blue-400">{t('home.dayOf')}</span>
-                      </div>
-                      <Progress value={dashboardProgress} className="h-3 bg-secondary [&>div]:bg-blue-500" />
-                      <p className="text-xs text-muted-foreground mt-1.5">56% {t('home.complete')}</p>
-                    </div>
-
-                    {/* Metrics Grid */}
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-                      <div className="rounded-xl bg-background/80 border border-border/40 p-4">
-                        <div className="flex items-center gap-2 mb-2">
-                          <Users className="h-4 w-4 text-blue-400" />
-                          <span className="text-xs text-muted-foreground">{t('home.activeTesters')}</span>
-                        </div>
-                        <p className="text-2xl font-bold text-foreground">15<span className="text-sm text-muted-foreground font-normal">/15</span></p>
-                      </div>
-                      <div className="rounded-xl bg-background/80 border border-border/40 p-4">
-                        <div className="flex items-center gap-2 mb-2">
-                          <Clock className="h-4 w-4 text-blue-400" />
-                          <span className="text-xs text-muted-foreground">{t('home.daysCompleted')}</span>
-                        </div>
-                        <p className="text-2xl font-bold text-foreground">9</p>
-                      </div>
-                      <div className="rounded-xl bg-background/80 border border-border/40 p-4">
-                        <div className="flex items-center gap-2 mb-2">
-                          <FileText className="h-4 w-4 text-blue-400" />
-                          <span className="text-xs text-muted-foreground">{t('home.reports')}</span>
-                        </div>
-                        <p className="text-2xl font-bold text-foreground">2</p>
-                      </div>
-                      <div className="rounded-xl bg-background/80 border border-border/40 p-4">
-                        <div className="flex items-center gap-2 mb-2">
-                          <CheckCircle className="h-4 w-4 text-blue-400" />
-                          <span className="text-xs text-muted-foreground">{t('home.status')}</span>
-                        </div>
-                        <p className="text-lg font-bold text-blue-400">{t('home.onTrack')}</p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
-            </div>
-          </AnimatedSection>
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════════════════════════════
           PRICING SECTION
       ═══════════════════════════════════════════════════════════════════ */}
       <section
@@ -967,7 +571,7 @@ export default function HomePage() {
                   </div>
 
                   <Button
-                    onClick={() => { trackCta('pricing_cta'); navigate(APP_URL); }}
+                    onClick={() => { trackCta('pricing_cta', { cta_location: 'home_pricing', destination_type: 'signup' }); goToGetStartedPricing(currentPath, navigate, 'home_pricing'); }}
                     className="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold h-11 shadow-lg shadow-blue-500/20 hover:shadow-blue-500/30 transition-all"
                   >
                     {t('home.startNow')}

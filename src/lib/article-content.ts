@@ -55,13 +55,13 @@ export function inferDarkValue(lightValue: string, varName = '', prop = ''): str
   const lowerProp = prop.toLowerCase();
 
   if (lowerName.includes('success') && lowerName.includes('bg')) {
-    return 'color-mix(in oklch, #137333 22%, var(--card))';
+    return 'color-mix(in oklab, #137333 22%, var(--card))';
   }
   if (lowerName.includes('warning') && lowerName.includes('bg')) {
-    return 'color-mix(in oklch, #f4b400 18%, var(--card))';
+    return 'color-mix(in oklab, #f4b400 18%, var(--card))';
   }
   if (lowerName.includes('error') && lowerName.includes('bg')) {
-    return 'color-mix(in oklch, #c5221f 18%, var(--card))';
+    return 'color-mix(in oklab, #c5221f 18%, var(--card))';
   }
 
   if (

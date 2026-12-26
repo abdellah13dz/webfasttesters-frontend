@@ -29,17 +29,17 @@ type ServiceDisplayEntry = {
   nameKey: string;
   name?: string;
   icon: LucideIcon;
-  uptime: string;
   status?: string;
 };
 
+// Uptime figures are not shown: nothing measures them yet.
 const services: ServiceDisplayEntry[] = [
-  { nameKey: 'status.appTesting', icon: Smartphone, uptime: '99.98%' },
-  { nameKey: 'status.testerAssignment', icon: Users, uptime: '99.95%' },
-  { nameKey: 'status.dashboard', icon: BarChart3, uptime: '99.99%' },
-  { nameKey: 'status.payments', icon: CreditCard, uptime: '99.97%' },
-  { nameKey: 'status.email', icon: Mail, uptime: '99.93%' },
-  { nameKey: 'status.api', icon: Code, uptime: '99.96%' },
+  { nameKey: 'status.appTesting', icon: Smartphone },
+  { nameKey: 'status.testerAssignment', icon: Users },
+  { nameKey: 'status.dashboard', icon: BarChart3 },
+  { nameKey: 'status.payments', icon: CreditCard },
+  { nameKey: 'status.email', icon: Mail },
+  { nameKey: 'status.api', icon: Code },
 ];
 
 type IncidentStatus = 'resolved' | 'scheduled' | 'investigating';
@@ -102,7 +102,6 @@ export default function StatusPage() {
             nameKey: s.name,
             name: s.name,
             icon: getCmsIcon(s.icon),
-            uptime: s.uptime30Day,
             status: s.status,
           }))
         );
@@ -245,9 +244,6 @@ export default function StatusPage() {
                         </span>
                       </div>
                       <div className="flex items-center gap-3 sm:gap-6">
-                        <span className="text-sm text-muted-foreground hidden sm:inline">
-                          {t('status.30dayUptime')}: <span className="font-semibold text-foreground">{service.uptime}</span>
-                        </span>
                         <Badge
                           variant="outline"
                           className="border-green-500/30 text-green-500 bg-green-500/10 text-xs"
@@ -257,76 +253,10 @@ export default function StatusPage() {
                         </Badge>
                       </div>
                     </div>
-                    <div className="mt-2 sm:hidden text-xs text-muted-foreground">
-                      {t('status.30dayUptime')}: <span className="font-semibold text-foreground">{service.uptime}</span>
-                    </div>
                   </CardContent>
                 </Card>
               );
             })}
-          </div>
-        </section>
-      </AnimatedSection>
-
-      {/* Uptime Summary */}
-      <AnimatedSection delay={200}>
-        <section className="border-t border-border bg-gradient-to-b from-transparent via-blue-500/3 to-transparent">
-          <div className="mx-auto max-w-5xl px-4 sm:px-6 py-16">
-            <div className="text-center mb-8">
-              <Badge
-                variant="outline"
-                className="mb-4 border-blue-400/30 text-blue-400 bg-blue-400/10 px-4 py-1.5 text-sm"
-              >
-                <Shield className="h-4 w-4 mr-1" />
-                {t('status.30dayUptime')}
-              </Badge>
-              <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
-                {t('status.30dayUptime')}
-              </h2>
-            </div>
-            <Card className="border-border">
-              <CardContent className="p-0">
-                <div className="overflow-x-auto">
-                  <table className="w-full">
-                    <thead>
-                      <tr className="border-b border-border">
-                        <th className="text-left text-sm font-semibold text-foreground p-4">{t('status.serviceColumn')}</th>
-                        <th className="text-right text-sm font-semibold text-foreground p-4">{t('status.uptime')}</th>
-                        <th className="text-right text-sm font-semibold text-foreground p-4 hidden sm:table-cell">{t('status.statusColumn')}</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {serviceList.map((service, index) => {
-                        const Icon = service.icon;
-                        const label = service.name ?? t(service.nameKey);
-                        return (
-                          <tr
-                            key={service.nameKey + String(index)}
-                            className={index < serviceList.length - 1 ? 'border-b border-border/50' : ''}
-                          >
-                            <td className="p-4">
-                              <div className="flex items-center gap-3">
-                                <Icon className="h-4 w-4 text-blue-400 shrink-0" />
-                                <span className="text-sm font-medium text-foreground">{label}</span>
-                              </div>
-                            </td>
-                            <td className="p-4 text-right">
-                              <span className="text-sm font-semibold text-green-500">{service.uptime}</span>
-                            </td>
-                            <td className="p-4 text-right hidden sm:table-cell">
-                              <div className="flex items-center justify-end gap-1.5">
-                                <span className="h-1.5 w-1.5 rounded-full bg-green-500 animate-pulse" />
-                                <span className="text-xs text-green-500">{t('status.operational')}</span>
-                              </div>
-                            </td>
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
-                </div>
-              </CardContent>
-            </Card>
           </div>
         </section>
       </AnimatedSection>

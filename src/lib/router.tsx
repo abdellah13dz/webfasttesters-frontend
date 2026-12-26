@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useCallback } from 'react';
 import { usePathname, useRouter as useNextRouter } from 'next/navigation';
-import { isExternalUrl } from '@/lib/app-urls';
+import { APP_SIGNUP_URL, buildSignupUrl, isExternalUrl } from '@/lib/app-urls';
 import { appendCrossDomainParams } from '@/lib/cross-domain';
 
 interface RouterContextType {
@@ -26,7 +26,8 @@ export function RouterProvider({ children }: { children: React.ReactNode }) {
   const navigate = useCallback(
     (path: string) => {
       if (isExternalUrl(path)) {
-        window.location.assign(appendCrossDomainParams(path));
+        const url = path === APP_SIGNUP_URL ? buildSignupUrl(pathname) : path;
+        window.location.assign(appendCrossDomainParams(url));
         return;
       }
       if (pathname === path) {

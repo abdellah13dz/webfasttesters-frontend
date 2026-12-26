@@ -2,8 +2,11 @@ import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
 import BlogArticlePage from '@/components/pages/blog-article';
 import { JsonLdForPath } from '@/components/site-json-ld';
-import { getBlogCanonicalRedirect } from '@/lib/blog-canonical-redirects';
+import { isHtmlArticleContent } from '@/lib/article-content';
+import { enhanceArticleHtml } from '@/lib/article-enhance';
+import { BLOG_CANONICAL_REDIRECTS, getBlogCanonicalRedirect } from '@/lib/blog-canonical-redirects';
 import {
+  articleEditedAt,
   blogArticleKeywords,
   fetchArticleBySlug,
   fetchPublishedArticleSummaries,
@@ -58,6 +61,11 @@ export default async function BlogSlugPage({ params }: Props) {
   const allArticles = await fetchPublishedArticleSummaries();
   const relatedArticles = pickRelatedArticles(article, allArticles, 6);
 
+  const content = article.content ?? '';
+  const enhanced = isHtmlArticleContent(content)
+    ? enhanceArticleHtml(content, { title: article.title, redirects: BLOG_CANONICAL_REDIRECTS })
+    : { html: content, toc: [] };
+
   const path = `/blog/${slug}`;
   const title = article.seoTitle?.trim() || article.title;
   const description =
@@ -74,15 +82,15 @@ export default async function BlogSlugPage({ params }: Props) {
           description,
           image: article.coverImage || undefined,
           datePublished: article.createdAt,
-          dateModified: article.updatedAt || article.createdAt,
+          dateModified: articleEditedAt(article) ?? article.createdAt,
           section: article.category,
-          keywords: blogArticleKeywords(article),
         }}
       />
       <BlogArticlePage
         slug={slug}
-        initialArticle={article}
+        initialArticle={{ ...article, content: enhanced.html }}
         initialRelated={relatedArticles}
+        initialToc={enhanced.toc}
       />
     </>
   );

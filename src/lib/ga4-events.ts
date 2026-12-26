@@ -3,6 +3,9 @@ import { utmToMetadata } from '@/lib/utm-tracking';
 
 export const GA4_EVENTS = [
   'page_view',
+  'cta_click',
+  'view_pricing',
+  'article_feedback',
   'hero_cta_click',
   'sticky_cta_click',
   'pricing_cta_click',
@@ -14,7 +17,6 @@ export const GA4_EVENTS = [
   'contact_form_start',
   'contact_form_submit',
   'faq_expand',
-  'pricing_view',
   'reviews_view',
   'case_studies_view',
   'youtube_click',

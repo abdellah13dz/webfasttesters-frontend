@@ -132,7 +132,7 @@ export const closedTestingGuideAr: Record<string, string> = {
   'closedTestingGuide.ch8.item3Desc': 'ملاحظات قابلة للتطبيق من الاستخدام الفعلي',
   'closedTestingGuide.ch8.item4Title': 'الدعم',
   'closedTestingGuide.ch8.item4Desc': 'مساعدة في إعداد Play Console وأسئلة الاختبار',
-  'closedTestingGuide.ch8.item5Title': 'ضمان الوصول للإنتاج',
+  'closedTestingGuide.ch8.item5Title': 'شروط الاسترداد',
   'closedTestingGuide.ch8.item5Desc':
     'استرداد إذا رفض Google بعد إكمال فترة الاختبار لدينا (تطبّق الشروط)',
   'closedTestingGuide.ch8.p1':
@@ -151,7 +151,7 @@ export const closedTestingGuideAr: Record<string, string> = {
   'closedTestingGuide.ch9.rowCost': 'التكلفة المعتادة',
   'closedTestingGuide.ch9.rowCostFt': '15 $ دفعة واحدة',
   'closedTestingGuide.ch9.rowCostDiy': 'مجاني لكن تكلفة وقت عالية',
-  'closedTestingGuide.ch9.rowRefund': 'ضمان الاسترداد',
+  'closedTestingGuide.ch9.rowRefund': 'شروط الاسترداد',
   'closedTestingGuide.ch9.yes': 'نعم',
   'closedTestingGuide.ch9.no': 'لا',
   'closedTestingGuide.ch9.p2':

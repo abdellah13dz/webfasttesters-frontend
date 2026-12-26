@@ -10,7 +10,7 @@ const en: SeoTranslationMap = {
   'seo.homeDescription': SEO_DEFAULT_DESCRIPTION,
   'seo.howItWorksTitle': 'How It Works - Fast Testers | Google Play Closed Testing Service',
   'seo.howItWorksDescription':
-    'Submit your app for Google Play Closed Testing and get 15 testers assigned instantly. Complete a 16-day cycle covering Google’s 14 consecutive days, then apply for production access.',
+    'Submit your app for Google Play Closed Testing and get 15 testers, usually assigned within about an hour. Complete a 16-day cycle covering Google’s 14 consecutive days, then apply for production access.',
   'seo.pricingTitle': 'Pricing - Fast Testers | Google Play Closed Testing Service — $15/App',
   'seo.pricingDescription':
     'Google Play Closed Testing service: 15 quality testers for $15. Meet the 12-tester, 14-day requirement with instant tester assignment. Google decides production access; refund terms are on the refund policy page.',

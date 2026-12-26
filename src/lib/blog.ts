@@ -77,6 +77,19 @@ export interface ApiArticle {
   seoDescription?: string | null;
 }
 
+/**
+ * A bulk save on this date changed `updatedAt` on 194 articles without changing
+ * their text. Showing that as an update date would mislead readers and Google.
+ */
+const BULK_SAVE_END = Date.parse('2026-12-27T00:00:00Z');
+
+/** When the article was really edited after publication, or null. */
+export function articleEditedAt(article: Pick<ApiArticle, 'createdAt' | 'updatedAt'>): string | null {
+  const updated = article.updatedAt ? Date.parse(article.updatedAt) : NaN;
+  if (!Number.isFinite(updated) || updated < BULK_SAVE_END) return null;
+  return updated - Date.parse(article.createdAt) > 86_400_000 ? article.updatedAt! : null;
+}
+
 export function mapApiArticle(article: ApiArticle) {
   return {
     slug: article.slug,

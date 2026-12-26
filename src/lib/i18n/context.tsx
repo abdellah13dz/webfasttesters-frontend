@@ -50,13 +50,14 @@ function getTranslation(
   key: string,
   overrides: Record<string, Record<string, string>>
 ): string {
+  // An empty translation is a choice (nothing to show), so it must not fall through to the key.
   if (overrides[lang]?.[key]) {
     return overrides[lang][key];
   }
-  if (allTranslations[lang]?.[key]) {
+  if (typeof allTranslations[lang]?.[key] === 'string') {
     return allTranslations[lang][key];
   }
-  if (allTranslations.en?.[key]) {
+  if (typeof allTranslations.en?.[key] === 'string') {
     return allTranslations.en[key];
   }
   return key;

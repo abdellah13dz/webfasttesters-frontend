@@ -26,7 +26,7 @@ Fast Testers is a Google Play Closed Testing service. It assigns **15 real Andro
 - Guarantee: Production Access Guarantee — see refund policy for exact terms
 - Languages: 30+ supported
 - Reach: developers in 120+ countries
-- Proof points used on site: 1,500+ developers/apps, ~99.9% success rate, ~4.9 Trustpilot rating
+- Trustpilot rating: 4.3 from 9 reviews (checked December 2026)
 
 ## What Fast Testers is NOT
 

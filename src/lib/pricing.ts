@@ -20,9 +20,11 @@ export function formatPlanPrice(plan: Pick<PricingPlan, 'price' | 'currency'>): 
   return `${currency} ${price}`;
 }
 
-/** Correct stale CMS/API product facts without changing Google’s 12 testers / 14-day requirement. */
+/** Correct stale CMS/API product facts and promises we cannot keep, without changing Google’s 12 testers / 14-day requirement. */
 export function correctPlanFeatureCopy(feature: string): string {
   return feature
+    .replace(/^.*\b(?:guarantee|money.?back)\b.*$/gi, 'Refund policy applies')
+    .replace(/^.*\bfastest approval\b.*$/gi, 'Testers usually assigned within about an hour')
     .replace(/\b14 Professional Testers\b/gi, '15 Professional Testers')
     .replace(/\b14 Quality Testers\b/gi, '15 Quality Testers')
     .replace(/\b14-Day Testing Period\b/gi, '16-Day Testing Period')

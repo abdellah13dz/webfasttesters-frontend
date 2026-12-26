@@ -51,7 +51,6 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    alternateLocale: ["es_ES", "tr_TR", "ar"],
     url: SITE_URL,
     siteName: "Fast Testers",
     title: SEO_DEFAULT_TITLE,
@@ -75,13 +74,6 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: SITE_URL,
-    languages: {
-      "en-US": SITE_URL,
-      "x-default": SITE_URL,
-      es: SITE_URL,
-      tr: SITE_URL,
-      ar: SITE_URL,
-    },
   },
   referrer: "origin-when-cross-origin",
   robots: {
@@ -177,8 +169,8 @@ export default function RootLayout({
         </Script>
         <ThemeProvider
           attribute="class"
-          defaultTheme="light"
-          enableSystem={false}
+          defaultTheme="system"
+          enableSystem
           disableTransitionOnChange
         >
           {children}

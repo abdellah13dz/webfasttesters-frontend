@@ -132,7 +132,7 @@ export const closedTestingGuideTr: Record<string, string> = {
   'closedTestingGuide.ch8.item3Desc': 'gerçek kullanımdan uygulanabilir notlar',
   'closedTestingGuide.ch8.item4Title': 'Destek',
   'closedTestingGuide.ch8.item4Desc': 'Play Console kurulumu ve test sorularında yardım',
-  'closedTestingGuide.ch8.item5Title': 'Üretim erişimi garantisi',
+  'closedTestingGuide.ch8.item5Title': 'İade koşulları',
   'closedTestingGuide.ch8.item5Desc':
     'test süremizi tamamladıktan sonra Google reddederse iade (şartlar geçerlidir)',
   'closedTestingGuide.ch8.p1':
@@ -151,7 +151,7 @@ export const closedTestingGuideTr: Record<string, string> = {
   'closedTestingGuide.ch9.rowCost': 'Tipik maliyet',
   'closedTestingGuide.ch9.rowCostFt': '15 $ tek seferlik',
   'closedTestingGuide.ch9.rowCostDiy': 'Ücretsiz ama yüksek zaman maliyeti',
-  'closedTestingGuide.ch9.rowRefund': 'İade garantisi',
+  'closedTestingGuide.ch9.rowRefund': 'İade koşulları',
   'closedTestingGuide.ch9.yes': 'Evet',
   'closedTestingGuide.ch9.no': 'Hayır',
   'closedTestingGuide.ch9.p2':

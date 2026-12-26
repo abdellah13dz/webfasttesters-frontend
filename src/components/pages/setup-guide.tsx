@@ -1,7 +1,7 @@
 'use client'
 
 import { useRouter } from '@/lib/router'
-import { APP_URL } from '@/lib/app-urls'
+import { APP_SIGNUP_URL } from '@/lib/app-urls'
 import { useLanguage } from '@/lib/i18n/context'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -249,7 +249,7 @@ export default function SetupGuidePage() {
                 <Button
                   size="lg"
                   className="bg-blue-600 text-white hover:bg-blue-700"
-                  onClick={() => navigate(APP_URL)}
+                  onClick={() => navigate(APP_SIGNUP_URL)}
                 >
                   {t('blog.getTesters')}
                   <ArrowRight className="ml-2 size-4" />
@@ -314,7 +314,7 @@ export default function SetupGuidePage() {
             <Button
               size="lg"
               className="bg-blue-600 text-white hover:bg-blue-700"
-              onClick={() => navigate(APP_URL)}
+              onClick={() => navigate(APP_SIGNUP_URL)}
             >
               {t('blog.getTesters')}
               <ArrowRight className="ml-2 size-4" />

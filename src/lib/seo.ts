@@ -50,7 +50,7 @@ export const pageSeoConfig: Record<string, PageSeo> = {
   '/how-it-works': {
     title: 'How Fast Testers Works | Google Play Closed Testing in 4 Steps',
     description:
-      'Pay $15, submit your closed testing link, get 15 testers assigned instantly, and complete a 16-day cycle that covers Google’s 14-day requirement. See the exact process.',
+      'Pay $15, submit your closed testing link, get 15 testers, usually assigned within about an hour, and complete a 16-day cycle that covers Google’s 14-day requirement. See the exact process.',
     keywords: mergeKeywords('how app testing works', 'google play testing process', '12 testers process'),
     ogImage: '/images/illustrations/how-it-works.png',
     type: 'website',

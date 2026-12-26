@@ -1,7 +1,7 @@
 'use client'
 
 import { useRouter } from '@/lib/router'
-import { APP_URL } from '@/lib/app-urls'
+import { APP_SIGNUP_URL } from '@/lib/app-urls'
 import { useLanguage } from '@/lib/i18n/context'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -20,6 +20,7 @@ import {
   Trophy,
 } from 'lucide-react'
 import { AppSetupGuideCta } from '@/components/app-setup-guide-cta'
+import { Diagram } from '@/components/article/diagrams'
 import { FullDemoCta } from '@/components/full-demo-cta'
 
 const steps = [
@@ -86,9 +87,9 @@ const requirements = [
 ]
 
 const stats = [
-  { valueKey: 'productionAccess.stat1Value', labelKey: 'home.successRate', descriptionKey: 'productionAccess.stat1Desc' },
+  { valueKey: 'productionAccess.stat1Value', labelKey: 'productionAccess.stat1Label', descriptionKey: 'productionAccess.stat1Desc' },
   { valueKey: 'productionAccess.stat2Value', labelKey: 'productionAccess.stat2Label', descriptionKey: 'productionAccess.stat2Desc' },
-  { valueKey: 'productionAccess.stat3Value', labelKey: 'home.appsPublished', descriptionKey: 'productionAccess.stat3Desc' },
+  { valueKey: 'productionAccess.stat3Value', labelKey: 'productionAccess.stat3Label', descriptionKey: 'productionAccess.stat3Desc' },
 ]
 
 export default function ProductionAccessPage() {
@@ -129,7 +130,7 @@ export default function ProductionAccessPage() {
             <Button
               size="lg"
               className="bg-blue-600 text-white hover:bg-blue-700"
-              onClick={() => navigate(APP_URL)}
+              onClick={() => navigate(APP_SIGNUP_URL)}
             >
               {t('productionAccess.ctaGetProductionAccess')}
               <ArrowRight className="ml-2 size-4" />
@@ -145,6 +146,10 @@ export default function ProductionAccessPage() {
           </div>
         </div>
       </section>
+
+      <div className="mx-auto max-w-4xl px-4 pb-12 sm:px-6 lg:px-8">
+        <Diagram name="application" />
+      </div>
 
       {/* What is Production Access */}
       <section className="border-y border-border bg-background">
@@ -276,7 +281,7 @@ export default function ProductionAccessPage() {
                 <Button
                   size="lg"
                   className="bg-blue-600 text-white hover:bg-blue-700"
-                  onClick={() => navigate(APP_URL)}
+                  onClick={() => navigate(APP_SIGNUP_URL)}
                 >
                   {t('productionAccess.ctaGetProductionAccess')}
                   <ArrowRight className="ml-2 size-4" />

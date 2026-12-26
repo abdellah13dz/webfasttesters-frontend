@@ -1,9 +1,10 @@
 'use client';
 
 import { useRouter } from '@/lib/router';
-import { APP_URL } from '@/lib/app-urls';
+import { APP_SIGNUP_URL } from '@/lib/app-urls';
 import { useLanguage } from '@/lib/i18n/context';
 import { useAnalytics } from '@/lib/analytics';
+import { useSectionViewTracking } from '@/hooks/use-section-view-tracking';
 import { usePricingPlans } from '@/lib/hooks/use-pricing-plans';
 import { formatPlanPrice, parsePlanFeatures } from '@/lib/pricing';
 import {
@@ -67,62 +68,22 @@ const comparisonRows = [
   {
     featureKey: 'pricing.compCost',
     ftKey: 'pricing.compCostFT',
-    freelanceKey: 'pricing.compCostFreelance',
-    otherKey: 'pricing.compCostOther',
     diyKey: 'pricing.compCostDiy',
-    ftPositive: true,
-    freelancePositive: false,
-    otherPositive: false,
-    diyPositive: false,
   },
   {
     featureKey: 'pricing.compTime',
     ftKey: 'pricing.compTimeFT',
-    freelanceKey: 'pricing.compTimeFreelance',
-    otherKey: 'pricing.compTimeOther',
     diyKey: 'pricing.compTimeDiy',
-    ftPositive: true,
-    freelancePositive: false,
-    otherPositive: false,
-    diyPositive: false,
-  },
-  {
-    featureKey: 'pricing.compGuaranteed',
-    ftPositive: true,
-    freelancePositive: false,
-    otherPositive: false,
-    diyPositive: false,
-    isYesNo: true,
   },
   {
     featureKey: 'pricing.compTesters',
     ftKey: 'pricing.compTestersFT',
-    freelanceKey: 'pricing.compTestersFreelance',
-    otherKey: 'pricing.compTestersOther',
     diyKey: 'pricing.compTestersDiy',
-    ftPositive: true,
-    freelancePositive: false,
-    otherPositive: false,
-    diyPositive: false,
   },
   {
     featureKey: 'pricing.compReports',
     ftKey: 'pricing.compReportsFT',
-    freelanceKey: 'pricing.compReportsFreelance',
-    otherKey: 'pricing.compReportsOther',
     diyKey: 'pricing.compReportsDiy',
-    ftPositive: true,
-    freelancePositive: false,
-    otherPositive: false,
-    diyPositive: false,
-  },
-  {
-    featureKey: 'pricing.compMoneyBack',
-    ftPositive: true,
-    freelancePositive: false,
-    otherPositive: false,
-    diyPositive: false,
-    isYesNo: true,
   },
 ];
 
@@ -131,7 +92,6 @@ const enterpriseFeatureKeys = [
   { key: 'pricing.entDedicatedManager', icon: UserCheck },
   { key: 'pricing.entPriorityAssignment', icon: Clock },
   { key: 'pricing.entCustomPlans', icon: Settings },
-  { key: 'pricing.entApiIntegration', icon: Code },
 ];
 
 export default function Pricing() {
@@ -139,6 +99,7 @@ export default function Pricing() {
   const { t } = useLanguage();
   const { trackCta } = useAnalytics();
   const { primaryPlan } = usePricingPlans();
+  const plansRef = useSectionViewTracking('view_pricing', '/pricing');
   usePricingSectionScroll('pricing');
 
   const planFeatures = primaryPlan ? parsePlanFeatures(primaryPlan.features) : [];
@@ -192,7 +153,7 @@ export default function Pricing() {
       </section>
 
       {/* Pricing Cards — Get Started CTAs scroll here, centered in the viewport */}
-      <section className="relative mx-auto w-full px-4 sm:px-6 py-16 gradient-bg-section">
+      <section ref={plansRef} className="relative mx-auto w-full px-4 sm:px-6 py-16 gradient-bg-section">
         <div id={PRICING_SECTION_ID} className="max-w-lg mx-auto relative scroll-mt-0">
           {/* Sparkle decorations */}
           <div className="absolute -top-6 -left-8 text-blue-400/40 animate-sparkle">
@@ -268,7 +229,7 @@ export default function Pricing() {
 
                 {/* CTA Button */}
                 <Button
-                  onClick={() => { trackCta('pricing_get_started'); navigate(APP_URL); }}
+                  onClick={() => { trackCta('pricing_get_started'); navigate(APP_SIGNUP_URL); }}
                   className="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-6 text-base rounded-xl cursor-pointer"
                 >
                   {t('pricing.getStartedNow')}
@@ -305,8 +266,6 @@ export default function Pricing() {
                       <tr className="border-b border-border/60">
                         <th className="text-left py-4 px-4 text-sm font-semibold text-muted-foreground"></th>
                         <th className="text-center py-4 px-3 text-sm font-semibold text-blue-400 bg-blue-500/10">{t('pricing.fastTestersCol')}</th>
-                        <th className="text-center py-4 px-3 text-sm font-semibold text-muted-foreground">{t('pricing.freelanceCol')}</th>
-                        <th className="text-center py-4 px-3 text-sm font-semibold text-muted-foreground">{t('pricing.otherServicesCol')}</th>
                         <th className="text-center py-4 px-3 text-sm font-semibold text-muted-foreground">{t('pricing.diyCol')}</th>
                       </tr>
                     </thead>
@@ -316,31 +275,13 @@ export default function Pricing() {
                           <td className="py-3.5 px-4 text-sm font-medium text-foreground">{t(row.featureKey)}</td>
                           <td className="py-3.5 px-3 text-center bg-blue-500/5">
                             <span className="text-sm font-semibold text-blue-400 flex items-center justify-center gap-1.5">
-                              {row.isYesNo && row.ftPositive && <CheckCircle className="h-4 w-4 text-green-400 shrink-0" />}
-                              {row.isYesNo && !row.ftPositive && <XCircle className="h-4 w-4 text-red-400 shrink-0" />}
-                              {!row.isYesNo && row.ftPositive && <CheckCircle className="h-3.5 w-3.5 shrink-0" />}
-                              {!row.isYesNo && t(row.ftKey!)}
+                              <CheckCircle className="h-3.5 w-3.5 shrink-0" />
+                              {t(row.ftKey!)}
                             </span>
                           </td>
                           <td className="py-3.5 px-3 text-center">
                             <span className="text-sm text-muted-foreground flex items-center justify-center gap-1.5">
-                              {row.isYesNo && row.freelancePositive && <CheckCircle className="h-4 w-4 text-green-400 shrink-0" />}
-                              {row.isYesNo && !row.freelancePositive && <XCircle className="h-4 w-4 text-red-400 shrink-0" />}
-                              {!row.isYesNo && t(row.freelanceKey!)}
-                            </span>
-                          </td>
-                          <td className="py-3.5 px-3 text-center">
-                            <span className="text-sm text-muted-foreground flex items-center justify-center gap-1.5">
-                              {row.isYesNo && row.otherPositive && <CheckCircle className="h-4 w-4 text-green-400 shrink-0" />}
-                              {row.isYesNo && !row.otherPositive && <XCircle className="h-4 w-4 text-red-400 shrink-0" />}
-                              {!row.isYesNo && t(row.otherKey!)}
-                            </span>
-                          </td>
-                          <td className="py-3.5 px-3 text-center">
-                            <span className="text-sm text-muted-foreground flex items-center justify-center gap-1.5">
-                              {row.isYesNo && row.diyPositive && <CheckCircle className="h-4 w-4 text-green-400 shrink-0" />}
-                              {row.isYesNo && !row.diyPositive && <XCircle className="h-4 w-4 text-red-400 shrink-0" />}
-                              {!row.isYesNo && t(row.diyKey!)}
+                              {t(row.diyKey!)}
                             </span>
                           </td>
                         </tr>
@@ -361,33 +302,13 @@ export default function Pricing() {
                       <div className="flex items-center justify-between rounded-lg bg-blue-500/10 px-3 py-2">
                         <span className="text-xs font-medium text-blue-400">{t('pricing.fastTestersCol')}</span>
                         <span className="text-sm font-semibold text-blue-400 flex items-center gap-1">
-                          {row.isYesNo ? (
-                            row.ftPositive ? <CheckCircle className="h-3.5 w-3.5 text-green-400" /> : <XCircle className="h-3.5 w-3.5 text-red-400" />
-                          ) : t(row.ftKey!)}
-                        </span>
-                      </div>
-                      <div className="flex items-center justify-between rounded-lg bg-background/60 px-3 py-2">
-                        <span className="text-xs font-medium text-muted-foreground">{t('pricing.freelanceCol')}</span>
-                        <span className="text-sm text-muted-foreground flex items-center gap-1">
-                          {row.isYesNo ? (
-                            row.freelancePositive ? <CheckCircle className="h-3.5 w-3.5 text-green-400" /> : <XCircle className="h-3.5 w-3.5 text-red-400" />
-                          ) : t(row.freelanceKey!)}
-                        </span>
-                      </div>
-                      <div className="flex items-center justify-between rounded-lg bg-background/60 px-3 py-2">
-                        <span className="text-xs font-medium text-muted-foreground">{t('pricing.otherServicesCol')}</span>
-                        <span className="text-sm text-muted-foreground flex items-center gap-1">
-                          {row.isYesNo ? (
-                            row.otherPositive ? <CheckCircle className="h-3.5 w-3.5 text-green-400" /> : <XCircle className="h-3.5 w-3.5 text-red-400" />
-                          ) : t(row.otherKey!)}
+                          {t(row.ftKey!)}
                         </span>
                       </div>
                       <div className="flex items-center justify-between rounded-lg bg-background/60 px-3 py-2">
                         <span className="text-xs font-medium text-muted-foreground">{t('pricing.diyCol')}</span>
                         <span className="text-sm text-muted-foreground flex items-center gap-1">
-                          {row.isYesNo ? (
-                            row.diyPositive ? <CheckCircle className="h-3.5 w-3.5 text-green-400" /> : <XCircle className="h-3.5 w-3.5 text-red-400" />
-                          ) : t(row.diyKey!)}
+                          {t(row.diyKey!)}
                         </span>
                       </div>
                     </div>
@@ -536,7 +457,7 @@ export default function Pricing() {
                 {t('pricing.ctaDescription')}
               </p>
               <Button
-                onClick={() => { trackCta('pricing_bottom_cta'); navigate(APP_URL); }}
+                onClick={() => { trackCta('pricing_bottom_cta'); navigate(APP_SIGNUP_URL); }}
                 size="lg"
                 className="bg-blue-500 hover:bg-blue-600 text-white font-semibold px-8 py-6 text-base rounded-xl cursor-pointer"
               >

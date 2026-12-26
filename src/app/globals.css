@@ -732,9 +732,9 @@ body {
   font-size: 1.5rem;
   margin-top: 2em;
   margin-bottom: 0.5em;
-  padding-bottom: 0.35em;
-  border-bottom: 1px solid var(--article-border);
 }
+.blog-article-content :where(h2, h3) { scroll-margin-top: 6rem; }
+.blog-article-content .article-html-preview-body > :first-child { margin-top: 0; }
 .blog-article-content h3 { font-size: 1.25rem; margin-top: 1.5em; margin-bottom: 0.4em; }
 .blog-article-content h4 { font-size: 1.125rem; margin-top: 1.25em; margin-bottom: 0.35em; }
 .blog-article-content :where(p, ul, ol, dl, pre, table, figure, blockquote) {
@@ -933,7 +933,7 @@ body {
 .blog-article-content .callout {
   border-left: 4px solid var(--primary, #1a73e8);
   border-radius: 0.5rem;
-  background: color-mix(in oklch, var(--primary, #1a73e8) 8%, var(--card));
+  background: color-mix(in oklab, var(--primary, #1a73e8) 8%, var(--card));
   padding: 0.85em 1.1em;
   margin: 1.5em 0;
 }
@@ -945,11 +945,11 @@ body {
 }
 .blog-article-content .callout-tip {
   border-left-color: #137333;
-  background: color-mix(in oklch, #137333 10%, var(--card));
+  background: color-mix(in oklab, #137333 10%, var(--card));
 }
 .blog-article-content .callout-warning {
   border-left-color: #b06000;
-  background: color-mix(in oklch, #f4b400 14%, var(--card));
+  background: color-mix(in oklab, #f4b400 14%, var(--card));
 }
 .dark .blog-article-content .callout-tip {
   border-left-color: #81c995;

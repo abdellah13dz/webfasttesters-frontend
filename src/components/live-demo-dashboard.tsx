@@ -340,13 +340,13 @@ function InstructionsPanel() {
       <div className="sm:col-span-2">
         <div className="rounded-xl bg-gradient-to-br from-blue-600 to-blue-700 dark:from-blue-700 dark:to-blue-900 p-4 text-white h-full">
           <p className="text-sm sm:text-base font-bold mb-3">
-            Production access, or your money back.
+            15 testers for 16 days.
           </p>
           <div className="space-y-2 mb-4">
             {[
-              { icon: Zap, text: '15 testers assigned instantly' },
+              { icon: Zap, text: '15 real testers assigned' },
               { icon: Clock, text: 'Full 16-day managed cycle' },
-              { icon: RotateCcw, text: '100% refund if rejected' },
+              { icon: RotateCcw, text: 'Refund policy applies' },
             ].map(({ icon: Icon, text }) => (
               <div
                 key={text}
@@ -358,7 +358,7 @@ function InstructionsPanel() {
             ))}
           </div>
           <p className="text-[10px] text-white/60">
-            5,000+ apps published · 180+ countries
+            Google decides production access
           </p>
         </div>
       </div>

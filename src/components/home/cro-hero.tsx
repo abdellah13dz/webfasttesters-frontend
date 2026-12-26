@@ -40,8 +40,8 @@ export function CroHero({ onSecondaryAction }: CroHeroProps) {
   const subSuffix = t('croHero.subheadlineSuffix');
 
   const handlePrimaryCta = () => {
-    trackCta('hero_cta');
-    goToGetStartedPricing(currentPath, navigate);
+    trackCta('hero_cta', { cta_location: 'home_hero', destination_type: 'signup' });
+    goToGetStartedPricing(currentPath, navigate, 'home_hero');
     onSecondaryAction?.();
   };
 

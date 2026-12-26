@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { BLOG_CANONICAL_REDIRECT_SLUGS } from '@/lib/blog-canonical-redirects';
-import { fetchPublishedArticles } from '@/lib/blog';
+import { articleEditedAt, fetchPublishedArticles } from '@/lib/blog';
 import { BRAND_OG_IMAGE_PATH } from '@/lib/brand';
 import { pageSeoConfig } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site-url';
@@ -73,7 +73,6 @@ function absoluteImage(path?: string): string {
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = SITE_URL;
-  const now = new Date();
 
   const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map(
     ({ path, priority, changeFrequency }) => {
@@ -81,7 +80,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       const ogImage = pageSeoConfig[seoKey]?.ogImage;
       return {
         url: `${baseUrl}${path}`,
-        lastModified: now,
         changeFrequency,
         priority,
         images: [absoluteImage(ogImage)],
@@ -90,9 +88,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   );
 
   const articles = await fetchPublishedArticles();
+  // An API outage returns an empty list. Failing here keeps the last good sitemap live
+  // instead of publishing one with every article missing.
+  if (articles.length === 0 && process.env.NEXT_PHASE !== 'phase-production-build') {
+    throw new Error('Sitemap not refreshed: the articles API returned no articles');
+  }
   const articleEntries: MetadataRoute.Sitemap = articles.map((article) => ({
     url: `${baseUrl}/blog/${article.slug}`,
-    lastModified: article.createdAt ? new Date(article.createdAt) : now,
+    ...(article.createdAt ? { lastModified: new Date(articleEditedAt(article) ?? article.createdAt) } : {}),
     changeFrequency: 'monthly' as const,
     priority: article.featured ? 0.8 : 0.7,
     images: [absoluteImage(article.coverImage || undefined)],

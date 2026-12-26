@@ -203,6 +203,9 @@ function forwardToGa4(
   }
 
   if (eventType === 'cta_click' && element) {
+    // One event for every button. The older per-button names stay for existing reports.
+    const { ga4_handled: _handled, ...ctaMeta } = metadata ?? {};
+    trackGa4Event('cta_click', page, { element, cta_location: element, ...ctaMeta });
     if (metadata?.ga4_handled === '1') {
       const cleanMeta = { ...metadata };
       delete cleanMeta.ga4_handled;

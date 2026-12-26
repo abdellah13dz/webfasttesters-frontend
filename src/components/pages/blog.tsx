@@ -7,6 +7,7 @@ import { useLanguage } from '@/lib/i18n/context';
 import { apiFetch } from '@/lib/api';
 import { blogArticlePath, mapApiArticle, type ApiArticle } from '@/lib/blog';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import {
   BookOpen,
@@ -36,6 +37,9 @@ const categoryLabelMap: Record<string, string> = {
   PUBLISHING: 'blog.categoryPublishing',
 };
 
+/** Cards shown at first, and added by each "Show more". */
+const PAGE_SIZE = 24;
+
 /** Cards whose cover is in the initial HTML; later covers load on scroll. */
 const EAGER_COVER_COUNT = 9;
 
@@ -48,6 +52,7 @@ export default function BlogPage({ initialArticles = [] }: BlogPageProps) {
   const { t } = useLanguage();
   const [activeCategory, setActiveCategory] = useState('ALL');
   const [searchQuery, setSearchQuery] = useState('');
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [articles, setArticles] = useState<ReturnType<typeof mapApiArticle>[]>(() =>
     initialArticles.map(mapApiArticle)
   );
@@ -89,6 +94,11 @@ export default function BlogPage({ initialArticles = [] }: BlogPageProps) {
       post.description.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesCategory && matchesSearch;
   });
+
+  const byTitle = useMemo(
+    () => [...articles].sort((a, b) => a.title.localeCompare(b.title, 'en')),
+    [articles]
+  );
 
   const featuredPost = articles.find((post) => post.featured) ?? articles[0];
 
@@ -137,7 +147,11 @@ export default function BlogPage({ initialArticles = [] }: BlogPageProps) {
                 type="text"
                 placeholder={t('blog.searchPlaceholder')}
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setVisibleCount(PAGE_SIZE);
+                }}
+                aria-label={t('blog.searchPlaceholder')}
                 className="w-full rounded-lg border border-border/80 bg-white py-2.5 pl-10 pr-4 text-sm text-foreground shadow-sm placeholder:text-muted-foreground focus:border-blue-500/50 focus:outline-none focus:ring-1 focus:ring-blue-500/30 dark:border-border dark:bg-card/50 dark:shadow-none"
               />
             </div>
@@ -152,7 +166,11 @@ export default function BlogPage({ initialArticles = [] }: BlogPageProps) {
             {categories.map((category) => (
               <button
                 key={category.key}
-                onClick={() => setActiveCategory(category.key)}
+                onClick={() => {
+                  setActiveCategory(category.key);
+                  setVisibleCount(PAGE_SIZE);
+                }}
+                aria-pressed={activeCategory === category.key}
                 className={`shrink-0 rounded-full px-4 py-1.5 text-xs font-medium transition-colors ${
                   activeCategory === category.key
                     ? 'bg-blue-100 text-blue-700 border border-blue-300 shadow-sm dark:bg-blue-500/20 dark:text-blue-400 dark:border-blue-500/30 dark:shadow-none'
@@ -259,6 +277,7 @@ export default function BlogPage({ initialArticles = [] }: BlogPageProps) {
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {filteredPosts
               .filter((p) => !(featuredPost && activeCategory === 'ALL' && searchQuery === '' && p.slug === featuredPost.slug))
+              .slice(0, visibleCount)
               .map((post, index) => {
                 const Cover = index < EAGER_COVER_COUNT ? BlogCoverImage : DeferredBlogCover;
                 return (
@@ -314,6 +333,32 @@ export default function BlogPage({ initialArticles = [] }: BlogPageProps) {
               })}
           </div>
         )}
+
+        {filteredPosts.length > visibleCount ? (
+          <div className="mt-10 text-center">
+            <Button variant="outline" size="lg" className="h-12 px-8" onClick={() => setVisibleCount((n) => n + PAGE_SIZE)}>
+              {t('blog.showMore')}
+            </Button>
+          </div>
+        ) : null}
+
+        {/* Every article stays one plain link away for readers and search engines. */}
+        <details className="mt-12 rounded-lg border border-border">
+          <summary className="flex min-h-12 cursor-pointer items-center px-5 font-semibold">{t('blog.allByTitle')}</summary>
+          <ul className="gap-x-8 px-5 pb-5 sm:columns-2">
+            {byTitle.map((post) => (
+              <li key={post.slug} className="break-inside-avoid py-1.5 text-sm">
+                <Link
+                  href={blogArticlePath(post.slug)}
+                  prefetch={false}
+                  className="text-blue-700 underline-offset-2 hover:underline dark:text-blue-300"
+                >
+                  {post.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </details>
       </section>
 
       <section className="border-t border-border bg-background">

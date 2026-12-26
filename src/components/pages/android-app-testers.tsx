@@ -1,7 +1,7 @@
 'use client'
 
 import { useRouter } from '@/lib/router'
-import { APP_URL } from '@/lib/app-urls'
+import { APP_SIGNUP_URL } from '@/lib/app-urls'
 import { useLanguage } from '@/lib/i18n/context'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -124,7 +124,7 @@ export default function AndroidAppTestersPage() {
             <Button
               size="lg"
               className="bg-blue-500 hover:bg-blue-600 text-white font-semibold"
-              onClick={() => navigate(APP_URL)}
+              onClick={() => navigate(APP_SIGNUP_URL)}
             >
               {t('androidAppTesters.ctaGetTesters')}
               <ArrowRight className="ml-2 size-4" />
@@ -252,11 +252,11 @@ export default function AndroidAppTestersPage() {
           <div className="grid gap-8 sm:grid-cols-3">
             <div className="text-center">
               <div className="mb-2 text-3xl font-bold text-blue-600 dark:text-blue-400">{t('androidAppTesters.statAppsPublished')}</div>
-              <p className="text-sm text-muted-foreground">{t('home.appsPublished')}</p>
+              <p className="text-sm text-muted-foreground">{t('home.oneTimePayment')}</p>
             </div>
             <div className="text-center">
               <div className="mb-2 text-3xl font-bold text-blue-600 dark:text-blue-400">{t('androidAppTesters.statSuccessRate')}</div>
-              <p className="text-sm text-muted-foreground">{t('home.successRate')}</p>
+              <p className="text-sm text-muted-foreground">{t('home.appsPublished')}</p>
             </div>
             <div className="text-center">
               <div className="mb-2 text-3xl font-bold text-blue-600 dark:text-blue-400">{t('androidAppTesters.statStartTime')}</div>
@@ -279,7 +279,7 @@ export default function AndroidAppTestersPage() {
               <Button
                 size="lg"
                 className="bg-blue-500 hover:bg-blue-600 text-white font-semibold"
-                onClick={() => navigate(APP_URL)}
+                onClick={() => navigate(APP_SIGNUP_URL)}
               >
                 {t('androidAppTesters.ctaGetTesters')}
                 <ArrowRight className="ml-2 size-4" />

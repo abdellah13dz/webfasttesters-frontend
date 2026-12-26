@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { useRouter } from '@/lib/router';
-import { APP_LOGIN_URL, APP_SUBMIT_APP_URL, APP_URL } from '@/lib/app-urls';
+import { APP_LOGIN_URL, APP_SUBMIT_APP_URL, APP_SIGNUP_URL } from '@/lib/app-urls';
 import { getWhatsAppUrl } from '@/lib/contact';
 import { useLanguage } from '@/lib/i18n/context';
 import { Card, CardContent } from '@/components/ui/card';
@@ -229,7 +229,7 @@ export default function SubmitAppPage() {
               <Button
                 size="lg"
                 className="bg-blue-500 px-8 font-semibold text-white hover:bg-blue-600"
-                onClick={() => navigate(APP_URL)}
+                onClick={() => navigate(APP_SIGNUP_URL)}
               >
                 {t('submitApp.openDashboard')}
                 <ExternalLink className="ml-2 h-4 w-4" />
@@ -500,7 +500,7 @@ export default function SubmitAppPage() {
             </p>
             <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
               <Button
-                onClick={() => navigate(APP_URL)}
+                onClick={() => navigate(APP_SIGNUP_URL)}
                 size="lg"
                 className="cursor-pointer bg-blue-500 px-8 py-6 text-base font-semibold text-white shadow-lg shadow-blue-500/25 hover:bg-blue-600"
               >

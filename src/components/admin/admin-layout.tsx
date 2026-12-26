@@ -92,7 +92,7 @@ export default function AdminLayout({ admin, onLogout, activePage, onNavigate, c
     if (activePage === 'smtp') return 'SMTP Configuration';
     return activePage;
   };
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const [stats, setStats] = useState({
     articles: 0,
     reviews: 0,
@@ -287,7 +287,7 @@ export default function AdminLayout({ admin, onLogout, activePage, onNavigate, c
             <Button
               variant="ghost"
               size="icon"
-              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+              onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
               className="h-9 w-9 rounded-lg transition-colors"
               aria-label="Toggle theme"
             >

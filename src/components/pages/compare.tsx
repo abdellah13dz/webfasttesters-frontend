@@ -219,6 +219,13 @@ const advantages = [
   },
 ];
 
+/**
+ * Hidden until the owner confirms the source. The cost figures have no source,
+ * and nothing in the reviews data matches these three quotes and names.
+ */
+const SHOW_COST_ESTIMATES: boolean = false;
+const SHOW_COMPARE_TESTIMONIALS: boolean = false;
+
 const costItems = [
   {
     labelKey: 'compare.costItemService',
@@ -357,7 +364,7 @@ export default function ComparePage() {
                 <Clock className="h-5 w-5 text-blue-400" />
               </div>
               <div className="text-left">
-                <p className="text-lg font-bold text-foreground">Instant</p>
+                <p className="text-lg font-bold text-foreground">~1 hour</p>
                 <p className="text-xs text-muted-foreground">{t('compare.statAssignment')}</p>
               </div>
             </div>
@@ -639,6 +646,7 @@ export default function ComparePage() {
       {/* ═══════════════════════════════════════════════════════════════════
           COST CALCULATOR
       ═══════════════════════════════════════════════════════════════════ */}
+      {SHOW_COST_ESTIMATES ? (
       <section className="border-t border-border">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 py-16 sm:py-20">
           <div className="text-center mb-10">
@@ -787,10 +795,12 @@ export default function ComparePage() {
           </div>
         </div>
       </section>
+      ) : null}
 
       {/* ═══════════════════════════════════════════════════════════════════
           TESTIMONIALS
       ═══════════════════════════════════════════════════════════════════ */}
+      {SHOW_COMPARE_TESTIMONIALS ? (
       <section className="border-t border-border/40 bg-card/30">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 py-16 sm:py-20">
           <div className="text-center mb-12">
@@ -837,6 +847,7 @@ export default function ComparePage() {
           </div>
         </div>
       </section>
+      ) : null}
 
       <FullDemoCta trackingId="compare_full_demo" />
 

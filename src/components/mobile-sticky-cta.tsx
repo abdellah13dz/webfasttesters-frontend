@@ -10,7 +10,6 @@ import { goToGetStartedPricing, PRICING_SECTION_ID } from '@/lib/pricing-navigat
 import { usePricingPlans } from '@/lib/hooks/use-pricing-plans';
 import { formatPlanPrice } from '@/lib/pricing';
 import { useAppLoggedIn } from '@/lib/hooks/use-app-logged-in';
-import { APP_URL } from '@/lib/app-urls';
 
 /**
  * Mobile-only purchase CTA fixed to the bottom of the viewport.
@@ -82,11 +81,7 @@ export function MobileStickyCta() {
 
   const handleGetStarted = () => {
     trackCta('mobile_sticky_cta');
-    if (isPricingPage) {
-      navigate(APP_URL);
-      return;
-    }
-    goToGetStartedPricing(currentPath, navigate);
+    goToGetStartedPricing(currentPath, navigate, 'mobile_sticky');
   };
 
   return (

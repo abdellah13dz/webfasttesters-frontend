@@ -10,6 +10,8 @@ import { SITE_URL, type PageSeo } from '@/lib/seo';
 import {
   FAST_TESTERS_TUTORIAL_THUMB,
   FAST_TESTERS_TUTORIAL_URL,
+  FAST_TESTERS_TUTORIAL_UPLOAD_DATE,
+  FAST_TESTERS_TUTORIAL_DURATION,
   FAST_TESTERS_TUTORIAL_VIDEO_ID,
 } from '@/lib/tutorial-video';
 
@@ -94,7 +96,7 @@ export function getWebSiteSchema() {
     alternateName: ['FastTesters', 'fasttesters.com'],
     url: SITE_URL,
     publisher: { '@id': `${SITE_URL}/#organization` },
-    inLanguage: ['en', 'es', 'tr', 'ar'],
+    inLanguage: 'en',
     description:
       'Google Play Closed Testing knowledge hub and service — 15 quality testers for $15, assigned after app submission, helping Android developers meet the 12-tester, 14-day production access requirement.',
     about: [
@@ -205,8 +207,8 @@ export function getHowToSchema() {
       {
         '@type': 'HowToStep',
         position: 3,
-        name: 'Testers Start Instantly',
-        text: '15 quality testers are assigned instantly after submission. They install, test, and engage with your app daily.',
+        name: 'Testers Join Your Closed Test',
+        text: '15 testers are assigned after submission, typically within about one hour. They opt in through your closed testing link and install from Google Play.',
       },
       {
         '@type': 'HowToStep',
@@ -226,7 +228,8 @@ export function getVideoObjectSchema() {
     description:
       'Watch how Fast Testers helps Android developers meet the Google Play 12-tester, 14-day closed testing requirement.',
     thumbnailUrl: [FAST_TESTERS_TUTORIAL_THUMB],
-    uploadDate: '2024-01-01T00:00:00Z',
+    uploadDate: FAST_TESTERS_TUTORIAL_UPLOAD_DATE,
+    duration: FAST_TESTERS_TUTORIAL_DURATION,
     contentUrl: FAST_TESTERS_TUTORIAL_URL,
     embedUrl: `https://www.youtube-nocookie.com/embed/${FAST_TESTERS_TUTORIAL_VIDEO_ID}`,
     publisher: { '@id': `${SITE_URL}/#organization` },
@@ -307,10 +310,12 @@ export function getArticleSchema(options: {
         url: `${SITE_URL}${BRAND_LOGO_PATH}`,
       },
     },
-    datePublished: options.datePublished || new Date().toISOString(),
-    dateModified: options.dateModified || options.datePublished || new Date().toISOString(),
+    // Only real dates: a generated "now" would claim an update on every build.
+    ...(options.datePublished ? { datePublished: options.datePublished } : {}),
+    ...(options.dateModified || options.datePublished
+      ? { dateModified: options.dateModified || options.datePublished }
+      : {}),
     ...(options.section ? { articleSection: options.section } : {}),
-    ...(options.keywords ? { keywords: options.keywords } : {}),
     inLanguage: 'en',
     isAccessibleForFree: true,
     mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },

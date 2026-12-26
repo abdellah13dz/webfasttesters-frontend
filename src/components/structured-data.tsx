@@ -70,12 +70,12 @@ function getFaqSchema() {
     {
       question: 'How does Fast Testers work?',
       answer:
-        'The process is simple: Pay $15, submit your Google Play closed testing link, and 15 quality testers are assigned instantly. They test your app for 16 days (covering Google’s 14 consecutive days), then you can apply for production access. Google decides approval.',
+        'The process is simple: Pay $15, submit your Google Play closed testing link, and 15 quality testers are usually assigned within about an hour. They test your app for 16 days (covering Google’s 14 consecutive days), then you can apply for production access. Google decides approval.',
     },
     {
       question: "What's the difference between free and paid testing?",
       answer:
-        'Free testing means finding testers on your own through forums and social media, which takes longer with no guarantee. Our Google Play Closed Testing service ($15) provides 15 quality testers assigned instantly. Google decides production access; refund terms are on the refund policy page.',
+        'Free testing means finding testers on your own through forums and social media, which takes longer with no guarantee. Our Google Play Closed Testing service ($15) provides 15 quality testers, usually assigned within about an hour. Google decides production access; refund terms are on the refund policy page.',
     },
     {
       question: 'What if my app gets rejected?',

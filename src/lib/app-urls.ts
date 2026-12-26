@@ -31,6 +31,20 @@ export const APP_HOST = 'app.fasttesters.com';
 
 export const COMMUNITY_HOST = 'community.fasttesters.com';
 
+/**
+ * New customers: account form first, then the credits page. `APP_URL` itself
+ * forwards signed-out visitors to the login form, which is wrong for buyers.
+ */
+export const APP_SIGNUP_URL = 'https://app.fasttesters.com/register?callbackUrl=%2Fdashboard%2Fbilling';
+
+/** `ft_*` names record the button without touching GA4 traffic sources. */
+export function buildSignupUrl(page: string, location = 'page'): string {
+  const url = new URL(APP_SIGNUP_URL);
+  url.searchParams.set('ft_page', page);
+  url.searchParams.set('ft_cta', location);
+  return url.toString();
+}
+
 export const APP_LOGIN_URL = 'https://app.fasttesters.com/login';
 
 /** @deprecated Use APP_URL for sign-up CTAs */

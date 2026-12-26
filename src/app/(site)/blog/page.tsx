@@ -1,4 +1,4 @@
-﻿import type { Metadata } from 'next';
+import type { Metadata } from 'next';
 import Page from '@/components/pages/blog';
 import { JsonLdForPath } from '@/components/site-json-ld';
 import { fetchPublishedArticles } from '@/lib/blog';
@@ -30,6 +30,7 @@ export default async function RoutePage() {
   const listArticles = articles.map((article) => ({
     ...article,
     content: undefined,
+    description: (article.description ?? '').slice(0, 180),
     seoTitle: undefined,
     seoDescription: undefined,
   }));

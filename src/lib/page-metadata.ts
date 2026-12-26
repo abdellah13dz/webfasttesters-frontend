@@ -78,7 +78,6 @@ export function pageSeoToMetadata(path: string, seo: PageSeo): Metadata {
       ? {
           type: 'article',
           locale: 'en_US',
-          alternateLocale: ['es_ES', 'tr_TR', 'ar'],
           url,
           siteName: SITE_NAME,
           title: seo.title,
@@ -100,7 +99,6 @@ export function pageSeoToMetadata(path: string, seo: PageSeo): Metadata {
       : {
           type: 'website',
           locale: 'en_US',
-          alternateLocale: ['es_ES', 'tr_TR', 'ar'],
           url,
           siteName: SITE_NAME,
           title: seo.title,
@@ -124,15 +122,8 @@ export function pageSeoToMetadata(path: string, seo: PageSeo): Metadata {
     publisher: SITE_NAME,
     referrer: 'origin-when-cross-origin',
     alternates: {
+      // No hreflang: translations are switched in the browser and have no URLs of their own.
       canonical: url,
-      languages: {
-        'en-US': url,
-        'x-default': url,
-        // Locale UI is client-switched; prepare hreflang architecture without changing URLs.
-        es: url,
-        tr: url,
-        ar: url,
-      },
     },
     openGraph,
     twitter: {

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { APP_URL } from '@/lib/app-urls';
+import { buildSignupUrl } from '@/lib/app-urls';
 
 /** Anchors the price card + Get Started Now CTA (centered in the viewport on scroll). */
 export const PRICING_SECTION_ID = 'pricing';
@@ -25,12 +25,13 @@ export function scrollToPricingSection() {
   });
 }
 
-/** BUY CTAs go to checkout on the app. Pricing page remains for people who want to confirm $15. */
+/** BUY CTAs go to signup on the app, then its credits page. Pricing page remains for people who want to confirm $15. */
 export function goToGetStartedPricing(
-  _currentPath: string,
+  currentPath: string,
   navigate: (path: string) => void,
+  location?: string,
 ) {
-  navigate(APP_URL);
+  navigate(buildSignupUrl(currentPath, location));
 }
 
 export function usePricingSectionScroll(target: PricingScrollTarget) {

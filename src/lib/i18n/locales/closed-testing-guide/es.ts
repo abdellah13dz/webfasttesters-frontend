@@ -132,7 +132,7 @@ export const closedTestingGuideEs: Record<string, string> = {
   'closedTestingGuide.ch8.item3Desc': 'notas accionables del uso real',
   'closedTestingGuide.ch8.item4Title': 'Soporte',
   'closedTestingGuide.ch8.item4Desc': 'ayuda con la configuración de Play Console y preguntas de prueba',
-  'closedTestingGuide.ch8.item5Title': 'Garantía de acceso a producción',
+  'closedTestingGuide.ch8.item5Title': 'Condiciones de reembolso',
   'closedTestingGuide.ch8.item5Desc':
     'reembolso si Google rechaza tras completar nuestro periodo de prueba (aplican términos)',
   'closedTestingGuide.ch8.p1':
@@ -151,7 +151,7 @@ export const closedTestingGuideEs: Record<string, string> = {
   'closedTestingGuide.ch9.rowCost': 'Coste típico',
   'closedTestingGuide.ch9.rowCostFt': '15 $ único',
   'closedTestingGuide.ch9.rowCostDiy': 'Gratis pero mucho tiempo',
-  'closedTestingGuide.ch9.rowRefund': 'Garantía de reembolso',
+  'closedTestingGuide.ch9.rowRefund': 'Condiciones de reembolso',
   'closedTestingGuide.ch9.yes': 'Sí',
   'closedTestingGuide.ch9.no': 'No',
   'closedTestingGuide.ch9.p2':
