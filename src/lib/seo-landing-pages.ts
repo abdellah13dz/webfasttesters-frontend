@@ -1,5 +1,6 @@
 import type { ArticleDiagram } from '@/lib/article-guides';
 import type { SiteVideoKey } from '@/lib/tutorial-video';
+import type { ScreenshotKey } from '@/components/article/screenshot-figure';
 
 export interface SeoLandingFaq {
   question: string;
@@ -23,6 +24,7 @@ export interface SeoLandingPageConfig {
   ogImage?: string;
   diagram?: ArticleDiagram;
   video?: SiteVideoKey;
+  screenshot?: ScreenshotKey;
   /** Override default hero CTA (Start Closed Testing → app). */
   heroCta?: { label: string; href: string };
   heroSecondaryCta?: { label: string; href: string };
@@ -60,6 +62,7 @@ function section(heading: string, body: string) {
 export const SEO_LANDING_PAGES: Record<string, SeoLandingPageConfig> = {
   'google-play-12-testers': {
     slug: 'google-play-12-testers',
+    screenshot: 'productionRequirements',
     title: 'Google Play 12 Testers for 14 Days (2026 Guide)',
     metaDescription:
       'Google Play requires 12 testers for 14 consecutive days before production access. Fast Testers assigns 15 testers for 16 days for $15 in about 1 hour.',
@@ -120,6 +123,7 @@ The three extra testers and two extra days are a margin, not a Google rule. Afte
 
   'google-play-14-day-testing': {
     slug: 'google-play-14-day-testing',
+    screenshot: 'productionRequirements',
     title: 'Google Play 14-Day Closed Testing Requirement',
     metaDescription:
       'Google Play’s 14 consecutive days of closed testing, how the clock starts, and how 15 testers for 16 days covers the rule.',
@@ -176,6 +180,7 @@ Keep your closed test running until you have an answer. If Google asks for more 
 
   'google-play-personal-developer-account': {
     slug: 'google-play-personal-developer-account',
+    screenshot: 'productionRequirements',
     title: 'Google Play Personal Developer Account Testing Rules | Fast Testers',
     metaDescription:
       'New personal Google Play developer accounts must complete 12 testers for 14 days before production. Learn account types, rules, and the fastest path to publish.',
@@ -217,6 +222,7 @@ Only if you really are publishing for an organization. Google verifies organizat
 
   'google-play-testing-service': {
     slug: 'google-play-testing-service',
+    screenshot: 'dashboard',
     title: 'Google Play Testing Service: 15 Testers for $15',
     metaDescription:
       'Professional Google Play closed-testing service: 15 real Android testers for 16 days for $15, covering Google’s 12 testers / 14 consecutive days. Google decides production access.',
@@ -281,6 +287,7 @@ We do not use bots or emulators, and we do not sell installs, ratings or reviews
 
   'android-closed-testing': {
     slug: 'android-closed-testing',
+    screenshot: 'closedRelease',
     title: 'Android Closed Testing — Complete Guide for Google Play | Fast Testers',
     metaDescription:
       'Learn Android closed testing on Google Play: setup, tester management, 14-day rules, and how to graduate to production with real testers.',

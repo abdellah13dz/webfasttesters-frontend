@@ -20,7 +20,8 @@ import {
 } from '@/lib/blog-snippet-overrides';
 import { isHtmlArticleContent } from '@/lib/article-content';
 import { enhanceArticleHtml, type ArticleTocItem } from '@/lib/article-enhance';
-import { getArticleGuide } from '@/lib/article-guides';
+import { readingMinutes } from '@/lib/article-cleanup';
+import { getArticleGuide, getArticleVideo } from '@/lib/article-guides';
 import { BLOG_CANONICAL_REDIRECTS } from '@/lib/blog-canonical-redirects';
 import { BRAND_OG_IMAGE_PATH } from '@/lib/brand';
 import { Breadcrumbs } from '@/components/breadcrumbs';
@@ -30,6 +31,7 @@ import { ArticleCta } from '@/components/article/article-cta';
 import { ArticleFeedback } from '@/components/article/article-feedback';
 import { ArticleGuideBlock } from '@/components/article/article-guide';
 import { ArticleTocMobile, ArticleTocSidebar } from '@/components/article/article-toc';
+import { VideoEmbed } from '@/components/article/video-embed';
 import { ArticleHtmlBody } from '@/components/article-html-body';
 import { MarkdownContent } from '@/components/markdown-content';
 import { BlogCoverImage } from '@/components/blog-cover-image';
@@ -128,9 +130,14 @@ export default function BlogArticlePage({
         const enhanced = enhanceArticleHtml(current.content ?? '', {
           title: current.title,
           redirects: BLOG_CANONICAL_REDIRECTS,
+          slug,
         });
         setRawArticle(current);
-        setArticle(mapApiArticle({ ...current, content: enhanced.html }));
+        setArticle(mapApiArticle({
+            ...current,
+            content: enhanced.html,
+            readTime: `${readingMinutes(enhanced.html)} min read`,
+          }));
         setToc(enhanced.toc);
         setRelatedArticles(related);
       } catch {
@@ -208,6 +215,7 @@ export default function BlogArticlePage({
   }
 
   const guide = getArticleGuide(slug);
+  const video = guide?.video ? undefined : getArticleVideo(slug);
   const updated = rawArticle ? articleEditedAt(rawArticle) : null;
 
   const share = async () => {
@@ -321,6 +329,15 @@ export default function BlogArticlePage({
             ) : (
               <MarkdownContent content={article.content} />
             )}
+
+            {video ? (
+              <section aria-labelledby="article-video" className="mt-12">
+                <h2 id="article-video" className="mb-4 text-2xl font-semibold">
+                  {video === 'setup' ? 'Watch the closed testing setup' : 'See how a Fast Testers test runs'}
+                </h2>
+                <VideoEmbed video={video} />
+              </section>
+            ) : null}
 
             <div className="mt-12 border-t border-border pt-6">
               <ArticleFeedback slug={slug} />

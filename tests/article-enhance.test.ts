@@ -8,14 +8,14 @@ test('removes a repeated title and demotes any other H1', () => {
   const { html } = run('<h1>My Title</h1><p>a</p><h1 class="x">Other</h1>');
   assert.doesNotMatch(html, /<h1/);
   assert.doesNotMatch(html, /My Title/);
-  assert.match(html, /<h2 class="x" id="other">Other<\/h2>/);
+  assert.match(html, /<h2 id="other">Other<\/h2>/);
 });
 
-test('unwraps a stored web page but keeps its styles', () => {
+test('unwraps a stored web page and drops its styles', () => {
   const { html } = run(
     '<!DOCTYPE html><html><head><title>T</title><link rel="canonical" href="https://yourdomain.com/a"><style>.a{color:red}</style></head><body><p>Hi</p><script type="application/ld+json">{}</script></body></html>'
   );
-  assert.equal(html.replace(/\s/g, ''), '<style>.a{color:red}</style><p>Hi</p>');
+  assert.equal(html.replace(/\s/g, ''), '<p>Hi</p>');
 });
 
 test('removes editor notes', () => {

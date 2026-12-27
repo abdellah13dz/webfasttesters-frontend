@@ -83,6 +83,14 @@ export function getArticleCta(slug: string): ArticleCtaCopy {
   return CTA[getArticleTopic(slug)];
 }
 
+/** The video shown under an article, when one fits its topic. */
+export function getArticleVideo(slug: string): SiteVideoKey | undefined {
+  const topic = getArticleTopic(slug);
+  if (topic === 'setup' || topic === 'requirement') return 'setup';
+  if (topic === 'service' || topic === 'production') return 'walkthrough';
+  return undefined;
+}
+
 export type ArticleDiagram = 'rule-vs-service' | 'consecutive-days' | 'application';
 
 export interface ArticleSource {
@@ -195,6 +203,171 @@ const GUIDES: Record<string, ArticleGuide> = {
       'If a tester leaves and comes back, their earlier days are lost. Their 14 days must be consecutive.',
       'Inviting someone is not enough. They must accept the opt-in link.',
     ],
+    sources: [SOURCES.requirement],
+    checked: CHECKED,
+  },
+  'google-play-closed-testing-requirements-new-developers': {
+    answer:
+      'New personal developer accounts, created after November 13, 2023, must run a closed test before they can apply for production. You need at least 12 testers opted in for the last 14 days in a row. Organization accounts and older personal accounts are not covered by this rule.',
+    diagram: 'consecutive-days',
+    table: {
+      caption: 'From new account to public release',
+      head: ['Step', 'Where', 'What you need'],
+      rows: [
+        ['Finish app setup', 'Dashboard', 'Store listing, content rating, privacy policy, Data safety form'],
+        ['Publish a closed release', 'Test and release > Testing > Closed testing', 'An app bundle, countries and testers'],
+        ['Hold the test', 'Dashboard shows the count', '12 or more testers opted in for 14 days in a row'],
+        ['Apply for production', 'Dashboard > Apply for production', 'Answers about your test, your app and your readiness'],
+        ['Wait for Google', 'Email to the account owner', 'Usually 7 days or less'],
+      ],
+    },
+    sources: [SOURCES.requirement, SOURCES.setup],
+    checked: CHECKED,
+  },
+  'closed-testing-google-play-guide': {
+    answer:
+      'Closed testing lets people you choose install your app from Google Play before it is public. You add them by email list or Google Group, they accept an opt-in link, and their feedback does not affect your public rating.',
+    consoleSteps: true,
+    video: 'setup',
+    table: {
+      caption: 'Closed testing compared with the other tracks',
+      head: ['Track', 'Who can join', 'Good for'],
+      rows: [
+        ['Internal testing', 'Up to 100 testers you list', 'Quick checks of a new build'],
+        ['Closed testing', 'Testers you add by list or group', 'Wider feedback, and the test Google asks new personal accounts for'],
+        ['Open testing', 'Anyone with the link', 'A public beta, once you have production access'],
+      ],
+    },
+    points: [
+      'An email list holds up to 2,000 addresses, and a track can use up to 50 lists.',
+      'After the first release, the opt-in link can take several hours to work.',
+    ],
+    sources: [SOURCES.setup, SOURCES.requirement],
+    checked: CHECKED,
+  },
+  'closed-testing-vs-internal-testing-google-play-console-revised': {
+    answer:
+      'Use internal testing for fast checks with up to 100 people. Use closed testing for wider feedback, and because it is the only test that counts toward production access on a new personal account.',
+    table: {
+      caption: 'Internal testing and closed testing side by side',
+      head: ['', 'Internal testing', 'Closed testing'],
+      rows: [
+        ['Testers', 'Up to 100', 'Email lists of up to 2,000 people, or Google Groups'],
+        ['When you can start', 'Before app setup is finished', 'After app setup is finished'],
+        ['Counts toward production access', 'No', 'Yes, with 12 testers for 14 days in a row'],
+        ['Paid apps', 'Free for testers', 'Testers must buy the app'],
+        ['Affects your public rating', 'No', 'No'],
+      ],
+    },
+    points: ['A tester who joined your internal test will not receive the closed version until they leave the internal test.'],
+    sources: [SOURCES.setup, SOURCES.requirement],
+    checked: CHECKED,
+  },
+  'internal-testing-vs-production-release': {
+    answer:
+      'Internal testing shares a build with up to 100 people you choose. A production release is public. You cannot use internal testing to unlock production on a new personal account: Google asks for a closed test first.',
+    table: {
+      caption: 'Internal testing and production',
+      head: ['', 'Internal testing', 'Production'],
+      rows: [
+        ['Who can install', 'Up to 100 testers you list', 'Everyone in the countries you choose'],
+        ['Public ratings', 'Feedback is private', 'Ratings are public'],
+        ['Needed before it', 'Nothing, it is optional', 'App setup, and production access on new personal accounts'],
+        ['Counts toward production access', 'No', 'Not applicable'],
+      ],
+    },
+    sources: [SOURCES.setup, SOURCES.requirement],
+    checked: CHECKED,
+  },
+  'closed-testing-vs-firebase-app-distribution': {
+    answer:
+      'Firebase App Distribution is good for sending builds to your own team. It does not count toward Google Play production access, because testers must opt in to a closed test on Google Play itself.',
+    table: {
+      caption: 'Which one to use',
+      head: ['', 'Firebase App Distribution', 'Google Play closed testing'],
+      rows: [
+        ['Counts toward production access', 'No', 'Yes'],
+        ['How testers install', 'From a Firebase invite', 'From Google Play, after opting in'],
+        ['Best for', 'Frequent early builds', 'The final test before you apply for production'],
+      ],
+    },
+    sources: [SOURCES.requirement, SOURCES.setup],
+    checked: CHECKED,
+  },
+  'google-groups-not-working': {
+    answer:
+      'Most Google Group problems come from one of three things: the tester has not joined the group, they are using a different Google account in the Play Store, or the closed release is not live yet. Only members of the group can join your test.',
+    table: {
+      caption: 'Find the cause',
+      head: ['What the tester sees', 'Likely cause', 'Fix'],
+      rows: [
+        ['“App not available” on the opt-in page', 'They are not a member of the group', 'Join the group, then open the link again'],
+        ['It works on the web but not on the phone', 'The Play Store uses another Google account', 'Switch to the account that joined the group'],
+        ['The link does nothing yet', 'The first release is still in review or just went live', 'Wait: a first release can take several hours'],
+        ['They cannot join the group', 'The group only accepts invited members', 'Let people join, or add them yourself'],
+        ['They still get an older version', 'They are also in your internal test', 'Leave the internal test first'],
+      ],
+    },
+    sources: [SOURCES.setup],
+    checked: CHECKED,
+  },
+  'how-to-use-google-groups-for-closed-testing': {
+    answer:
+      'Create a Google Group, let your testers join it, then enter the group’s email address on the Testers tab of your closed testing track. After that you manage testers in the group and do not need to edit Play Console again.',
+    table: {
+      caption: 'Google Group or email list?',
+      head: ['', 'Google Group', 'Email list'],
+      rows: [
+        ['Size', 'No limit on members', 'Up to 2,000 addresses per list'],
+        ['Who adds people', 'Testers can join themselves', 'You add each address'],
+        ['Where you manage it', 'Google Groups', 'Play Console'],
+        ['Watch out for', 'People must join the group first', 'Uploading a CSV replaces the list'],
+      ],
+    },
+    points: ['Joining the group is not enough. Each tester must also open the opt-in link and accept.'],
+    sources: [SOURCES.setup],
+    checked: CHECKED,
+  },
+  'publish-app-google-play': {
+    answer:
+      'To publish, create the app in Play Console, finish the setup tasks, upload an app bundle and send the release for review. On a personal account created after November 13, 2023, you also have to run a closed test and get production access first.',
+    diagram: 'application',
+    points: [
+      'Most reviews finish within seven days, and Google says some take longer.',
+      'Leave at least a week between submitting and your launch date.',
+    ],
+    sources: [SOURCES.publish, SOURCES.requirement, SOURCES.prepare],
+    checked: CHECKED,
+  },
+  'app-rejected-google-play': {
+    answer:
+      'Read the rejection email first: it names the policy and often shows where the problem is. Fix it in the app or the store listing, then send the changes for review again. If only an update was rejected, your live version stays available.',
+    table: {
+      caption: 'What each decision means',
+      head: ['Decision', 'What happens to your app', 'What to do'],
+      rows: [
+        ['Update rejected', 'The previous version stays live', 'Fix the issue and resubmit'],
+        ['App rejected', 'The app is not published', 'Fix the policy issue and resubmit'],
+        ['Suspended', 'The app is removed from Google Play', 'Appeal, if you believe it was a mistake'],
+        ['Production access not granted', 'You stay in testing', 'Keep testing, act on feedback and apply again'],
+      ],
+    },
+    sources: [SOURCES.publish, SOURCES.prepare, SOURCES.requirement],
+    checked: CHECKED,
+  },
+  'need-12-testers-for-google-play-fastest-solution': {
+    answer:
+      'The 14 days cannot be shortened, so the only thing you can speed up is finding testers. Ask people who will stay for two weeks, invite more than 12, and check that each one accepts the opt-in link.',
+    diagram: 'rule-vs-service',
+    table: {
+      caption: 'Ways to find testers',
+      head: ['Option', 'Cost', 'Main risk'],
+      rows: [
+        ['Friends and colleagues', 'Free', 'Some forget to opt in or leave early'],
+        ['Tester exchange communities', 'Free, but you test other apps', 'People leave once you have tested theirs'],
+        ['Fast Testers', '$15 per app, 15 testers for 16 days', 'Google still makes the final decision'],
+      ],
+    },
     sources: [SOURCES.requirement],
     checked: CHECKED,
   },

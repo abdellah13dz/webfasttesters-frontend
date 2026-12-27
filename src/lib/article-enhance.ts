@@ -1,10 +1,14 @@
 /**
  * Cleans stored article HTML before it is rendered and builds the table of contents.
  *
- * Pure string functions: no DOM and no imports, so the server and browser always produce
+ * Pure string functions: no DOM and only relative imports, so the server and browser always produce
  * the same markup and the rules can be unit tested with `npm run test:unit`.
  * The stored CMS content is never modified.
  */
+
+import { correctClaims, removeInventedPractice, removePadding } from './article-cleanup.ts';
+import { addFigures } from './article-figures.ts';
+import { normalizeArticleMarkup } from './article-normalize.ts';
 
 export interface ArticleTocItem {
   id: string;
@@ -20,6 +24,8 @@ export interface EnhanceArticleOptions {
   title: string;
   /** Old slug → new path, so links go straight to the final page. */
   redirects?: Record<string, string>;
+  /** Enables the screenshots chosen for this article. */
+  slug?: string;
 }
 
 const ENTITIES: Record<string, string> = {
@@ -155,10 +161,15 @@ function addHeadingIds(html: string): EnhancedArticle {
 
 export function enhanceArticleHtml(html: string, options: EnhanceArticleOptions): EnhancedArticle {
   let out = unwrapDocument(html);
+  out = correctClaims(out);
+  out = removePadding(out, { keepDiyComparison: /cost|hire|service|worth|diy|recruit/.test(options.slug ?? '') });
   out = removeEditorNotes(out);
-  out = fixH1(out, options.title);
   out = removeStoredToc(out);
+  out = normalizeArticleMarkup(out);
+  out = removeInventedPractice(out);
+  out = fixH1(out, options.title);
   out = labelStockExamples(out);
   out = fixLinks(out, options.redirects ?? {});
+  if (options.slug) out = addFigures(out, options.slug);
   return addHeadingIds(out);
 }

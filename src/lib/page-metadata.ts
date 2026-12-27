@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { articleEditedAt } from '@/lib/blog';
 import { BRAND_OG_IMAGE_PATH } from '@/lib/brand';
 import { applyBlogSnippetOverride } from '@/lib/blog-snippet-overrides';
 import {
@@ -188,7 +189,7 @@ export function buildBlogArticleMetadata(
     ogImage: article.coverImage || BRAND_OG_IMAGE_PATH,
     type: 'article',
     publishedTime: article.createdAt,
-    modifiedTime: article.updatedAt || article.createdAt,
+    modifiedTime: articleEditedAt(article) ?? article.createdAt,
     section: article.category,
     tags: [article.category, 'Google Play', 'Android app testing'],
   });

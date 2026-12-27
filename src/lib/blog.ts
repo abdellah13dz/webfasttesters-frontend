@@ -1,3 +1,4 @@
+import { CLEANUP_DATE, isCleanedArticle } from '@/lib/article-cleanup';
 import { apiUrl } from '@/lib/api';
 import { mergeKeywords } from '@/lib/seo-keywords';
 
@@ -84,9 +85,11 @@ export interface ApiArticle {
 const BULK_SAVE_END = Date.parse('2026-12-27T00:00:00Z');
 
 /** When the article was really edited after publication, or null. */
-export function articleEditedAt(article: Pick<ApiArticle, 'createdAt' | 'updatedAt'>): string | null {
+export function articleEditedAt(article: Pick<ApiArticle, 'createdAt' | 'updatedAt' | 'content'>): string | null {
   const updated = article.updatedAt ? Date.parse(article.updatedAt) : NaN;
-  if (!Number.isFinite(updated) || updated < BULK_SAVE_END) return null;
+  if (!Number.isFinite(updated) || updated < BULK_SAVE_END) {
+    return article.content && isCleanedArticle(article.content) ? CLEANUP_DATE : null;
+  }
   return updated - Date.parse(article.createdAt) > 86_400_000 ? article.updatedAt! : null;
 }
 

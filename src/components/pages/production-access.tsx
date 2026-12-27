@@ -21,6 +21,7 @@ import {
 } from 'lucide-react'
 import { AppSetupGuideCta } from '@/components/app-setup-guide-cta'
 import { Diagram } from '@/components/article/diagrams'
+import { ScreenshotFigure } from '@/components/article/screenshot-figure'
 import { FullDemoCta } from '@/components/full-demo-cta'
 
 const steps = [
@@ -149,6 +150,7 @@ export default function ProductionAccessPage() {
 
       <div className="mx-auto max-w-4xl px-4 pb-12 sm:px-6 lg:px-8">
         <Diagram name="application" />
+        <ScreenshotFigure name="productionRequirements" className="mt-10" />
       </div>
 
       {/* What is Production Access */}

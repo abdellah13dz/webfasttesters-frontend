@@ -808,6 +808,43 @@ body {
   background-color: var(--muted);
 }
 
+.blog-article-content .article-note {
+  margin: 1.5em 0;
+  padding: 1em 1.25em;
+  border: 1px solid var(--article-quote-border);
+  border-radius: 0.5rem;
+  background: var(--article-quote-bg);
+}
+.blog-article-content .article-note--warning {
+  border-color: color-mix(in oklch, #d97706 45%, var(--border));
+  background: color-mix(in oklch, #d97706 9%, var(--background));
+}
+.blog-article-content .article-note > :first-child { margin-top: 0; }
+.blog-article-content .article-note > :last-child { margin-bottom: 0; }
+.blog-article-content dt { margin-top: 1em; font-weight: 600; color: var(--article-heading); }
+.blog-article-content dd { margin: 0.25em 0 0; }
+.blog-article-content details {
+  border-bottom: 1px solid var(--article-border);
+  padding: 0.75em 0;
+}
+.blog-article-content summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--article-heading);
+}
+.blog-article-content .article-figure { margin: 1.75em 0; }
+.blog-article-content .article-figure a { display: block; }
+.blog-article-content .article-figure img {
+  width: 100%;
+  border: 1px solid var(--article-border);
+}
+.blog-article-content .article-figure figcaption {
+  margin-top: 0.6em;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+
 /* Scrollable tables — markdown + HTML articles */
 .blog-article-content .article-table-scroll,
 .article-html-preview .article-table-scroll,
@@ -846,7 +883,7 @@ body {
   text-align: start;
   vertical-align: top;
   color: var(--article-text, var(--foreground));
-  word-break: break-word;
+  overflow-wrap: break-word;
 }
 
 .blog-article-content th,
@@ -1167,5 +1204,12 @@ body {
   .animate-particle,
   .animate-arrow-bounce {
     animation: none !important;
+  }
+}
+
+/* One thing at a time on phones: the price bar and chat button follow the cookie choice. */
+@media (max-width: 767px) {
+  html[data-cookie-notice] :is([data-mobile-sticky-cta], [data-floating-chat]) {
+    display: none;
   }
 }

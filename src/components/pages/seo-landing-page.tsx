@@ -18,6 +18,7 @@ import { ArrowRight } from 'lucide-react';
 import { AiCitationSummary } from '@/components/ai-citation-summary';
 import { Diagram } from '@/components/article/diagrams';
 import { VideoEmbed } from '@/components/article/video-embed';
+import { ScreenshotFigure } from '@/components/article/screenshot-figure';
 import { TRUSTPILOT_REVIEW_URL, TRUSTPILOT_SNAPSHOT } from '@/lib/trustpilot';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -150,6 +151,7 @@ export function SeoLandingPage({ config }: SeoLandingPageProps) {
         {config.keyTakeaways?.length ? (
           <AiCitationSummary takeaways={config.keyTakeaways} lastReviewed={config.lastReviewed} className="mb-12" />
         ) : null}
+        {config.screenshot ? <ScreenshotFigure name={config.screenshot} className="mb-12" /> : null}
         {config.diagram ? (
           <div className="mb-12">
             <Diagram name={config.diagram} />

@@ -3,6 +3,7 @@ import { notFound, permanentRedirect } from 'next/navigation';
 import BlogArticlePage from '@/components/pages/blog-article';
 import { JsonLdForPath } from '@/components/site-json-ld';
 import { isHtmlArticleContent } from '@/lib/article-content';
+import { readingMinutes } from '@/lib/article-cleanup';
 import { enhanceArticleHtml } from '@/lib/article-enhance';
 import { BLOG_CANONICAL_REDIRECTS, getBlogCanonicalRedirect } from '@/lib/blog-canonical-redirects';
 import {
@@ -63,8 +64,10 @@ export default async function BlogSlugPage({ params }: Props) {
 
   const content = article.content ?? '';
   const enhanced = isHtmlArticleContent(content)
-    ? enhanceArticleHtml(content, { title: article.title, redirects: BLOG_CANONICAL_REDIRECTS })
+    ? enhanceArticleHtml(content, { title: article.title, redirects: BLOG_CANONICAL_REDIRECTS, slug })
     : { html: content, toc: [] };
+
+  const editedAt = articleEditedAt(article);
 
   const path = `/blog/${slug}`;
   const title = article.seoTitle?.trim() || article.title;
@@ -82,13 +85,18 @@ export default async function BlogSlugPage({ params }: Props) {
           description,
           image: article.coverImage || undefined,
           datePublished: article.createdAt,
-          dateModified: articleEditedAt(article) ?? article.createdAt,
+          dateModified: editedAt ?? article.createdAt,
           section: article.category,
         }}
       />
       <BlogArticlePage
         slug={slug}
-        initialArticle={{ ...article, content: enhanced.html }}
+        initialArticle={{
+          ...article,
+          content: enhanced.html,
+          readTime: `${readingMinutes(enhanced.html)} min read`,
+          updatedAt: editedAt ?? article.updatedAt,
+        }}
         initialRelated={relatedArticles}
         initialToc={enhanced.toc}
       />
