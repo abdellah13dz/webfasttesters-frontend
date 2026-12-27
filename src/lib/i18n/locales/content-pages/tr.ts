@@ -42,7 +42,7 @@ export const contentPagesTr: Record<string, string> = {
   'androidAppTesters.feature3Title': "Gerçek geri bildirim",
   'androidAppTesters.feature4Desc': "Test uzmanlarımız 16 gün boyunca aktif kalır ve Google Play’in 14 ardışık gününü kapsar. Katılımı günlük izler ve sürekli kapsam sağlamak için inaktif olan test uzmanlarını değiştiririz.",
   'androidAppTesters.feature4Title': "16 günlük kapsam",
-  'androidAppTesters.feature5Desc': "Hata raporları, UX geri bildirimi, cihaza özel sorunlar ve ekran görüntüleri içeren ayrıntılı test raporları alın. Uygulamanızı geliştirmek ve Google Play incelemesini geçmek için ihtiyacınız olan her şey.",
+  'androidAppTesters.feature5Desc': "Hata raporları, UX geri bildirimi, cihaza özel sorunlar ve ekran görüntüleri içeren ayrıntılı test raporları alın. Üretim erişimine başvurmadan önce uygulamanızı geliştirmek için kullanın.",
   'androidAppTesters.feature5Title': "Kapsamlı raporlar",
   'androidAppTesters.heroBadge': "Android uygulama testi",
   'androidAppTesters.heroDescription': "Reddit, Discord veya arkadaşlar arasında test uzmanı aramayı bırakın. Saatler içinde uygulamanıza 15 doğrulanmış Android test uzmanı atansın — gerçek insanlar, gerçek cihazlar, gerçek geri bildirim.",

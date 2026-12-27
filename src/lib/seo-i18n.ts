@@ -43,9 +43,7 @@ export const PAGE_SEO_I18N_KEYS: Record<string, string> = {
 };
 
 function getSeoString(lang: Language, key: string): string | undefined {
-  const value = seoTranslations[lang]?.[key];
-  if (value) return value;
-  return seoTranslations.en[key];
+  return seoTranslations[lang]?.[key];
 }
 
 export function localizePageSeo(
@@ -53,7 +51,10 @@ export function localizePageSeo(
   seo: PageSeo,
   language: Language
 ): PageSeo {
-  const prefix = PAGE_SEO_I18N_KEYS[path] ?? 'default';
+  // English keeps the tags the server sent. A page without a translation keeps its own tags too:
+  // falling back to the home page title gave every landing page the same title once scripts ran.
+  const prefix = PAGE_SEO_I18N_KEYS[path];
+  if (language === 'en' || !prefix) return seo;
   const title = getSeoString(language, `seo.${prefix}Title`);
   const description = getSeoString(language, `seo.${prefix}Description`);
 

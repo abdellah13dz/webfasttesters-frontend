@@ -3,7 +3,7 @@
  * Keeps FAQ rich results / LLM citations aligned with on-page answers.
  */
 import { en } from '@/lib/i18n/locales/en';
-import { HOME_FAQ_PREVIEW, PRICING_FAQ, getFullFaqI18nItems } from '@/lib/faq-i18n-items';
+import { HIRE_TESTERS_FAQ, HOME_FAQ_PREVIEW, PRICING_FAQ, getFullFaqI18nItems } from '@/lib/faq-i18n-items';
 
 export type FaqSchemaEntry = { question: string; answer: string };
 
@@ -17,6 +17,10 @@ function entryFromKeys(questionKey: string, answerKey: string): FaqSchemaEntry {
 /** Homepage FAQ accordion (preview items only). */
 export function getHomeFaqSchemaEntries(): FaqSchemaEntry[] {
   return HOME_FAQ_PREVIEW.map((i) => entryFromKeys(`homeFaq.fallback${i}Q`, `homeFaq.fallback${i}A`));
+}
+
+export function getHireTestersFaqSchemaEntries(): FaqSchemaEntry[] {
+  return HIRE_TESTERS_FAQ.map((i) => entryFromKeys(`homeFaq.fallback${i}Q`, `homeFaq.fallback${i}A`));
 }
 
 /** Full /faq page = home FAQs + supplemental. */

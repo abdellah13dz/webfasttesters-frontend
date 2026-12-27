@@ -20,10 +20,10 @@ export { SITE_KEYWORDS, DEFAULT_KEYWORDS_META, mergeKeywords } from './seo-keywo
 
 /** Canonical site-wide SEO title and description (Google Play Closed Testing service). */
 export const SEO_DEFAULT_TITLE =
-  'Fast Testers | Google Play Closed Testing Service — 12 Testers for 14 Days';
+  'Fast Testers | Google Play Closed Testing Service, $15';
 
 export const SEO_DEFAULT_DESCRIPTION =
-  'Google requires 12 testers for 14 consecutive days. Fast Testers provides 15 real testers for 16 days for $15 one-time so you can complete closed testing and apply for production access. Google decides approval.';
+  'Get 15 real testers for 16 days in your Google Play closed test for $15 per app. Covers Google’s rule of 12 testers for 14 days. No subscription.';
 
 export const defaultSeo: PageSeo = {
   title: SEO_DEFAULT_TITLE,
@@ -48,9 +48,9 @@ export const pageSeoConfig: Record<string, PageSeo> = {
   },
 
   '/how-it-works': {
-    title: 'How Fast Testers Works | Google Play Closed Testing in 4 Steps',
+    title: 'How Google Play Closed Testing Works | Fast Testers',
     description:
-      'Pay $15, submit your closed testing link, get 15 testers, usually assigned within about an hour, and complete a 16-day cycle that covers Google’s 14-day requirement. See the exact process.',
+      'Order for $15, send your closed testing link, and 15 testers join, usually within about an hour. See your part and ours on each of the 16 days.',
     keywords: mergeKeywords('how app testing works', 'google play testing process', '12 testers process'),
     ogImage: '/images/illustrations/how-it-works.png',
     type: 'website',
@@ -59,7 +59,7 @@ export const pageSeoConfig: Record<string, PageSeo> = {
   '/pricing': {
     title: 'Pricing — $15 Google Play Closed Testing | Fast Testers',
     description:
-      'One-time $15 per app: 15 quality testers, ~1-hour assignment, 16-day closed testing (covers Google’s 14 consecutive days). Google decides production access. No subscription.',
+      'Google Play closed testing costs $15 per app, paid once: 15 real testers, 16 days, two reports. 10% off orders of more than 5 apps. No subscription.',
     keywords: mergeKeywords('app testing pricing', 'google play testing cost', '$15 app testing'),
     ogImage: BRAND_OG_IMAGE_PATH,
     type: 'website',
@@ -75,9 +75,9 @@ export const pageSeoConfig: Record<string, PageSeo> = {
   },
 
   '/about-us': {
-    title: 'About Us - Fast Testers | Helping Developers Meet Google Play Standards',
+    title: 'About Fast Testers | Closed Testing by Hassil LLC',
     description:
-      'Learn about Fast Testers mission to help Android developers navigate Google Play testing requirements and achieve production access faster.',
+      'Who runs Fast Testers, why we started, how to reach us, and what we do for Android developers who need a Google Play closed test.',
     keywords: DEFAULT_KEYWORDS_META,
     ogImage: '/images/illustrations/team-testers.png',
     type: 'website',
@@ -86,14 +86,14 @@ export const pageSeoConfig: Record<string, PageSeo> = {
   '/reviews': {
     title: 'Reviews - Fast Testers | Google Play Closed Testing',
     description:
-      'Read reviews from developers who used Fast Testers to complete Google Play closed testing: 15 testers for 16 days for $15, covering the 12-tester / 14-day requirement.',
+      'Read what Android developers say about closed testing with Fast Testers. Each review links to the site where the customer wrote it.',
     keywords: DEFAULT_KEYWORDS_META,
     ogImage: BRAND_OG_IMAGE_PATH,
     type: 'website',
   },
 
   '/support': {
-    title: 'Support Center - Fast Testers | Help & Resources for App Testing',
+    title: 'Closed Testing Help and Support | Fast Testers',
     description:
       'Get help with Google Play testing requirements. Browse our knowledge base, guides, and contact our support team for fast assistance.',
     keywords: DEFAULT_KEYWORDS_META,
@@ -102,16 +102,16 @@ export const pageSeoConfig: Record<string, PageSeo> = {
   },
 
   '/contact-us': {
-    title: 'Contact Us - Fast Testers | Get in Touch for App Testing Help',
+    title: 'Contact Fast Testers | Closed Testing Support',
     description:
-      'Contact the Fast Testers team for help with Google Play testing requirements, account questions, or partnership inquiries. We typically respond within 1–2 business days.',
+      'Ask about your Google Play closed test, an order or several apps at once. Write to Fast Testers and we reply within 1–2 business days.',
     keywords: DEFAULT_KEYWORDS_META,
     ogImage: '/images/illustrations/contact-us.png',
     type: 'website',
   },
 
   '/feedback': {
-    title: 'Feedback - Fast Testers | Share Your Experience & Suggestions',
+    title: 'Send Us Your Feedback | Fast Testers',
     description:
       'Share your feedback about Fast Testers. Help us improve our app testing service and make it easier for developers to meet Google Play requirements.',
     keywords: DEFAULT_KEYWORDS_META,
@@ -138,16 +138,16 @@ export const pageSeoConfig: Record<string, PageSeo> = {
   },
 
   '/refund-policy': {
-    title: 'Refund Policy - Fast Testers | Money-Back Guarantee',
+    title: 'Refund Policy | Fast Testers',
     description:
-      'Fast Testers offers a full refund if your app does not achieve Google Play production access. Read our transparent refund policy and guarantee terms.',
+      'When you can get a refund from Fast Testers: before testers are assigned, or after a full test if your app meets the conditions. Read the exact terms.',
     keywords: DEFAULT_KEYWORDS_META,
     ogImage: BRAND_OG_IMAGE_PATH,
     type: 'website',
   },
 
   '/cancellation-policy': {
-    title: 'Cancellation Policy - Fast Testers | Order & Account Cancellation',
+    title: 'Cancel an Order or Account | Fast Testers',
     description:
       'Learn how to cancel orders and close your Fast Testers account. One-time payments only — no subscriptions. Full refund available before testing begins.',
     keywords: DEFAULT_KEYWORDS_META,
@@ -158,15 +158,14 @@ export const pageSeoConfig: Record<string, PageSeo> = {
   '/account-deletion': {
     title: 'Account Deletion - Fast Testers | Delete Your Account & Data',
     description:
-      'Request deletion of your Fast Testers account and personal data from our website or Android app. Learn what data is deleted, retained, and how long processing takes.',
+      'Ask us to delete your Fast Testers account and personal data. See what is deleted, what we must keep, and how long it takes.',
     keywords: DEFAULT_KEYWORDS_META,
     ogImage: BRAND_OG_IMAGE_PATH,
     type: 'website',
   },
 
   '/app-testing-referral-program': {
-    title:
-      'Referral Program - Fast Testers | Earn Rewards for Referring Developers',
+    title: 'Referral Program: Earn 20% per Order | Fast Testers',
     description:
       'Join the Fast Testers referral program and earn rewards for every developer you refer. Help others meet Google Play testing requirements and get paid.',
     keywords: DEFAULT_KEYWORDS_META,
@@ -175,7 +174,7 @@ export const pageSeoConfig: Record<string, PageSeo> = {
   },
 
   '/referral-policy': {
-    title: 'Referral Policy - Fast Testers | Referral Program Terms & Conditions',
+    title: 'Referral Program Terms | Fast Testers',
     description:
       'Read the Fast Testers referral program policy covering eligibility, reward structure, payout terms, and conditions for referring new developers.',
     keywords: DEFAULT_KEYWORDS_META,
@@ -184,9 +183,9 @@ export const pageSeoConfig: Record<string, PageSeo> = {
   },
 
   '/blog': {
-    title: 'Blog - Fast Testers | Google Play Testing Guides & Android Insights',
+    title: 'Google Play Testing Guides and Articles | Fast Testers',
     description:
-      'Expert guides on Google Play 12-tester policy, Android app testing best practices, and production access tips. Stay updated with Fast Testers blog.',
+      'Guides to Google Play closed testing: the 12 testers rule, Play Console setup, production access, reviews and rejections, written for Android developers.',
     keywords: DEFAULT_KEYWORDS_META,
     ogImage: '/images/blog/blog-12-testers.png',
     type: 'website',
@@ -259,9 +258,9 @@ export const pageSeoConfig: Record<string, PageSeo> = {
   },
 
   '/android-app-testers': {
-    title: 'Hire Android App Testers for Google Play Closed Testing',
+    title: 'Hire 15 Android App Testers for $15 | Fast Testers',
     description:
-      'Hire 15 real Android testers for 16 days for $15. Covers Google’s 12 testers / 14 consecutive days closed-testing rule. Google decides production access.',
+      'Hire real Android testers for your Google Play closed test: 15 people on their own phones for 16 days, with reports. $15 per app, paid once.',
     keywords: mergeKeywords('hire android testers', 'real app testers google play'),
     ogImage: '/images/illustrations/app-testing.png',
     type: 'website',
@@ -321,10 +320,9 @@ export const pageSeoConfig: Record<string, PageSeo> = {
   },
 
   '/google-play-setup-guide': {
-    title:
-      'Google Play Setup Guide - Fast Testers | Complete Developer Setup',
+    title: 'Set Up a Google Play Closed Test, Step by Step',
     description:
-      'Complete guide to setting up your Google Play Developer account, configuring closed testing, and preparing your app for the 12-tester requirement.',
+      'Create the closed testing track, add testers, copy the opt-in link and send the release for review. Six steps with Play Console screenshots.',
     keywords: DEFAULT_KEYWORDS_META,
     ogImage: '/images/blog/guide-publish.png',
     type: 'article',
@@ -358,27 +356,27 @@ export const pageSeoConfig: Record<string, PageSeo> = {
   },
 
   '/google-play-personal-developer-account': {
-    title: 'Google Play Personal Developer Account Testing Rules | Fast Testers',
+    title: 'Personal Developer Account: Google Play Testing Rules',
     description:
-      'New personal Google Play developer accounts must complete 12 testers for 14 days before production.',
+      'New personal developer accounts need 12 testers for 14 days before they can publish. Check whether the rule applies to your account and what to do next.',
     keywords: mergeKeywords('personal developer account google play', 'play console personal account'),
     ogImage: '/images/blog/guide-publish.png',
     type: 'article',
   },
 
   '/google-play-testing-service': {
-    title: 'Google Play Testing Service: 15 Testers for $15',
+    title: 'Google Play Closed Testing Service: 15 Testers for $15',
     description:
-      'Professional Google Play closed-testing service: 15 real Android testers for 16 days for $15, covering the 12 testers / 14 days rule. Google decides approval.',
+      'Closed testing service for Google Play: we add 15 real testers to your app for 16 days for $15. See what is included, the reports and the refund terms.',
     keywords: mergeKeywords('google play testing service', 'professional app testers'),
     ogImage: '/images/illustrations/app-testing.png',
     type: 'website',
   },
 
   '/android-closed-testing': {
-    title: 'Android Closed Testing — Complete Guide for Google Play | Fast Testers',
+    title: 'Internal, Closed or Open Testing on Google Play?',
     description:
-      'Learn Android closed testing on Google Play: setup, tester management, and how to graduate to production.',
+      'Compare the three Google Play testing tracks, see which one counts for production access, and learn how testers join an Android closed test.',
     keywords: mergeKeywords('android closed testing', 'google play closed test'),
     ogImage: '/images/blog/closed-testing.png',
     type: 'article',
@@ -425,7 +423,7 @@ export const pageSeoConfig: Record<string, PageSeo> = {
   '/partners': {
     title: 'Agency & Volume Partnerships | Fast Testers',
     description:
-      'Volume Google Play closed testing for agencies and studios. 15 testers for 16 days per app. Fast Testers is not a Google partner — we supply real testers for Play Console closed testing.',
+      'Closed testing for agencies and studios with several Android apps: 15 real testers for 16 days per app. Ask us for a volume quote.',
     keywords: DEFAULT_KEYWORDS_META,
     ogImage: BRAND_OG_IMAGE_PATH,
     type: 'website',
@@ -453,7 +451,7 @@ export const pageSeoConfig: Record<string, PageSeo> = {
   '/compare': {
     title: 'Fast Testers vs Tester Groups, Fiverr & DIY | Closed Testing',
     description:
-      'Compare Fast Testers ($15, 15 testers, 16 days) with Facebook groups, Telegram, Reddit, Fiverr, and DIY recruiting for Google Play closed testing. Google decides production access.',
+      'Compare Google Play closed testing options: Fast Testers, Facebook and Telegram groups, Reddit, Fiverr, or finding 12 testers yourself.',
     keywords: mergeKeywords(
       'fast testers vs facebook groups',
       'google play testers vs fiverr',
@@ -473,10 +471,9 @@ export const pageSeoConfig: Record<string, PageSeo> = {
   },
 
   '/case-studies': {
-    title:
-      'Case Studies - Fast Testers | Developer Success Stories & Results',
+    title: 'Case Studies: Closed Tests by Real Developers',
     description:
-      'Read real success stories from developers who achieved Google Play production access using Fast Testers. See metrics, timelines, and measurable results.',
+      'Read how Android developers ran their Google Play closed test with Fast Testers, what went wrong, and what they changed before applying.',
     keywords: DEFAULT_KEYWORDS_META,
     ogImage: '/images/illustrations/success-approved.png',
     type: 'website',

@@ -42,7 +42,7 @@ export const contentPagesEs: Record<string, string> = {
   'androidAppTesters.feature3Title': "Retroalimentación genuina",
   'androidAppTesters.feature4Desc': "Nuestros testers permanecen activos durante 16 días, cubriendo los 14 días consecutivos de Google Play. Monitoreamos la participación diariamente y reemplazamos a cualquier tester inactivo para garantizar cobertura continua.",
   'androidAppTesters.feature4Title': "Cobertura de 16 días",
-  'androidAppTesters.feature5Desc': "Recibe informes de pruebas detallados que incluyen informes de errores, retroalimentación de UX, problemas específicos del dispositivo y capturas de pantalla. Todo lo que necesitas para mejorar tu app y superar la revisión de Google Play.",
+  'androidAppTesters.feature5Desc': "Recibe informes de pruebas detallados que incluyen informes de errores, retroalimentación de UX, problemas específicos del dispositivo y capturas de pantalla. Úsalos para mejorar tu app antes de solicitar el acceso a producción.",
   'androidAppTesters.feature5Title': "Informes completos",
   'androidAppTesters.heroBadge': "Pruebas de apps Android",
   'androidAppTesters.heroDescription': "Deja de buscar testers desesperadamente en Reddit, Discord o entre amigos. Obtén 15 testers Android verificados asignados a tu app en horas — personas reales, dispositivos reales, retroalimentación real.",

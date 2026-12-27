@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { ArrowRight, Search } from 'lucide-react';
-import { FramedScreenshot } from '@/components/article/framed-screenshot';
+import { StepArt } from '@/components/marketing/step-art';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -110,7 +110,7 @@ export default function FAQ() {
         <aside>
           <div className="space-y-6 lg:sticky lg:top-24">
             <div className="rounded-xl border border-blue-600/25 bg-blue-600/5 p-5 dark:border-blue-400/30 dark:bg-blue-400/10">
-              <FramedScreenshot name="timeline" className="mb-5 shadow-none" />
+              <StepArt name="testers" className="mb-5 min-h-0 p-5" />
               <h2 className="text-lg font-semibold">{t('faq.startTitle')}</h2>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t('faq.startBody')}</p>
               <Button

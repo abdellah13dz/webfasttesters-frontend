@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { CroHero } from '@/components/home/cro-hero';
 import { HeroDecorBackground } from '@/components/home/hero-video-embed';
 import { HomeClosedTestingExplained } from '@/components/home/home-closed-testing-explained';
@@ -10,6 +11,7 @@ import { LiveDemoDashboard } from '@/components/live-demo-dashboard';
 import { ClosingBand } from '@/components/marketing/closing-band';
 import { PriceBoard } from '@/components/marketing/price-board';
 import { ReviewWall, pickWallReviews } from '@/components/marketing/review-wall';
+import { ShareAndSafety } from '@/components/marketing/share-and-safety';
 import { TestedAppsStrip } from '@/components/marketing/tested-apps-strip';
 import { TestJourney } from '@/components/marketing/test-journey';
 import { Button } from '@/components/ui/button';
@@ -23,6 +25,11 @@ import { fetchPublicReviews } from '@/lib/reviews-api';
 import { useRouter } from '@/lib/router';
 import type { TestedApp } from '@/lib/tested-apps';
 import type { Review } from '@/lib/types/review';
+
+const OTHER_WAYS = [
+  { title: 'mk.agency.title', text: 'mk.agency.text', label: 'mk.agency.cta', path: '/guides/enterprise-onboarding', cta: 'home_agency' },
+  { title: 'home.communityTitle', text: 'home.communityDescription', label: 'home.communityCta', path: '/free-testers', cta: 'community_join' },
+];
 
 export default function HomePage({
   initialReviews = [],
@@ -104,6 +111,8 @@ export default function HomePage({
         </div>
       </section>
 
+      <ShareAndSafety />
+
       {reviews.length > 0 ? (
         <section
           ref={reviewsSectionRef as React.RefObject<HTMLElement>}
@@ -121,23 +130,19 @@ export default function HomePage({
 
       <HomeFaqSection />
 
-      <section className="border-t border-border/40 py-12 sm:py-16">
-        <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
-          <div className="max-w-2xl">
-            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">{t('home.communityTitle')}</h2>
-            <p className="mt-3 leading-relaxed text-muted-foreground">{t('home.communityDescription')}</p>
-          </div>
-          <Button
-            size="lg"
-            variant="outline"
-            onClick={() => {
-              trackCta('community_join');
-              navigate('/free-testers');
-            }}
-            className="h-12 shrink-0 px-6 text-base font-semibold"
-          >
-            {t('home.communityCta')}
-          </Button>
+      <section className="border-t border-border/40 py-14 sm:py-20">
+        <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 md:grid-cols-2 md:gap-16 lg:px-8">
+          {OTHER_WAYS.map(({ title, text, label, path, cta }) => (
+            <div key={path} className="flex flex-col items-start">
+              <h2 className="text-balance text-2xl font-bold tracking-tight sm:text-3xl">{t(title)}</h2>
+              <p className="mb-6 mt-3 leading-relaxed text-muted-foreground">{t(text)}</p>
+              <Button size="lg" variant="outline" asChild className="mt-auto h-12 px-6 text-base font-semibold">
+                <Link href={path} onClick={() => trackCta(cta)}>
+                  {t(label)}
+                </Link>
+              </Button>
+            </div>
+          ))}
         </div>
       </section>
 

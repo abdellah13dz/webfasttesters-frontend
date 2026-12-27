@@ -28,7 +28,7 @@ const CHAPTERS: Chapter[] = [
   { id: 'options', layout: 'compare', href: '/compare' },
   { id: 'price', layout: 'table', href: '/refund-policy' },
   { id: 'form', layout: 'timeline', href: '/google-play-production-access-questions', shot: 'reports' },
-  { id: 'refused', layout: 'timeline', href: '/app-rejected-google-play' },
+  { id: 'refused', layout: 'timeline', href: '/blog/app-rejected-google-play' },
   { id: 'live', layout: 'steps', href: '/google-play-production-access-12-testers', shot: 'tracks' },
 ];
 

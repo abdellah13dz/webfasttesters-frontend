@@ -54,7 +54,7 @@ export function BusinessLegalNotice({ variant = 'footer' }: BusinessLegalNoticeP
         </div>
         <div className="flex items-start gap-2">
           <Phone className="h-3.5 w-3.5 mt-0.5 shrink-0" />
-          <a href={`tel:${SUPPORT_PHONE_TEL}`} className="hover:text-blue-500 transition-colors">
+          <a dir="ltr" href={`tel:${SUPPORT_PHONE_TEL}`} className="hover:text-blue-500 transition-colors">
             {SUPPORT_PHONE_DISPLAY}
           </a>
         </div>
@@ -66,7 +66,7 @@ export function BusinessLegalNotice({ variant = 'footer' }: BusinessLegalNoticeP
         {hasBusinessAddress() ? (
           <div className="flex items-start gap-2 whitespace-pre-line">
             <MapPin className="h-3.5 w-3.5 mt-0.5 shrink-0" />
-            <span>{address}</span>
+            <span dir="ltr">{address}</span>
           </div>
         ) : (
           <p>{t('legal.addressOnRequest')}</p>

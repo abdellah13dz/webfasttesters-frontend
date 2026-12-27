@@ -42,7 +42,7 @@ export const contentPagesAr: Record<string, string> = {
   'androidAppTesters.feature3Title': "ملاحظات حقيقية",
   'androidAppTesters.feature4Desc': "يبقى مختبرونا نشطين لمدة 16 يومًا، بما يغطي أيام Google Play الـ 14 المتتالية. نراقب المشاركة يوميًا ونستبدل أي مختبر غير نشط لضمان تغطية مستمرة.",
   'androidAppTesters.feature4Title': "تغطية 16 يومًا",
-  'androidAppTesters.feature5Desc': "استلم تقارير اختبار مفصلة تشمل تقارير الأخطاء وملاحظات UX ومشكلات خاصة بالجهاز ولقطات الشاشة. كل ما تحتاجه لتحسين تطبيقك واجتياز مراجعة Google Play.",
+  'androidAppTesters.feature5Desc': "استلم تقارير اختبار مفصلة تشمل تقارير الأخطاء وملاحظات UX ومشكلات خاصة بالجهاز ولقطات الشاشة. استخدمها لتحسين تطبيقك قبل طلب الوصول إلى الإنتاج.",
   'androidAppTesters.feature5Title': "تقارير شاملة",
   'androidAppTesters.heroBadge': "اختبار تطبيقات Android",
   'androidAppTesters.heroDescription': "توقف عن البحث عن مختبرين على Reddit أو Discord أو بين الأصدقاء. احصل على 15 مختبر Android موثقًا مُعيَّنًا لتطبيقك خلال ساعات — أشخاص حقيقيون وأجهزة حقيقية وملاحظات حقيقية.",

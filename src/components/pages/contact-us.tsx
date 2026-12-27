@@ -194,7 +194,7 @@ export default function ContactUsPage() {
   const quickLinks = [
     { label: t('contact.faq'), path: '/faq', icon: HelpCircle },
     { label: t('contact.supportCenter'), path: '/support', icon: MessageCircle },
-    { label: t('contact.appRejected'), path: '/app-rejected-google-play', icon: Info },
+    { label: t('contact.appRejected'), path: '/blog/app-rejected-google-play', icon: Info },
     { label: t('contact.howItWorks'), path: '/how-it-works', icon: ArrowRight },
   ];
 

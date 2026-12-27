@@ -102,30 +102,41 @@ const NEXT: Record<ArticleTopic, ArticleNextLink[]> = {
   review: [
     { label: 'What Google asks before production access', href: '/google-play-production-access-questions' },
     { label: 'Fix a rejected app', href: '/blog/app-rejected-google-play' },
+    { label: 'Get the closed test done first', href: '/google-play-production-access-12-testers' },
   ],
   requirement: [
     { label: 'Get 15 testers for $15', href: '/google-play-testing-service' },
     { label: 'How the 14 days are counted', href: '/google-play-14-day-testing' },
+    { label: 'Does the rule apply to your account?', href: '/google-play-personal-developer-account' },
+    { label: 'Who our Android testers are', href: '/android-app-testers' },
   ],
   setup: [
     { label: 'Get 15 testers for $15', href: '/google-play-testing-service' },
     { label: 'What Google asks after the test', href: '/google-play-production-access-questions' },
+    { label: 'Set up your closed test, step by step', href: '/google-play-setup-guide' },
+    { label: 'Internal, closed or open testing?', href: '/android-closed-testing' },
   ],
   production: [
     { label: 'Production access questions and notes template', href: '/google-play-production-access-questions' },
     { label: 'Get 15 testers for $15', href: '/google-play-testing-service' },
+    { label: 'Apps that finished their test with us', href: '/tested-apps' },
   ],
   service: [
     { label: 'Compare the options side by side', href: '/compare' },
     { label: 'Read customer reviews', href: '/reviews' },
+    { label: 'Hire 15 Android testers', href: '/android-app-testers' },
+    { label: 'Apps that finished their test with us', href: '/tested-apps' },
   ],
   internal: [
     { label: 'The 12 testers rule', href: '/google-play-12-testers' },
     { label: 'Get 15 testers for $15', href: '/google-play-testing-service' },
+    { label: 'Internal, closed or open testing?', href: '/android-closed-testing' },
   ],
   general: [
     { label: 'Does the 12 testers rule apply to you?', href: '/google-play-personal-developer-account' },
     { label: 'Get 15 testers for $15', href: '/google-play-testing-service' },
+    { label: 'Set up your closed test, step by step', href: '/google-play-setup-guide' },
+    { label: 'Who our Android testers are', href: '/android-app-testers' },
   ],
 };
 

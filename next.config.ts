@@ -199,6 +199,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/launch-day-checklist-after-production-access",
+        destination: "/blog/launch-day-checklist-after-production-access",
+        permanent: true,
+      },
+      {
         source: "/closed-testing",
         destination: "/blog/google-play-closed-testing",
         permanent: true,

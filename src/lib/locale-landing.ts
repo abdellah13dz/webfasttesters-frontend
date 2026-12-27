@@ -22,7 +22,7 @@ export interface LocaleLanding {
 
 export const LOCALE_LANDINGS: Record<Exclude<Language, 'en'>, LocaleLanding> = {
   es: {
-    title: '12 testers para Google Play: 15 testers reales por 15 $ | Fast Testers',
+    title: '12 testers para Google Play: 15 testers reales por 15 $',
     description: 'Completa la prueba cerrada de Google Play con 15 testers reales de Android durante 16 días por 15 $. Google exige 12 testers durante 14 días seguidos.',
     h1: '12 testers para la prueba cerrada de Google Play',
     intro: 'Google exige 12 testers durante 14 días seguidos antes de dar acceso a producción. Fast Testers te asigna 15 personas reales con Android durante 16 días por un pago único de 15 $.',
@@ -64,7 +64,7 @@ export const LOCALE_LANDINGS: Record<Exclude<Language, 'en'>, LocaleLanding> = {
     ],
   },
   tr: {
-    title: 'Google Play 12 Test Kullanıcısı: 15 Gerçek Kişi, 15 $ | Fast Testers',
+    title: 'Google Play 12 Test Kullanıcısı: 15 Gerçek Kişi, 15 $',
     description: 'Google Play kapalı testini 16 gün boyunca 15 gerçek Android test kullanıcısıyla 15 $’a tamamlayın. Google art arda 14 gün boyunca 12 test kullanıcısı ister.',
     h1: 'Google Play kapalı testi için 12 test kullanıcısı',
     intro: 'Google, üretim erişimi vermeden önce art arda 14 gün boyunca 12 test kullanıcısı ister. Fast Testers, tek seferlik 15 $ karşılığında 16 gün boyunca 15 gerçek Android kullanıcısı atar.',
@@ -106,7 +106,7 @@ export const LOCALE_LANDINGS: Record<Exclude<Language, 'en'>, LocaleLanding> = {
     ],
   },
   ar: {
-    title: '12 مختبرًا لـ Google Play: ‏15 مختبرًا حقيقيًا مقابل 15$ | Fast Testers',
+    title: '12 مختبرًا لـ Google Play: ‏15 مختبرًا حقيقيًا مقابل 15$',
     description: 'أكمل الاختبار المغلق على Google Play مع 15 مختبر أندرويد حقيقيًا لمدة 16 يومًا مقابل 15$. تشترط جوجل 12 مختبرًا لمدة 14 يومًا متتاليًا.',
     h1: '12 مختبرًا للاختبار المغلق على Google Play',
     intro: 'تشترط جوجل 12 مختبرًا لمدة 14 يومًا متتاليًا قبل منحك الوصول إلى الإنتاج. يعيّن لك Fast Testers ‏15 شخصًا حقيقيًا بأجهزة أندرويد لمدة 16 يومًا مقابل دفعة واحدة قدرها 15$.',
@@ -148,7 +148,7 @@ export const LOCALE_LANDINGS: Record<Exclude<Language, 'en'>, LocaleLanding> = {
     ],
   },
   hi: {
-    title: 'Google Play के लिए 12 टेस्टर: $15 में 15 असली टेस्टर | Fast Testers',
+    title: 'Google Play के लिए 12 टेस्टर: $15 में 15 असली टेस्टर',
     description: '$15 में 16 दिन के लिए 15 असली Android टेस्टर के साथ Google Play क्लोज़्ड टेस्टिंग पूरी करें। Google लगातार 14 दिन तक 12 टेस्टर मांगता है।',
     h1: 'Google Play क्लोज़्ड टेस्टिंग के लिए 12 टेस्टर',
     intro: 'प्रोडक्शन एक्सेस देने से पहले Google लगातार 14 दिन तक 12 टेस्टर मांगता है। Fast Testers एक बार $15 में 16 दिन के लिए 15 असली Android यूज़र असाइन करता है।',
@@ -190,7 +190,7 @@ export const LOCALE_LANDINGS: Record<Exclude<Language, 'en'>, LocaleLanding> = {
     ],
   },
   pl: {
-    title: '12 testerów Google Play: 15 prawdziwych osób za 15 $ | Fast Testers',
+    title: '12 testerów Google Play: 15 prawdziwych osób za 15 $',
     description: 'Przejdź test zamknięty Google Play z 15 prawdziwymi testerami Androida przez 16 dni za 15 $. Google wymaga 12 testerów przez 14 kolejnych dni.',
     h1: '12 testerów do testu zamkniętego Google Play',
     intro: 'Zanim Google da dostęp produkcyjny, wymaga 12 testerów przez 14 kolejnych dni. Fast Testers przydziela 15 prawdziwych użytkowników Androida na 16 dni za jednorazową opłatę 15 $.',

@@ -21,6 +21,9 @@ export const HOME_FAQ_COUNT = 16;
 /** Questions on the home page. The chapters above them already cover the rule, price and refunds. */
 export const HOME_FAQ_PREVIEW = [12, 14, 13, 5, 9, 10, 15, 16, 7, 8];
 
+/** Questions on the page about the testers. */
+export const HIRE_TESTERS_FAQ = [13, 9, 7, 5, 15, 14];
+
 /** [question key, answer key] on the pricing page, visible and in the structured data. */
 export const PRICING_FAQ: [string, string][] = [
   ['pricing.faq1Q', 'pricing.faq1A'],

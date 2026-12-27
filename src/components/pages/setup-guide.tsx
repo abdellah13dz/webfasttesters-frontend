@@ -1,7 +1,7 @@
 'use client'
 
 import { ScreenshotFigure, type ScreenshotKey } from '@/components/article/screenshot-figure';
-import { FramedScreenshot } from '@/components/article/framed-screenshot';
+import { StepArt } from '@/components/marketing/step-art';
 import { useRouter } from '@/lib/router'
 import { APP_SIGNUP_URL } from '@/lib/app-urls'
 import { useLanguage } from '@/lib/i18n/context'
@@ -175,7 +175,7 @@ export default function SetupGuidePage() {
             {t('setupGuide.heroDescription')}
           </p>
           </div>
-          <FramedScreenshot name="tracks" priority />
+          <StepArt name="link" />
         </div>
       </section>
 

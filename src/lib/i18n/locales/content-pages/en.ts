@@ -44,7 +44,7 @@ export const contentPagesEn: Record<string, string> = {
   'androidAppTesters.feature3Title': "Genuine Feedback",
   'androidAppTesters.feature4Desc': "Our testers stay active for 16 days, covering Google Play’s 14 consecutive days. We monitor participation daily and replace any testers who become inactive to ensure continuous coverage.",
   'androidAppTesters.feature4Title': "16-Day Coverage",
-  'androidAppTesters.feature5Desc': "Receive detailed testing reports including bug reports, UX feedback, device-specific issues, and screenshots. Everything you need to improve your app and pass Google Play review.",
+  'androidAppTesters.feature5Desc': "Receive detailed testing reports including bug reports, UX feedback, device-specific issues, and screenshots. Use them to improve your app before you apply for production access.",
   'androidAppTesters.feature5Title': "Comprehensive Reports",
   'androidAppTesters.heroBadge': "Android App Testing",
   'androidAppTesters.heroDescription': "Stop scrambling to find testers on Reddit, Discord, or among friends. Get 15 verified Android app testers assigned to your app within hours — real people, real devices, real feedback.",
