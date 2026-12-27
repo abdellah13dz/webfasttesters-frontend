@@ -858,7 +858,6 @@ export default function ComparePage({ proof }: { proof?: React.ReactNode }) {
         count={6}
         titleKey="compare.faqTitle"
         subtitleKey="compare.faqSubtitle"
-        badgeKey="compare.faqBadge"
         trackingPrefix="compare-faq"
       />
 

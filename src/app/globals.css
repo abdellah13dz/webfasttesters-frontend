@@ -1224,3 +1224,9 @@ body {
   from { clip-path: inset(0 100% 0 0); }
   to { clip-path: inset(0 0 0 0); }
 }
+
+/* Arabic and Hindi marks collide at the tight line height of large Latin headings. */
+html:is([lang='ar'], [lang='hi']) :is(h1, h2) {
+  line-height: 1.35;
+  letter-spacing: 0;
+}

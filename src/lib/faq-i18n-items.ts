@@ -18,7 +18,20 @@ import {
 } from 'lucide-react';
 
 export const HOME_FAQ_COUNT = 16;
-export const HOME_FAQ_PREVIEW_COUNT = 6;
+/** Questions on the home page. The chapters above them already cover the rule, price and refunds. */
+export const HOME_FAQ_PREVIEW = [12, 14, 13, 5, 9, 10, 15, 16, 7, 8];
+
+/** [question key, answer key] on the pricing page, visible and in the structured data. */
+export const PRICING_FAQ: [string, string][] = [
+  ['pricing.faq1Q', 'pricing.faq1A'],
+  ['homeFaq.fallback16Q', 'homeFaq.fallback16A'],
+  ['faq.q6', 'faq.a6'],
+  ['homeFaq.fallback10Q', 'homeFaq.fallback10A'],
+  ['pricing.faq2Q', 'pricing.faq2A'],
+  ['homeFaq.fallback14Q', 'homeFaq.fallback14A'],
+  ['pricing.faq3Q', 'pricing.faq3A'],
+  ['homeFaq.fallback9Q', 'homeFaq.fallback9A'],
+];
 
 export type FaqI18nItemDef = {
   id: string;

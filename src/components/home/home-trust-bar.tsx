@@ -1,6 +1,6 @@
 'use client';
 
-import { Shield, Star, CreditCard, Users } from 'lucide-react';
+import { Shield, CreditCard, Users } from 'lucide-react';
 import { TrustpilotWidget } from '@/components/trustpilot/trustpilot-widget';
 import { useLanguage } from '@/lib/i18n/context';
 import { trackGa4Event } from '@/lib/ga4-events';
@@ -36,10 +36,6 @@ export function HomeTrustBar() {
             <span className="inline-flex items-center gap-2">
               <Shield className="h-4 w-4 text-blue-400" />
               {t('homeTrust.guarantee')}
-            </span>
-            <span className="inline-flex items-center gap-2">
-              <Star className="h-4 w-4 text-amber-400 fill-amber-400" />
-              {t('homeTrust.rating')}
             </span>
           </div>
         </div>

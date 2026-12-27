@@ -3,7 +3,7 @@
  * Keeps FAQ rich results / LLM citations aligned with on-page answers.
  */
 import { en } from '@/lib/i18n/locales/en';
-import { HOME_FAQ_PREVIEW_COUNT, getFullFaqI18nItems } from '@/lib/faq-i18n-items';
+import { HOME_FAQ_PREVIEW, PRICING_FAQ, getFullFaqI18nItems } from '@/lib/faq-i18n-items';
 
 export type FaqSchemaEntry = { question: string; answer: string };
 
@@ -16,10 +16,7 @@ function entryFromKeys(questionKey: string, answerKey: string): FaqSchemaEntry {
 
 /** Homepage FAQ accordion (preview items only). */
 export function getHomeFaqSchemaEntries(): FaqSchemaEntry[] {
-  return Array.from({ length: HOME_FAQ_PREVIEW_COUNT }, (_, index) => {
-    const i = index + 1;
-    return entryFromKeys(`homeFaq.fallback${i}Q`, `homeFaq.fallback${i}A`);
-  });
+  return HOME_FAQ_PREVIEW.map((i) => entryFromKeys(`homeFaq.fallback${i}Q`, `homeFaq.fallback${i}A`));
 }
 
 /** Full /faq page = home FAQs + supplemental. */
@@ -30,7 +27,7 @@ export function getFullFaqSchemaEntries(): FaqSchemaEntry[] {
 }
 
 export function getPricingFaqSchemaEntries(): FaqSchemaEntry[] {
-  return [1, 2, 3].map((i) => entryFromKeys(`pricing.faq${i}Q`, `pricing.faq${i}A`));
+  return PRICING_FAQ.map(([question, answer]) => entryFromKeys(question, answer));
 }
 
 export function getSubmitAppFaqSchemaEntries(): FaqSchemaEntry[] {

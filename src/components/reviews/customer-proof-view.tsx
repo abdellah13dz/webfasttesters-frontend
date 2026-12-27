@@ -10,7 +10,7 @@ export function CustomerProofView({ reviews }: { reviews: Review[] }) {
   const { t } = useLanguage();
   return (
     <section className="border-t border-border" aria-labelledby="customer-proof">
-      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <h2 id="customer-proof" className="text-2xl font-bold text-foreground sm:text-3xl">
             {t('proof.title')}

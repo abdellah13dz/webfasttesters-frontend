@@ -8,12 +8,9 @@ import { useLanguage } from '@/lib/i18n/context';
 import type { SeoLandingPageConfig } from '@/lib/seo-landing-pages';
 import { getSeoLandingPage } from '@/lib/seo-landing-pages';
 import { Button } from '@/components/ui/button';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion';
+import { ClosingBand } from '@/components/marketing/closing-band';
+import { FaqColumns } from '@/components/marketing/faq-columns';
+import { PriceBoard } from '@/components/marketing/price-board';
 import { ArrowRight } from 'lucide-react';
 import { AiCitationSummary } from '@/components/ai-citation-summary';
 import { Diagram } from '@/components/article/diagrams';
@@ -51,6 +48,9 @@ function renderMarkdown(text: string) {
             {children}
           </a>
         ),
+        blockquote: ({ children }) => (
+          <blockquote className="mb-4 rounded-xl border border-border bg-muted/50 p-5 sm:p-6">{children}</blockquote>
+        ),
         table: ({ children }) => (
           <div className="article-table-scroll mb-6 overflow-x-auto rounded-xl border border-border/60">
             <table className="w-full border-collapse text-sm">{children}</table>
@@ -71,6 +71,12 @@ function renderMarkdown(text: string) {
   );
 }
 
+const sectionId = (heading: string) =>
+  heading
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
 interface SeoLandingPageProps {
   config: SeoLandingPageConfig;
   /** Server-rendered customer reviews. */
@@ -79,8 +85,8 @@ interface SeoLandingPageProps {
 
 export function SeoLandingPage({ config, proof }: SeoLandingPageProps) {
   const { navigate, currentPath } = useRouter();
-  const { trackCta, trackFaq } = useAnalytics();
-  const { t } = useLanguage();
+  const { trackCta } = useAnalytics();
+  const { t, language, dir } = useLanguage();
 
   const startTesting = (location: string) => {
     trackCta('hero_cta', { cta_location: location, destination_type: 'signup' }, 'signup_click');
@@ -95,7 +101,7 @@ export function SeoLandingPage({ config, proof }: SeoLandingPageProps) {
         <div
           className={cn(
             'mx-auto px-4 py-12 sm:px-6 sm:py-16 lg:px-8',
-            config.heroScreenshot ? 'grid max-w-6xl gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-14' : 'max-w-4xl',
+            config.heroScreenshot ? 'grid max-w-7xl gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-14' : 'max-w-7xl',
           )}
         >
           <div>
@@ -159,71 +165,87 @@ export function SeoLandingPage({ config, proof }: SeoLandingPageProps) {
         </div>
       </section>
 
-      <article className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-        {config.keyTakeaways?.length ? (
-          <AiCitationSummary takeaways={config.keyTakeaways} lastReviewed={config.lastReviewed} className="mb-12" />
-        ) : null}
-        {config.screenshot ? <ScreenshotFigure name={config.screenshot} className="mb-12" /> : null}
-        {config.diagram ? (
-          <div className="mb-12">
-            <Diagram name={config.diagram} />
+      {config.priceBoard ? (
+        <section className="border-b border-border bg-muted/40 py-14 sm:py-20" dir={dir} lang={language}>
+          <PriceBoard title={t('mk.price.title')} subtitle={t('mk.price.subtitle')} onStart={() => startTesting('landing_price')} />
+        </section>
+      ) : null}
+
+      <div className="mx-auto grid max-w-7xl gap-12 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-16 lg:px-8">
+        <article className="min-w-0">
+          {config.keyTakeaways?.length ? (
+            <AiCitationSummary takeaways={config.keyTakeaways} lastReviewed={config.lastReviewed} className="mb-12" />
+          ) : null}
+          {config.screenshot ? <ScreenshotFigure name={config.screenshot} className="mb-12" /> : null}
+          {config.diagram ? (
+            <div className="mb-12">
+              <Diagram name={config.diagram} />
+            </div>
+          ) : null}
+
+          <div className="space-y-14">
+            {config.sections.map((section) => (
+              <section key={section.heading} id={sectionId(section.heading)} className="scroll-mt-24">
+                <h2 className="mb-5 text-balance text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{section.heading}</h2>
+                <div className="max-w-[72ch]">{renderMarkdown(section.body)}</div>
+              </section>
+            ))}
           </div>
-        ) : null}
-        {config.video ? <VideoEmbed video={config.video} className="mb-12" /> : null}
 
-        <div className="space-y-12">
-          {config.sections.map((section) => (
-            <section key={section.heading}>
-              <h2 className="mb-4 text-2xl font-bold text-foreground">{section.heading}</h2>
-              {renderMarkdown(section.body)}
-            </section>
-          ))}
-        </div>
+          {config.video ? <VideoEmbed video={config.video} className="mt-14" /> : null}
+        </article>
 
-        <section className="mt-14" aria-labelledby="landing-faq">
-          <h2 id="landing-faq" className="mb-4 text-2xl font-bold">
+        <aside className="hidden lg:block">
+          <nav className="sticky top-24" aria-labelledby="landing-toc">
+            <p id="landing-toc" className="font-bold">
+              On this page
+            </p>
+            <ul className="mt-3 border-s border-border">
+              {config.sections.map(({ heading }) => (
+                <li key={heading}>
+                  <a
+                    href={`#${sectionId(heading)}`}
+                    className="-ms-px block border-s-2 border-transparent py-1.5 ps-4 text-[15px] leading-snug text-muted-foreground hover:border-blue-600 hover:text-foreground"
+                  >
+                    {heading}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8 rounded-2xl bg-[#0a1c42] p-6 text-white">
+              <p className="text-3xl font-bold">$15</p>
+              <p className="mt-1 leading-snug text-[#d5e0f7]">15 testers for 16 days. One payment per app.</p>
+              <Button
+                onClick={() => startTesting('landing_sidebar')}
+                className="mt-5 h-11 w-full bg-white font-bold text-[#0a1c42] hover:bg-blue-50"
+              >
+                Start closed testing
+              </Button>
+            </div>
+          </nav>
+        </aside>
+      </div>
+
+      <section className="border-t border-border py-14 sm:py-20" aria-labelledby="landing-faq">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 id="landing-faq" className="text-3xl font-bold tracking-tight sm:text-4xl">
             {t('seoLanding.faqTitle')}
           </h2>
-          <Accordion type="single" collapsible className="border-t border-border">
-            {config.faq.map((item, idx) => (
-              <AccordionItem key={item.question} value={`faq-${idx}`}>
-                <AccordionTrigger
-                  className="min-h-12 py-4 text-start text-base font-semibold hover:no-underline"
-                  onClick={() => trackFaq(`seo-${config.slug}-${idx}`)}
-                >
-                  {item.question}
-                </AccordionTrigger>
-                {/* Kept in the HTML while closed: the FAQ structured data must match page content. */}
-                <AccordionContent forceMount className="pb-4 text-base leading-relaxed text-muted-foreground data-[state=closed]:hidden">
-                  {item.answer}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </section>
-      </article>
-
-      {proof}
-
-      <section className="border-y border-border bg-muted/40">
-        <div className="mx-auto flex max-w-4xl flex-col gap-6 px-4 py-12 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-          <div>
-            <h2 className="text-2xl font-bold">{t('seoLanding.ctaTitle')}</h2>
-            <p className="mt-2 text-muted-foreground">{t('seoLanding.ctaSubtitle')}</p>
-          </div>
-          <Button
-            size="lg"
-            onClick={() => startTesting('landing_end')}
-            className="h-12 shrink-0 bg-blue-600 px-7 font-semibold text-white hover:bg-blue-700"
-          >
-            {t('seoLanding.ctaButton')}
-            <ArrowRight className="size-4" aria-hidden />
-          </Button>
+          <FaqColumns
+            className="mt-8"
+            items={config.faq.map((item, idx) => ({
+              id: `seo-${config.slug}-${idx}`,
+              question: item.question,
+              answer: renderMarkdown(item.answer),
+            }))}
+          />
         </div>
       </section>
 
+      {proof}
+
       {config.relatedSlugs.length > 0 ? (
-        <section className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+        <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <h2 className="mb-4 text-xl font-bold">{t('seoLanding.relatedTitle')}</h2>
           <ul className="grid gap-x-8 gap-y-1 sm:grid-cols-2">
             {config.relatedSlugs.map((slug) => (
@@ -239,6 +261,10 @@ export function SeoLandingPage({ config, proof }: SeoLandingPageProps) {
           </ul>
         </section>
       ) : null}
+
+      <div dir={dir} lang={language}>
+        <ClosingBand onStart={() => startTesting('landing_end')} />
+      </div>
     </div>
   );
 }

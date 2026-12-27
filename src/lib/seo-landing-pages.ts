@@ -27,6 +27,8 @@ export interface SeoLandingPageConfig {
   screenshot?: ScreenshotKey;
   /** Picture beside the headline. */
   heroScreenshot?: ScreenshotKey;
+  /** Price, app counter and what is included, right after the hero. */
+  priceBoard?: boolean;
   /** Override default hero CTA (Start Closed Testing → app). */
   heroCta?: { label: string; href: string };
   heroSecondaryCta?: { label: string; href: string };
@@ -102,6 +104,35 @@ Google can also ask for more testing if your testers barely used the app, so cho
 | [Fast Testers service](/google-play-testing-service) | $15 per app | 15 testers for 16 days, usually assigned within about an hour |
 
 If you recruit yourself, invite more than 12. One person leaving on day 13 can cost you another two weeks.`),
+      section('How do you add testers in Play Console?', `
+1. Open your app and go to **Closed testing**, then open your track.
+2. Open the **Testers** tab and choose an email list or a Google Group.
+3. Add your testers’ Google account addresses, or the address of the group.
+4. Check that the countries of your track include the places your testers live in.
+5. Send the release for review. Testers can only join once it is approved.
+6. Copy the **opt-in link** from the Testers tab and send it to your testers.
+
+The [closed testing setup guide](/blog/google-play-closed-testing) shows each screen.`),
+      section('A message you can send to your testers', `
+People drop out because nobody told them to stay. Say it in the first message:
+
+> Hi! I am publishing an Android app and Google asks me to test it with 12 people first. Could you help for two weeks?
+>
+> 1. Open this link on your phone and tap “Become a tester”: [your opt-in link]
+> 2. Install the app from Google Play.
+> 3. Please stay in the test for at least 14 days and open the app now and then.
+>
+> If something breaks or looks odd, send me a screenshot. Thank you!
+
+Send a short reminder around day 7, and tell people when the test is over.`),
+      section('How do you check how many testers count?', `
+Open your app in Play Console and go to **Production**. Until you qualify, it shows three conditions with a tick beside each one you have met:
+
+- publish a closed testing release
+- have at least 12 testers opted in to your closed test
+- run your closed test with at least 12 testers, for at least 14 days
+
+Under the last one, Google shows how many testers have been opted in and for how many days without a break. Trust that line, not your own list of invitations. When all three are ticked, the **Apply for production** button becomes active.`),
       section('Mistakes that delay production access', `
 - Running an **internal test** and expecting it to count
 - Counting invitations instead of people who opted in
@@ -116,6 +147,9 @@ The three extra testers and two extra days are a margin, not a Google rule. Afte
     faq: [
       { question: 'Is it still 20 testers?', answer: 'No. Google’s current minimum is 12 testers. Older guides and videos may still mention 20.' },
       { question: 'What happens if I drop below 12 testers?', answer: 'You cannot apply until at least 12 testers are opted in and each has been opted in for the previous 14 days. A new tester has to complete their own 14 days.' },
+      { question: 'Do testers have to open the app every day?', answer: 'Google does not publish a daily minimum. It does say that you may need to test more if your testers were not engaged, so ask people to open the app several times and try its main features.' },
+      { question: 'Can I update my app during the 14 days?', answer: 'Yes. Upload the new version to the same closed track. Testers stay opted in, and the changes help you answer Google’s question about what you improved.' },
+      { question: 'Does internal testing count towards the 14 days?', answer: 'No. Google asks for a closed test. You can use an internal test first to check that the app installs, but its testers and days do not count.' },
       { question: 'Can the same people test more than one of my apps?', answer: 'Yes, but each app needs its own closed test, and testers must opt in to each one.' },
       { question: 'Why does Fast Testers use 15 testers for 16 days?', answer: 'It gives you a margin. If a tester leaves or joins late, you are less likely to fall below Google’s 12 testers for 14 days.' },
       { question: 'Are Fast Testers’ testers real people?', answer: 'Yes. They are real people using real Android devices, and they install your app from Google Play through your closed testing link.' },
@@ -295,6 +329,7 @@ We add **15 real testers for 16 days** for $15 per app. You can download feedbac
 
   'google-play-testing-service': {
     slug: 'google-play-testing-service',
+    priceBoard: true,
     heroScreenshot: 'dashboard',
     screenshot: 'reports',
     title: 'Google Play Testing Service: 15 Testers for $15',
@@ -306,15 +341,22 @@ We add **15 real testers for 16 days** for $15 per app. You can download feedbac
       'We add **15 real Android testers** to your closed test for **16 days**, for **$15 per app**. That covers Google’s minimum of 12 testers for 14 days, with some margin. You keep control of your Play Console, and Google decides on production access.',
     video: 'walkthrough',
     sections: [
-      section('What you get for $15', `
-- **15 real testers** on Android phones and tablets
-- **16 days** on your closed testing track
-- Testers usually assigned **within about an hour** of receiving a working link
-- A **dashboard** showing your test’s progress
-- **Reports** you can download and use when you answer Google’s questions
-- **Email support**, usually answered in 1–2 business days
+      section('What is in the two reports?', `
+**The feedback report** lists what testers found: bugs, usability problems and suggestions. The first one usually arrives in the first week, so you can upload fixes while the test is still running.
 
-You pay once per app. There is no subscription.`),
+**The production access report** gives you draft answers for the form Google asks you to fill in. You can request it at any time, or receive it automatically after 10 days of testing. Edit the answers so they describe your own app and changes.
+
+You download both from the Reports tab of your dashboard.`),
+      section('Friends, a free community or this service?', `
+| | Friends | Free community | Fast Testers |
+|---|---|---|---|
+| Cost | Free | Free | $15 per app, once |
+| Testers | The people you find | The people who join | 15 assigned |
+| Your work | Invite and remind everyone | Test other apps in return | Submit your app once |
+| Start | When 12 people accept | When 12 people accept | Usually about 1 hour |
+| Best if | You know 12 Android users | You have time to spare | You have a launch date |
+
+All three can meet Google’s rule. If you have 12 reliable people, you do not need to pay anyone. If you want to try the free route first, start with our [free testers community](/free-testers).`),
       section('What is not included', `
 - **A promise of production access.** Only Google can grant it.
 - **Full QA.** We do not run test plans, automated tests or security audits.
@@ -353,7 +395,7 @@ We do not use bots or emulators, and we do not sell installs, ratings or reviews
       { question: 'How soon do testers start?', answer: 'Usually within about an hour of submitting a working closed testing link. If your release is still in review, testers can only join after Google approves it.' },
       { question: 'Will this put my developer account at risk?', answer: 'Our testers are real people who join through your official closed testing link, which is how closed testing is meant to work. We cannot control Google’s decisions, and your app still has to follow Google Play policy.' },
       { question: 'Do you test Wear OS or Android TV apps?', answer: 'Only if the app also runs on an Android phone or tablet. We do not test Wear OS-only or Android TV-only apps.' },
-      { question: 'Can I test several apps?', answer: 'Yes. Each app is $15, and orders of more than 5 apps get 10% off automatically at checkout. See [testing for agencies](/guides/enterprise-onboarding).' },
+      { question: 'Can I test several apps?', answer: 'Yes. Each app is $15, and orders of more than 5 apps get 10% off automatically at checkout.' },
     ],
     relatedSlugs: ['google-play-12-testers', 'google-play-14-day-testing', 'android-closed-testing', 'free-testers'],
     ogImage: '/images/illustrations/app-testing.png',
