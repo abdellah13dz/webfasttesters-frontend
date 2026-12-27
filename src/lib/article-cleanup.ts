@@ -61,6 +61,10 @@ const REPLACEMENTS: [string, string][] = [
   ['Market presentation guarantees', 'Market presentation helps ensure'],
   ['Android Android', 'Android'],
   // First-app story: the owner confirmed Google approved it within 48 hours of the day 16 application.
+  ['Case Study: First App Published in 16 Days with Fast Testers', 'Case Study: From Closed Test to Production Request in 16 Days'],
+  ['The headline of this case study — a first app published in 16 days — makes', 'The headline of this case study, a production request in 16 days, makes'],
+  ['Sixteen days is essentially the 14-day floor plus the review and rollout steps,', 'Sixteen days is the 14-day floor plus two days, with Google’s approval following within 48 hours,'],
+  ['How was a first app launched in 16 days?', 'How did this app reach its production request in 16 days?'],
   ['moved from closed track initialization to live store distribution in exactly 16 days.', 'went from starting the closed test to applying for production on day 16. Google approved the app within 48 hours.'],
   ['is submitted with comprehensive testing metrics, resulting in immediate approval.', 'is submitted with details of the test. Google approves it within 48 hours.'],
   ['reaching the public around day 16.', 'reaching the public within 48 hours of applying on day 16.'],

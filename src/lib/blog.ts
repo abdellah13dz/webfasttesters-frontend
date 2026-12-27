@@ -30,6 +30,20 @@ export function blogArticleKeywords(article: ApiArticle): string {
   );
 }
 
+/** Titles and covers that state something the owner has corrected. The CMS keeps the stored ones. */
+const CORRECTIONS: Record<string, { title: string; coverImage: string }> = {
+  // Production was requested on day 16; Google approved it within 48 hours after that.
+  'case-study-first-app-published-in-16-days-with-fast-testers': {
+    title: 'Case Study: From Closed Test to Production Request in 16 Days',
+    coverImage: '/images/blog/case-study-production-request-16-days.svg',
+  },
+};
+
+function correctArticle(article: ApiArticle): ApiArticle {
+  const fix = CORRECTIONS[article.slug];
+  return fix ? { ...article, ...fix, seoTitle: fix.title } : article;
+}
+
 /** Published articles that still have their own page. Merged ones redirect, so lists leave them out. */
 export function listedArticles<T extends Pick<ApiArticle, 'slug' | 'status'>>(articles: T[]): T[] {
   return articles.filter((a) => a.status === 'published' && !BLOG_CANONICAL_REDIRECT_SLUGS.has(a.slug));
@@ -46,7 +60,7 @@ export async function fetchPublishedArticleSummaries(): Promise<ApiArticle[]> {
     });
     if (!res.ok) return [];
     const articles = (await res.json()) as ApiArticle[];
-    return listedArticles(articles);
+    return listedArticles(articles).map(correctArticle);
   } catch {
     return [];
   }
@@ -64,7 +78,8 @@ export async function fetchArticleBySlug(slug: string): Promise<ApiArticle | nul
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(`Articles API returned ${res.status} for "${slug}"`);
   const articles = (await res.json()) as ApiArticle[];
-  return articles.find((a) => a.slug === slug && a.status === 'published') ?? null;
+  const article = articles.find((a) => a.slug === slug && a.status === 'published');
+  return article ? correctArticle(article) : null;
 }
 
 export interface ApiArticle {
@@ -99,7 +114,8 @@ export function articleEditedAt(article: Pick<ApiArticle, 'createdAt' | 'updated
   return updated - Date.parse(article.createdAt) > 86_400_000 ? article.updatedAt! : null;
 }
 
-export function mapApiArticle(article: ApiArticle) {
+export function mapApiArticle(stored: ApiArticle) {
+  const article = correctArticle(stored);
   return {
     slug: article.slug,
     title: article.title?.trim() || 'Untitled',

@@ -236,7 +236,7 @@ export function getVideoObjectSchema() {
   };
 }
 
-export function getBreadcrumbSchema(path: string, seo?: PageSeo) {
+export function getBreadcrumbSchema(path: string, seo?: PageSeo, articleTitle?: string) {
   const resolved = seo ?? resolvePageSeo(path);
   const crumbs: { name: string; url: string }[] = [{ name: 'Home', url: SITE_URL }];
 
@@ -249,6 +249,7 @@ export function getBreadcrumbSchema(path: string, seo?: PageSeo) {
       crumbs.push({ name: 'Resources', url: `${SITE_URL}/resources/google-play-checklist` });
     }
     const pageName =
+      articleTitle ||
       resolved.title.split(' - ')[0]?.split(' | ')[0]?.trim() || humanizePath(path);
     crumbs.push({ name: pageName, url: `${SITE_URL}${path}` });
   }
@@ -449,7 +450,7 @@ export function getSchemasForPath(
   const schemas: object[] = [
     getOrganizationSchema(),
     getWebSiteSchema(),
-    getWebPageSchema(path, seo),
+    getWebPageSchema(path, article ? { ...seo, title: article.title, description: article.description } : seo),
   ];
 
   if (PRODUCT_PATHS.has(path)) {
@@ -480,7 +481,7 @@ export function getSchemasForPath(
   }
 
   if (path !== '/') {
-    schemas.push(getBreadcrumbSchema(path, seo));
+    schemas.push(getBreadcrumbSchema(path, seo, article?.title));
   }
 
   if (article) {
