@@ -1,8 +1,7 @@
 'use client';
 
-import { FramedScreenshot } from '@/components/article/framed-screenshot';
-import type { ScreenshotKey } from '@/components/article/screenshot-figure';
 import { ClosingBand } from '@/components/marketing/closing-band';
+import { StepArt, type StepArtName } from '@/components/marketing/step-art';
 import { PageFaqSection } from '@/components/page-faq-section';
 import { Button } from '@/components/ui/button';
 import { FastTestersTutorial } from '@/components/video-tutorial/fast-testers-tutorial';
@@ -15,11 +14,11 @@ import { cn } from '@/lib/utils';
 
 const LINK = 'font-medium text-blue-700 underline underline-offset-4 hover:no-underline dark:text-blue-300';
 
-const STEPS: { screen: ScreenshotKey; link?: { href: string; key: string; id: string } }[] = [
-  { screen: 'dashboard', link: { href: APP_DEMO_URL, key: 'mk.demo.open', id: 'how_it_works_full_demo' } },
-  { screen: 'optInLink', link: { href: APP_SETUP_GUIDE_URL, key: 'appSetupGuide.cta', id: 'how_it_works_setup_guide' } },
-  { screen: 'timeline' },
-  { screen: 'reports' },
+const STEPS: { art: StepArtName; link?: { href: string; key: string; id: string } }[] = [
+  { art: 'order', link: { href: APP_DEMO_URL, key: 'mk.demo.open', id: 'how_it_works_full_demo' } },
+  { art: 'link', link: { href: APP_SETUP_GUIDE_URL, key: 'appSetupGuide.cta', id: 'how_it_works_setup_guide' } },
+  { art: 'testers' },
+  { art: 'apply' },
 ];
 
 export default function HowItWorks({ proof }: { proof?: React.ReactNode }) {
@@ -55,7 +54,7 @@ export default function HowItWorks({ proof }: { proof?: React.ReactNode }) {
       </section>
 
       <ol className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {STEPS.map(({ screen, link }, i) => {
+        {STEPS.map(({ art, link }, i) => {
           const n = i + 1;
           return (
             <li
@@ -84,7 +83,7 @@ export default function HowItWorks({ proof }: { proof?: React.ReactNode }) {
                   </p>
                 ) : null}
               </div>
-              <FramedScreenshot name={screen} />
+              <StepArt name={art} large />
             </li>
           );
         })}

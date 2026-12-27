@@ -463,6 +463,15 @@ export const pageSeoConfig: Record<string, PageSeo> = {
     type: 'website',
   },
 
+  '/tested-apps': {
+    title: 'Apps We Tested That Are Live on Google Play | Fast Testers',
+    description:
+      'Real Android apps and games that finished their closed test with Fast Testers and are on Google Play today. Open each one in the store.',
+    keywords: DEFAULT_KEYWORDS_META,
+    ogImage: '/images/illustrations/success-approved.png',
+    type: 'website',
+  },
+
   '/case-studies': {
     title:
       'Case Studies - Fast Testers | Developer Success Stories & Results',

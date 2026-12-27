@@ -98,6 +98,9 @@ const en: SeoTranslationMap = {
   'seo.compareTitle': 'Fast Testers vs Tester Groups, Fiverr & DIY | Closed Testing',
   'seo.compareDescription':
     'Compare Fast Testers ($15, 15 testers, 16 days) with Facebook groups, Telegram, Reddit, Fiverr, DIY recruiting, and the free tester community. Google decides production access.',
+  'seo.testedAppsTitle': 'Apps We Tested That Are Live on Google Play | Fast Testers',
+  'seo.testedAppsDescription':
+    'Real Android apps and games that finished their closed test with Fast Testers and are on Google Play today. Open each one in the store.',
   'seo.caseStudiesTitle': 'Case Studies - Fast Testers | Developer Success Stories & Results',
   'seo.caseStudiesDescription':
     'Read real success stories from developers who achieved Google Play production access using Fast Testers. See metrics, timelines, and measurable results.',
@@ -212,6 +215,9 @@ const es: SeoTranslationMap = {
   'seo.compareTitle': 'Comparar - Fast Testers vs grupos, Fiverr y DIY | Pruebas cerradas',
   'seo.compareDescription':
     'Compare Fast Testers ($15, 15 testers, 16 días) con grupos de Facebook, Telegram, Reddit, Fiverr, reclutamiento DIY y la comunidad gratuita. Google decide el acceso a producción.',
+  'seo.testedAppsTitle': 'Apps que probamos y están en Google Play | Fast Testers',
+  'seo.testedAppsDescription':
+    'Apps y juegos de Android reales que terminaron su prueba cerrada con Fast Testers y están hoy en Google Play. Abre cada uno en la tienda.',
   'seo.caseStudiesTitle': 'Casos de Estudio - Fast Testers | Historias de Éxito de Desarrolladores',
   'seo.caseStudiesDescription':
     'Lee historias reales de éxito de desarrolladores que lograron acceso a producción de Google Play usando Fast Testers. Ve métricas, plazos y resultados medibles.',
@@ -326,6 +332,9 @@ const tr: SeoTranslationMap = {
   'seo.compareTitle': 'Karşılaştır - Fast Testers vs Gruplar, Fiverr ve Kendin Yap | Kapalı Test',
   'seo.compareDescription':
     'Fast Testers’ı ($15, 15 testçi, 16 gün) Facebook grupları, Telegram, Reddit, Fiverr, kendin yap ve ücretsiz toplulukla karşılaştırın. Üretim erişimine Google karar verir.',
+  'seo.testedAppsTitle': 'Test Ettiğimiz ve Google Play’de Olan Uygulamalar | Fast Testers',
+  'seo.testedAppsDescription':
+    'Kapalı testini Fast Testers ile tamamlayan ve bugün Google Play’de olan gerçek Android uygulamaları ve oyunları.',
   'seo.caseStudiesTitle': 'Vaka Çalışmaları - Fast Testers | Geliştirici Başarı Hikayeleri ve Sonuçlar',
   'seo.caseStudiesDescription':
     'Fast Testers kullanarak Google Play üretim erişimi elde eden geliştiricilerin gerçek başarı hikayelerini okuyun. Metrikler, zaman çizelgeleri ve ölçülebilir sonuçlar.',
@@ -440,6 +449,9 @@ const ar: SeoTranslationMap = {
   'seo.compareTitle': 'مقارنة - فاست تسترز مقابل المجموعات وFiverr والعمل بنفسك | الاختبار المغلق',
   'seo.compareDescription':
     'قارن فاست تسترز (15 دولاراً، 15 مختبراً، 16 يوماً) مع مجموعات فيسبوك وتيليغرام وريديت وFiverr والتجنيد الذاتي والمجتمع المجاني. Google يقرر وصول الإنتاج.',
+  'seo.testedAppsTitle': 'تطبيقات اختبرناها وهي الآن على Google Play | فاست تسترز',
+  'seo.testedAppsDescription':
+    'تطبيقات وألعاب Android حقيقية أكملت اختبارها المغلق مع Fast Testers وهي اليوم على Google Play. افتح كل تطبيق في المتجر.',
   'seo.caseStudiesTitle': 'دراسات الحالة - فاست تسترز | قصص نجاح المطورين والنتائج',
   'seo.caseStudiesDescription':
     'اقرأ قصص نجاح حقيقية من مطورين حققوا وصول الإنتاج في Google Play باستخدام فاست تسترز. شاهد المقاييس والجداول الزمنية والنتائج القابلة للقياس.',

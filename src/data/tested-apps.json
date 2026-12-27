@@ -1,0 +1,786 @@
+[
+ {
+  "packageName": "com.unscatter.game",
+  "name": "Unscatter: Word Puzzle",
+  "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphZt-UURJ7Cs7Uf66aST603bts5jG673oKF1u43hvkbsdNTt_HqHFayLhcOSIh0xGA-iOLMTqL65v73XRjznwcbtIOjCPZ4",
+  "summary": "Aim, throw and restore words in a unique physics-based puzzle. 2,300+ levels.",
+  "category": "GAME_PUZZLE"
+ },
+ {
+  "packageName": "com.app.homepass",
+  "name": "Homepass",
+  "icon": "https://play-lh.googleusercontent.com/EJidg1mOXJjxFc5ILf2cFctb-ij_UMVbpkIzjKmtilZI-CWFSvLq2I7THfJR47eR0r1TiPPVqYQFyjFBviIYHA",
+  "summary": "Fees, access, reservations and community of your condominium in a single app.",
+  "category": "HOUSE_AND_HOME"
+ },
+ {
+  "packageName": "com.trackingzone.app",
+  "name": "TrackingZone",
+  "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphaPDMiDOas7i15Zh8etrmmpTCA4vyMO4aAtJR5mWNZT_eHi9xUsITmti4tdFYIYFj2p9NC5oapkLpcOawUZA27TXp49ng",
+  "summary": "Track meals, workouts and fitness progress in one place.",
+  "category": "HEALTH_AND_FITNESS"
+ },
+ {
+  "packageName": "com.colorhoop.ringsort.puzzlegame",
+  "name": "Color Hoop : Ring Sort Puzzle",
+  "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphYytqbUP8NcPEuIjUgOnEgSdF268wFT9qJWGuZpEPh0ldLRL6JIulZ5z4Qrp1AzmHGHhNUaI3sWvG6SDoJgDALnzonq47He",
+  "summary": "Sort colorful hoops, solve fun puzzles, and master exciting 3D ring sort game!",
+  "category": "GAME_PUZZLE"
+ },
+ {
+  "packageName": "com.sudokupuzzle.logicquest.puzzlegame",
+  "name": "Sudoku : Logic Quest Puzzle",
+  "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphYNe8mCXqOFp0JbD3aBrGWqbJrNzhGsX_QLLe_aVXU-7psg1i-M2oV6-67GT_ykBzXnSLjJheowNmylGUBFaKrqG120Xg",
+  "summary": "Challenge Your Mind with Sudoku Puzzles & Train Your Logic Skills!",
+  "category": "GAME_PUZZLE"
+ },
+ {
+  "packageName": "com.timberbaron",
+  "name": "Timber Baron: Logging Tycoon",
+  "icon": "https://play-lh.googleusercontent.com/pcsb/AEecpharFglgcYPyRhYPe0npqqH231x8eVjesLAEyL5B0YZIPIWPCb7LEE8LnKm72ulNM3KMbF-B676BqnSjfAMNjwul8E8pkt0",
+  "summary": "Build forest roads, haul logs and grow your logging empire in mountains!",
+  "category": "GAME_SIMULATION"
+ },
+ {
+  "packageName": "com.zuruv.zuruv",
+  "name": "ZURUV",
+  "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphbuNO8p4dfQcLz4lG8MmcT44_ozWeBbDGJF2iIcJ7y7_eSf5yYX-lI1unVp3IHV4ex8GKBZ0qKD0wIVRx1yfI6rCWoAQA",
+  "summary": "Discover and book sports venues easily with ZURUV.",
+  "category": "SPORTS"
+ },
+ {
+  "packageName": "com.einvoiceai.invoicemaker.gstinvoice",
+  "name": "GST Invoice Maker : Billing",
+  "icon": "https://play-lh.googleusercontent.com/pcsb/AEecpha_Rkg4UuhuaqTwM-wA74BZt5_KNK20EVRhuAKLCMMtqPqHT_62kEBHOAGzd-hGVOKc57-1P6HZ6AKXD6a8YHw2VNrOisU",
+  "summary": "Create GST invoices, manage clients, products, tax rates, and billing easily.",
+  "category": "BUSINESS"
+ },
+ {
+  "packageName": "com.lieferfood",
+  "name": "Lieferfood",
+  "icon": "https://play-lh.googleusercontent.com/sgE3GItBy5Vun8CIX8uaufyJ3O2TRJiAJrj5Ttpr807MgQsGwQgG4zGse8H1IWsL4-R1pOPFz_hZlID3xjfL",
+  "summary": "Order your Favorite food online for fast delivery directly to your doorstep!",
+  "category": "FOOD_AND_DRINK"
+ },
+ {
+  "packageName": "app.tithivaar",
+  "name": "Tithivaar: Panchang & Calendar",
+  "icon": "https://play-lh.googleusercontent.com/MO_XXquA1jsFBFy-EhAmYVYGmmUXvl20UV_FiPBr21TjLv3W2hN8wr4LSI94sovMJcnhCYAnuV9h01PvYS03_pQ",
+  "summary": "Tithi, festivals, choghadiya & muhurat for your own city. Offline, 7 languages.",
+  "category": "LIFESTYLE"
+ },
+ {
+  "packageName": "com.folioreader.app",
+  "name": "Folio Reader: EPUB & PDF",
+  "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphY_T2-TxRUUBb_doMNOUG7n61HtXUAXQ9gF3ZNZcc3b5lCRtjFAmWVZtnJq8trecHJNvPPG2r_zz41SMjF3THmT0puhn_CI",
+  "summary": "Read ebooks and comics offline. Listen to audiobooks and track reading goals.",
+  "category": "BOOKS_AND_REFERENCE"
+ },
+ {
+  "packageName": "engineer.riteshrana.invoicemaker",
+  "name": "Invoice Maker: Offline Billing",
+  "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphb4CMN4sxfH5envljS4y1z4kDmZQSTZ0OJqyyfOCu_R2xv73agOhU6PrBhguj5WQYLCY8eTPrpvdhMqOkyzIyPFZaydsg",
+  "summary": "Create PDF invoices and estimates offline, track payments and log expenses",
+  "category": "BUSINESS"
+ },
+ {
+  "packageName": "com.svajda.freestylerdmxremote",
+  "name": "FreeStyler Dmx Remote",
+  "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphY2qQg1cAt7X5un4ZUZD2Udzv8nQcnk6RyqXXI3PiSS9m_H4nlMydArlIOm4rpRSOa_qh4VOLHz4SdvBH69ahb9sqxMqA",
+  "summary": "Control DMX lights more easily",
+  "category": "TOOLS"
+ },
+ {
+  "packageName": "com.demscod.Lokus",
+  "name": "Lokus : Coach Éloquence",
+  "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphZSUA7MzjQx7TmjDJ2hz0VZ6aBDa3CtcRB9XeVg1CMe5mbx2OFX8P8SdMjDuKkl_1X2brijTgiL-5cdEu4yOOoLK6fWrg",
+  "summary": "Practice your public speaking skills with a personalized AI coach.",
+  "category": "EDUCATION"
+ },
+ {
+  "packageName": "com.sportyfia.vendor_app",
+  "name": "SportyFia Vendor",
+  "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphYtJl_ySDPTXmYS7zbf1OyTu2YwR8n-RaoFoj5YRBkn953qXz0IwB8XeDg9vbm1faLmdYE9x6gtJKUQZBeZuuoLTDbSyVw",
+  "summary": "Manage sports venues, gyms, bookings, QR check-ins & partner payouts.",
+  "category": "SPORTS"
+ },
+ {
+  "packageName": "com.sportyfia.end_user_app",
+  "name": "SportyFia - Turf & Sports",
+  "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphbhL7kjSp5yjsmJc9FNUx3hDV-BW0Q1lVn1viW51aLdiDKvwAei98zyhoXReyQLphzrzFnizIK4x8tjJ37pA4naIR4mv6R3",
+  "summary": "Book turfs & gyms, join tournaments, track live scores & build a sports ID.",
+  "category": "SPORTS"
+ },
+ {
+  "packageName": "com.parbatstudio.blockbloom3d",
+  "name": "Block Bloom 3D: Flip Puzzle",
+  "icon": "https://play-lh.googleusercontent.com/gMs06Sx04EyxCeMc6O4DQWoLqetQt1_UsImAU2yC1aaLzfAxgdmgEZenChylQf6Jgj5xx_cJIJ2ouKP-37qaUok",
+  "summary": "Stuck? FLIP the board! The 3D block puzzle with two sides. Offline and endless.",
+  "category": "GAME_PUZZLE"
+ },
+ {
+  "packageName": "com.voxen.billflow",
+  "name": "BillFlow: Billing, Stock, GST",
+  "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphY8oQP-CHyF4eFyvBwun34VabLnLIaBVn4qXCBmKVJ5biGTnqpyXc4hOwAv3T5fABFu_O6ifbcmMZ3VvHF563ek6CyM9HXQ",
+  "summary": "Bills in seconds at your counter. Stock, GST and voice billing, even offline.",
+  "category": "BUSINESS"
+ },
+ {
+  "packageName": "com.curbsidefree.stuff",
+  "name": "Curbside Free Stuff",
+  "icon": "https://play-lh.googleusercontent.com/8pMouxSldRx1a7500Gm0dmKl6e9xhmckWUz7Bs9RSwlqIGthVz1xgm82g2nznRJ8Fka0WziJkNzLbNq0ZY5LJw",
+  "summary": "Find and share free neighborhood stuff — snap, post, claim, and go.",
+  "category": "LIFESTYLE"
+ },
+ {
+  "packageName": "com.djdoniugames.bunvoyage",
+  "name": "Smashees – Burger Food Truck",
+  "icon": "https://play-lh.googleusercontent.com/pcsb/AEecpha2E2Vcl83DABj7mUjgGK037vb-igecyVxGb7cxeBaTj2SPiLi8-bKa3DnZKPQm4CfaP83GzNHd2hE_1ZsVcA3h_jKGKg",
+  "summary": "Smash, stack and serve burgers! Upgrade your food truck and collect 30 guests.",
+  "category": "GAME_SIMULATION"
+ },
+ {
+  "packageName": "com.workout.dietplanner.men",
+  "name": "Workout & Diet Planner for Men",
+  "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphb7-uEo-9L5gDMLrav68-gPSwS8Us3EgM1KnX0Vku8A30C2nRKFy-CQu0gy92-Is98MBE_lf1L-P0PF236qEpOopHmP0A4o",
+  "summary": "Gym workouts, diet plans, calorie tracking and fitness progress for men.",
+  "category": "HEALTH_AND_FITNESS"
+ },
+ {
+  "packageName": "com.planai",
+  "name": "Planai",
+  "icon": "https://play-lh.googleusercontent.com/08NjRVTh4hDixj2RlAWjJYR8A8oyrbKTVWLv4-PrKVBndb48oHX3_i0iSQ83hoRn0DACxwsk2eyvjwGxKCzyOA",
+  "summary": "Snap a plant, get instant answers, and build your digital garden.",
+  "category": "HOUSE_AND_HOME"
+ },
+ {
+  "packageName": "com.loseweight.workout.women",
+  "name": "Lose Weight Workout for Women",
+  "icon": "https://play-lh.googleusercontent.com/olF2mf5zEHqrpnDNxP3So9-qf96APmTWJmQj1jdAKCRqDjo6d9D1_k-ZnNgmsxPxaOR3T1CspEAstMOvK4ua",
+  "summary": "Lose weight with women's workouts, meal plans and daily fitness tracking.",
+  "category": "HEALTH_AND_FITNESS"
+ },
+ {
+  "packageName": "com.scarycall.scarychat.chatprankghost",
+  "name": "Scary Call & Chat Prank Ghost",
+  "icon": "https://play-lh.googleusercontent.com/tW-WwgAi7lqR6OgmAI8EfZJ-DQqTaVuUijj4jy0lcmg_2tfSKveRa98R8PSy5fRHL2e5GB3-m94vGYB3OOlQ",
+  "summary": "Enjoy scary ghost calls, fake video calls, creepy chats and spooky prank fun!",
+  "category": "ENTERTAINMENT"
+ },
+ {
+  "packageName": "com.mariuszuzieblo.inspio",
+  "name": "Inspio: Food Allergy Scanner",
+  "icon": "https://play-lh.googleusercontent.com/c61y4ZeS_HvEG7Kxww09FDDAMuS6O1a3X5wymSC7BJjM5KMFr5rs47Vz_819dcFwuPaUsGdrSedo0WRqBiQCAg",
+  "summary": "Scan food for allergens, gluten and lactose. See a result for each family member",
+  "category": "FOOD_AND_DRINK"
+ },
+ {
+  "packageName": "com.mariuszuzieblo.libtail",
+  "name": "Libtail: Pet Health Records",
+  "icon": "https://play-lh.googleusercontent.com/1XyMSE0AYQSbohncXPGx_PgNGynoGgtEbcrDM2fJS-LkIBpwIhT7if65Z_rkrKlL4afHvVhXb5eq0yCR-3LSRw",
+  "summary": "Snap vet papers into a clear health history for your dogs and cats.",
+  "category": "LIFESTYLE"
+ },
+ {
+  "packageName": "com.superslimejumper.game",
+  "name": "Super Slime Jumper",
+  "icon": "https://play-lh.googleusercontent.com/QY3hNsIt7vgYCD9VtakmlajJe-OwNA8cgWhdl_thpCLR0njKMMNBhZuwwIsr2ODJZvEQ55uczwsAXn8LrDGRbQ",
+  "summary": "Bounce your slime to the top! Collect coins, unlock slimes, play offline.",
+  "category": "GAME_CASUAL"
+ },
+ {
+  "packageName": "com.rafeeq.mind",
+  "name": "Rafeeq: Mental Wellbeing",
+  "icon": "https://play-lh.googleusercontent.com/IbO284P1UwS1OC8DV_veDLuWAWQcSLmNDXAnm-dojWb4XC1eaDl6fGlsfJ2UF3fUaCag5k5xof_eMbXN9ticJA",
+  "summary": "Mood and anxiety tracking, calming exercises and an AI companion for stress",
+  "category": "HEALTH_AND_FITNESS"
+ },
+ {
+  "packageName": "app.cyberboon.swornly",
+  "name": "Swornly: Custody Log & Journal",
+  "icon": "https://play-lh.googleusercontent.com/yOoeyhXmhkvIJcShDWd5PMD8gxKTRXvYamtk6Lhppw81oZv-xshbJi65ykzW87Pk56r6zDuf5bcu3Gtwy3DHBQ",
+  "summary": "Custody log for handoffs and visitation: seal each entry, export a clean PDF.",
+  "category": "PRODUCTIVITY"
+ },
+ {
+  "packageName": "com.parbatstudio.boatrush",
+  "name": "Boat Rush: Harbor Sort Puzzle",
+  "icon": "https://play-lh.googleusercontent.com/A8Tet9MJB_k6qMHWzJxVN_m_BFmD5_mHFMmMcDp0MetfcJ-6nCdIYTBLrS4bzWkG5VnszoL2dSjgHvi39Hke",
+  "summary": "Sort the crowd, fill the boats! A relaxing color puzzle in a sunny harbor.",
+  "category": "GAME_PUZZLE"
+ },
+ {
+  "packageName": "com.parbatstudio.loopsmith",
+  "name": "Loopsmith: Ring Puzzle",
+  "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphZxmzmcMPNm8yC6W9gVCawBi2I2tKB5d5JlTiBua6QUbR6jayQFFiz8P9KUs_nHJO3RpeDsglw1wJ0GleffMMr0JL8vjw",
+  "summary": "Turn the rings and free every one. Endless puzzles, no timer and no lives.",
+  "category": "GAME_PUZZLE"
+ },
+ {
+  "packageName": "com.omniguard.privacy.app",
+  "name": "SuiteGuard: Hidden Camera Scan",
+  "icon": "https://play-lh.googleusercontent.com/1t62_gO8_uxbpYHcbY2kYn2X1YLb97Xp0R3rtTiO-PSY0WwYl49iiMWZKhW3L4Ky-2LmrlsQ2QnfepftyO5ie0E",
+  "summary": "Inspect hotel rooms and rentals with optical glint, Wi-Fi and magnetic checks.",
+  "category": "TOOLS"
+ },
+ {
+  "packageName": "com.parbatstudio.marbleringsort",
+  "name": "Marble Ring Sort",
+  "icon": "https://play-lh.googleusercontent.com/7AqCAwK57LOD8Ufiu9hxsTTX_9W1JdFfXPaPYP_RK4KbhpsqGoEYEPVe0o7SEQWGgcJT8FD4NniCAAO6CtGN",
+  "summary": "Turn the rings, drop the marbles and sort every colour into its box!",
+  "category": "GAME_PUZZLE"
+ },
+ {
+  "packageName": "com.parbatstudio.triotrail",
+  "name": "TrioTrail: Tile Match Puzzle",
+  "icon": "https://play-lh.googleusercontent.com/WH6QhbLxdLQS9NS_RCS2js0OEsGxhQ1b04pGEvKyx-NvHtkTHiFGpoSUJ6IBV-qNvL68PokFKJR46X_WRX-zqP4",
+  "summary": "Match 3 tiles, clear the board and travel a calm trail of 10 beautiful worlds.",
+  "category": "GAME_PUZZLE"
+ },
+ {
+  "packageName": "com.trekit_adventures",
+  "name": "Trekit Adventures",
+  "icon": "https://play-lh.googleusercontent.com/7wRYofKWpXUtJ9BBSaJVH1eN-AhaGEEBQ7GrR4vb1bLsCWKreh3jBJy9s39iim82zTx5D2PWB6A650W2qoa1",
+  "summary": "Planning trips and adventures with your friends, made easier.",
+  "category": "TRAVEL_AND_LOCAL"
+ },
+ {
+  "packageName": "app.cyberboon.invoice",
+  "name": "Billuxe: Invoice & Quote Maker",
+  "icon": "https://play-lh.googleusercontent.com/K4_QaWmhFIxTK_lMqJFRhRXzfEAy2HguhKSm9NcW0S9iQSJENXvvOY2A24suwTVsBNge9ht0VKqpaoBuNX-A1w",
+  "summary": "Invoice maker for freelancers: quotes, tax-ready PDFs, payment links, offline.",
+  "category": "PRODUCTIVITY"
+ },
+ {
+  "packageName": "app.cyberboon.cleaner",
+  "name": "SlimSweep: Photo Cleaner Tools",
+  "icon": "https://play-lh.googleusercontent.com/s-9rFWvfRnakX_LmPTbXF4tJVHwhLYuMtk7qPBGA0mT7hslTRUjAgLS-TfQFq309nZIJLNrRJcP70kiGFa6aWA",
+  "summary": "Phone cleaner & video compressor: find duplicate photos, free up space fast.",
+  "category": "TOOLS"
+ },
+ {
+  "packageName": "app.meenrann",
+  "name": "مين رنّ",
+  "icon": "https://play-lh.googleusercontent.com/vOe22xAA3fN55mFwMrvBIzYq7wn1hIaBgkYm-XlMb33WnseeabveHrLMI-eAklZ4Qxj8pMMVaWeqHBb2PYO-",
+  "summary": "Identify the caller, search for numbers and names, and report nuisance calls.",
+  "category": "COMMUNICATION"
+ },
+ {
+  "packageName": "app.cyberboon.homemaintain",
+  "name": "HearthLog: Home Inventory Log",
+  "icon": "https://play-lh.googleusercontent.com/5cHW8a1i3ubi1irszzYzlmOuaVYP9NbPdjeMdrRvJe9AQj_IU7_McMALUw_wMrs0N_fFd7jJ7RpzFexaFc68",
+  "summary": "Home maintenance tracker & manager: inventory, warranty, HVAC, seasonal tasks.",
+  "category": "HOUSE_AND_HOME"
+ },
+ {
+  "packageName": "com.doniudjgames.neonblast",
+  "name": "Neon Blast",
+  "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphZFAuxXfOGSRS2PF8aFEP_l_VLy34RAofFn5Alh6phv-7E7qxyoeMcD7wvvDXod7z3FVZ_cfCyW7r5LLjYX4mqaWkE18kKr",
+  "summary": "Smash neon blocks at a cosmic pace! A dynamic 2D arcade game!",
+  "category": "GAME_CASUAL"
+ },
+ {
+  "packageName": "com.letterworld.wordpuzzle",
+  "name": "LetterWorld: Word Puzzles Game",
+  "icon": "https://play-lh.googleusercontent.com/DsSfPnat5lMWll2XpDJBTalexKKGC0Hdwb95wr-huPlSILX8-IteGdzO1hS96KgZfRutnXFyDcwBaKI37xkv2g",
+  "summary": "Enjoy fun word search puzzles, brain games, and exciting island adventures!",
+  "category": "GAME_WORD"
+ },
+ {
+  "packageName": "com.dusitransfer.dusicode",
+  "name": "DusiTransfer",
+  "icon": "https://play-lh.googleusercontent.com/KCXXYkxMRrEsMHKO_pmgObFgOp5uHtNIGijnROcTP4QdSrsioWWQxi2SY-xUQdjDe6Rnjf1HLoR4FMcZDB3rgLw",
+  "summary": "Manage money transfers, payouts, branch cash, expenses and daily reconciliation.",
+  "category": "BUSINESS"
+ },
+ {
+  "packageName": "com.wukongdefense.journey",
+  "name": "Wukong Tower Defense: Rebirth",
+  "icon": "https://play-lh.googleusercontent.com/NiNZaGRMrkaCe8TARE3MK0T9EjxipGazfYbzGyQYs-DeNTBZYrKbSRLIZCEkBsILTTB4a8POrqHbOaoOISpnCQ",
+  "summary": "Play 5 pilgrims, Wukong to Tang Seng: action RPG + tower defense, co-op. No ads!",
+  "category": "GAME_STRATEGY"
+ },
+ {
+  "packageName": "com.playwordgames.wordfall",
+  "name": "Wordfall: Word Search & Puzzle",
+  "icon": "https://play-lh.googleusercontent.com/kxdd6yUOWh3HdqHtMvPNaPoDzWMFLQr3i4H_2CvBVmzSuoZxB-nFtY3__JqDfjBv-dmu3E908MK0tTgu72LYJOg",
+  "summary": "Free word game with anagram, brain game and daily puzzle. Offline, no account.",
+  "category": "GAME_WORD"
+ },
+ {
+  "packageName": "com.bonfire.mascothunt",
+  "name": "Bonfire Mascot Hunt",
+  "icon": "https://play-lh.googleusercontent.com/w4MgaAjoItJvm9B8kdq1hUc-7PKK7b7GirM2j5Qr5UXg5_Yt0-a109vXA8cBZziTdNlO_GYt0urkIwJUkk-FPA",
+  "summary": "A shared augmented-reality scavenger hunt for families, events, and groups.",
+  "category": "GAME_ADVENTURE"
+ },
+ {
+  "packageName": "com.base6adb7d480620f56b692a1faa.app",
+  "name": "CDL READY TRAINING",
+  "icon": "https://play-lh.googleusercontent.com/zxbpBNyc6jms733KY33snReMLXp3GAXwOsJZY7nHdTr0H7CmqRaGyr3hnMJXWHnVQpk_BQzVvh_HQyNyqPM4_j0",
+  "summary": "California CDL Class A and B practice tests, endorsements and pre-trip training",
+  "category": "EDUCATION"
+ },
+ {
+  "packageName": "com.mesklab.fourWords",
+  "name": "أربع صور كلمة واحدة - ألغاز",
+  "icon": "https://play-lh.googleusercontent.com/8c-Xq7mhCLa0nTGI-AMR7TTKkH6oN8uXee92E6RPam7Y-UYZa3T13vjG1FCfzQ5vwqQ6CwxGczdZgKLkbLMyxQ",
+  "summary": "The original Four Pictures One Word game",
+  "category": "GAME_WORD"
+ },
+ {
+  "packageName": "com.expensetracker.budgetmanager.dailyexpense",
+  "name": "Daily Expense Manager Budget",
+  "icon": "https://play-lh.googleusercontent.com/ygrkY4CPDCuJmZWjX8O6TiBfBa3Ip_D0sFYPz8E4VQcqI1GJnPqqnmTwiRhm3Sm3GvSFoYAOnqA2QkNZ1vbnoa4",
+  "summary": "Track expenses, income, budgets, savings goals, debts, and EMI calculations.",
+  "category": "FINANCE"
+ },
+ {
+  "packageName": "com.logiciotech.crm",
+  "name": "LogicIO CRM – Leads & Sales",
+  "icon": "https://play-lh.googleusercontent.com/G71z9pfgHREgqVEcOiTpMi8AJhlxBI6XBLFV_RahG6cm-AofkzfV1a1xUY02einmIn7kpPSyDF1Rh311WpHH",
+  "summary": "Manage leads, customers, activities and sales follow-ups with LogicIO CRM.",
+  "category": "BUSINESS"
+ },
+ {
+  "packageName": "com.manifestwithmi.app",
+  "name": "ManifestWithMi",
+  "icon": "https://play-lh.googleusercontent.com/ieJ6_ta_2jjPLMtS94RJxdtwx5YVwUREWTVaz20hn9GhdCb6nLl1E_oz0CXBdAr9WGmKbthsl0ihqaWgoCpq",
+  "summary": "Manifest your dream with daily affirmations, positive habit & motivation.",
+  "category": "LIFESTYLE"
+ },
+ {
+  "packageName": "com.staticxui.logit",
+  "name": "Logit: Passwords, Notes & EMI",
+  "icon": "https://play-lh.googleusercontent.com/5QeIy9g6uw7Owmv2xI5YLqnRcEJ3IRlv6H1jQdDR2umaaeKV05iqCryCXiz0Ydx-HcporvKSZ9CTa5xMumyPd7s",
+  "summary": "Password manager, notes, to-do lists, expense & EMI tracker. Private, offline.",
+  "category": "PRODUCTIVITY"
+ },
+ {
+  "packageName": "com.phone.clean.app",
+  "name": "Phone - Junk Storage Cleaner",
+  "icon": "https://play-lh.googleusercontent.com/2koNTNMqUQWVh-503qOf_2JfOGcwcTBh2FEAW4ob1sAWR6jgq1ByvS579_5uZH9QmN9KhvjsRt-Awg09MF91-w",
+  "summary": "Clean junk, manage files, find duplicates and boost your phone performance.",
+  "category": "TOOLS"
+ },
+ {
+  "packageName": "com.crimedog.shirley",
+  "name": "Don't Call Me Shirley",
+  "icon": "https://play-lh.googleusercontent.com/BgDqliBsUQtLYMVf9OjFh-UqaWR2W8NNcuQ783sOJB-eX1Ij4cikPP509aE2dzR8KvKhOHo3r6LiSzDEd2_dIg",
+  "summary": "Radio mode for your favorite streaming music service.",
+  "category": "MUSIC_AND_AUDIO"
+ },
+ {
+  "packageName": "com.pdfora.pdfscanner.pdfmaker",
+  "name": "PDFora : Scan & PDF Maker",
+  "icon": "https://play-lh.googleusercontent.com/-sX-p1x2JukmdioDwf9qXSh1Kx61Jgf1JOWyCOtUmccsEUaLM6_pl3MspConJnGQICPMqxDyBHMR8EBTMQR27g",
+  "summary": "Scan documents, convert images to PDF, and organize your files easily.",
+  "category": "TOOLS"
+ },
+ {
+  "packageName": "com.chacsneedle.game",
+  "name": "Chac’s Needle",
+  "icon": "https://play-lh.googleusercontent.com/AU99AYoyC9ojA7kOmOL1o9QWwauBDldmPMy89auTFLRCWN34ohx352lW_w6TWqYubG9IdYvQj-4jpGAgxcrrxiY",
+  "summary": "Run, jump, and throw an icy spear through 20 jungle platform levels.",
+  "category": "GAME_ARCADE"
+ },
+ {
+  "packageName": "si.timero.app",
+  "name": "TIMERO",
+  "icon": "https://play-lh.googleusercontent.com/dLuQb0jbo5q5RTLExNmuolZR7G2Ey7WYgMSAeSOXIG-B_xp6ZqocsOozafXd_WJbuU7WYglVEgooUPZQUlflDA",
+  "summary": "Arrivals, departures, NFC points, hours, overtime and schedules for your team.",
+  "category": "BUSINESS"
+ },
+ {
+  "packageName": "com.freebirdapps.armorofgod",
+  "name": "Armor of God",
+  "icon": "https://play-lh.googleusercontent.com/iRlp_4gC8pghymIPVnqy8tZ_Cow9nX3NYD0vM_EYCJnIHIWuxjEmfVKTxnNaX87zMMQ9tx6vlUn8WmJfPuY3Sw",
+  "summary": "Spartan-inspired training for physical discipline and spiritual resilience.",
+  "category": "LIFESTYLE"
+ },
+ {
+  "packageName": "com.sheesh.sheesh_app",
+  "name": "Sheesh",
+  "icon": "https://play-lh.googleusercontent.com/byZs_IFGrup7mvNcGr_nz78UO_p0U7WhwFXO1jwnr02kM2J2OxNvGNP7QdOF95i3h1rJbzc7wR2yR0tkt2hlqg",
+  "summary": "Buy authentic Moradabad brassware, bridal craft & handmade decor from artisans.",
+  "category": "SHOPPING"
+ },
+ {
+  "packageName": "com.peulon.app",
+  "name": "פעולון",
+  "icon": "https://play-lh.googleusercontent.com/Sp-iS4I1B6_bQ9_5bXg54z2dCSucih_DZvwjSIO0MKGuA6rTBti5v1PsZdG9ayQjit4tSGc0XSuWF8IFec6rFQ",
+  "summary": "A story, game, and discussion questions are ready for any activity — by grade and by the weekly torah portion.",
+  "category": "EDUCATION"
+ },
+ {
+  "packageName": "com.iron1.driver.iron_driver",
+  "name": "IRON ONE(Driver)",
+  "icon": "https://play-lh.googleusercontent.com/38f1GFYdm3ch20D9jvXB-mXndMjhmBji8_fuRVYchY0gfWspYWiN35bxZ87IwmD1V4LYFJ0Zb9DzVaL6QwjBvA",
+  "summary": "Official rider app for IRONONE. Deliver laundry orders and earn with every trip.",
+  "category": "BUSINESS"
+ },
+ {
+  "packageName": "com.iron1.vendor.iron_vendor",
+  "name": "IRON ONE Workshop & Store",
+  "icon": "https://play-lh.googleusercontent.com/-gLrPSnToEp9T0S6rNZbuuwmpbZsO8q8KtgRRBo8j81WSWLhpBVZSO2W1EZ7tAZ_yDECwdJKKXj6zio4XuSZ",
+  "summary": "Manage iron & fabric care orders, processing queue, and rider assignments.",
+  "category": "BUSINESS"
+ },
+ {
+  "packageName": "com.parbatstudio.plunkpals",
+  "name": "Plunk Pals: Color Hole Puzzle",
+  "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphYlBmrPuJqR1OyjctHHjg39g-2N8CxxO6Y2Ztz1zrCLlWEspIdsySQ7T0p8B6AdDn4CJFHQUCu0fg-q5601VPUqjTHGxE0",
+  "summary": "Drag a color hole, catch the Pals! Endless brain puzzle levels.",
+  "category": "GAME_PUZZLE"
+ },
+ {
+  "packageName": "com.mandirm.astrologer.astrologer_app",
+  "name": "Mandirm (Astrologer)",
+  "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphYrBqWkqBvNL1pIYOvdPV-Cfb7D8eUrJcqBNwQmzUB1HWNjIttPqE33a68E_TynBXZohLOGmLSVW9uEALB3vBLDcNBicg",
+  "summary": "Official Mandirm portal for verified Vedic astrologers, pandits & acharyas.",
+  "category": "SOCIAL"
+ },
+ {
+  "packageName": "com.runone.laundry",
+  "name": "IRON ONE",
+  "icon": "https://play-lh.googleusercontent.com/1az1VPEVgxB6aeaLLIWEwvJ-66xnal7LVJZSF9J7HEwjCXH_blfKIJsdgrsum5hw-y2qWN4chQUg6ddLm41f",
+  "summary": "Professional steam ironing, laundry & dry cleaning with fast doorstep pickup.",
+  "category": "HOUSE_AND_HOME"
+ },
+ {
+  "packageName": "com.mandirm.consumer.consumer_app",
+  "name": "Mandirm - Puja & Astrology",
+  "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphZIo7fb0E7rp2lKrZRofKLIiDqifyZZVXPdOOXI1RTsJWAOUoR0EqaPPCQrhEonvQSzSslR_WQ3VWe2onTqD-j8MN6v5xM",
+  "summary": "Book Online Pujas, watch Live Darshan & consult verified Vedic Astrologers.",
+  "category": "SOCIAL"
+ },
+ {
+  "packageName": "com.manwadsecuresolutions.manwad",
+  "name": "ManWad",
+  "icon": "https://play-lh.googleusercontent.com/VYK0SlkPBpWaGYNfo0bNDw8xQLfToDA2K0pX4hWf2Q_s3SqO-YkDUYex8y_DsXxQpxOyLUt4T8J0AXpErKkGzA",
+  "summary": "Smart Security. Trusted Protection. SOS alerts, reports & nearby help",
+  "category": "BUSINESS"
+ },
+ {
+  "packageName": "ly.nbox.karta",
+  "name": "كارطة",
+  "icon": "https://play-lh.googleusercontent.com/WxgLKdlUETsahsXgnqZapBxDfcpQKD7zD0Ud_oaCAtsomn88JVbIqqf83j5uo-J5aULEmRf9_mVSQI7yC5Qq",
+  "summary": "Play Libyan Shakaba, Tarneeb, and Ludo online with your friends and have an exciting voice chat!",
+  "category": "GAME_CARD"
+ },
+ {
+  "packageName": "com.vastramira.store",
+  "name": "Vastramira",
+  "icon": "https://play-lh.googleusercontent.com/kvp_FCpJrFC1FYi5cHnJtDae-xsssE6sKSKJr8hlyDz0S7xNzhY_Mx5LF9kTFntkNzyWwm3sjtWOXcCTMw-pOQ",
+  "summary": "Modern Indian fashion crafted for everyday elegance and special moments.",
+  "category": "LIFESTYLE"
+ },
+ {
+  "packageName": "com.base6aa1d6088094071116e2c9fc.app",
+  "name": "National Contractor Reach",
+  "icon": "https://play-lh.googleusercontent.com/d7J2g9iF1jRTAjBuT28kRT4Ps38nubsm7Ys6u8KL94RSBTDbZIe9K1SEKwOc1ZYej_WNKVR3UD1VW20jYWQPPw",
+  "summary": "Find local contractors, view projects, and message pro's directly.",
+  "category": "BUSINESS"
+ },
+ {
+  "packageName": "com.heartrate.tracker.pulsecare",
+  "name": "PulseCare : Heart Rate Tracker",
+  "icon": "https://play-lh.googleusercontent.com/g6r9pEjTpBoGUCS0wvFCDuX3sb6PsN0Oo9C6ey19wd0Dts_d7evFH6FJ1_bfJhkBNakhtOqB5LBAWawycQWlGQ",
+  "summary": "Track heart rate, save measurements, and view clear heart health trends.",
+  "category": "HEALTH_AND_FITNESS"
+ },
+ {
+  "packageName": "com.novalogistics.appy",
+  "name": "Novashipja",
+  "icon": "https://play-lh.googleusercontent.com/kjumO3ZpxGpX7VZtDdwOiztmZO2VYhRq4heMB4oNHsqaRC7Wto7s9JeVkW28OWsrgoSLt6mtshTjhwP8EaEoIg",
+  "summary": "Novashipja puts your Nova Logistics mailbox in your pocket.",
+  "category": "BUSINESS"
+ },
+ {
+  "packageName": "com.edigitalvisitingcard.app",
+  "name": "VISITING CARD",
+  "icon": "https://play-lh.googleusercontent.com/m3H5czwR948LSSSnC8Yu-uSnGKDagSjDZZEa-71DnfPHsGkxC9ma20tLlSBB7BZPfEPFG8LWBcnWdpOztTg2fg",
+  "summary": "Connect with verified local professionals, explore services & book instantly.",
+  "category": "HOUSE_AND_HOME"
+ },
+ {
+  "packageName": "com.voidwakestudios.starwake",
+  "name": "Starwake",
+  "icon": "https://play-lh.googleusercontent.com/8qNnI2DP6je2AlKBSIQnVu57acRyZJMO--mdd2I8ckFiQ16Rw1YK3OqiorF7KT-j66wree20lshb4Fp_awcqhw",
+  "summary": "Explore a million-star frontier. Trade, fight and train through five careers.",
+  "category": "GAME_SIMULATION"
+ },
+ {
+  "packageName": "com.souqjordan.marketplace",
+  "name": "Retur - ريتر",
+  "icon": "https://play-lh.googleusercontent.com/XJ_GPxEDW3oXd-eZr8HpiNjA-dhmtyid_eNHDaoBlAXnOKAfNGzm_5zwZXlNbqPpiigAZTxsEZnAzMyJk-0Kjw",
+  "summary": "Buy and sell new and pre-owned items across Jordan",
+  "category": "SHOPPING"
+ },
+ {
+  "packageName": "com.supplysetuapp",
+  "name": "Lakshetu",
+  "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphYjvNIfi2g08ArU7pqh1On-hYS9BSbkiIDJcZXkfsWQ4z5YbFAr0fm93-sCxTTc3dE74YsEfk2hODNlFU4F8Sja3f7nSrw",
+  "summary": "India's premier B2B grocery supply app for Kirana stores and retailers.",
+  "category": "BUSINESS"
+ },
+ {
+  "packageName": "com.arrowpath.puzzlegame",
+  "name": "Arrow Path : Puzzle Game",
+  "icon": "https://play-lh.googleusercontent.com/CyUXJT8qxCwK5YUwId0J3Adtx6ig9KtdlY1vDPN9NL0mfKE1_OFtvQ7iYVaQmTLa8ZW3gaTjVmItWJybmiRM",
+  "summary": "Solve arrow puzzles, find the right path, and test your brain with mazes!",
+  "category": "GAME_PUZZLE"
+ },
+ {
+  "packageName": "com.drawontv",
+  "name": "Draw on TV",
+  "icon": "https://play-lh.googleusercontent.com/WoyrjvzqUU8ib5llrvmIgGUg9hiKDxzCj1-PMcMYxIyxzKh-Owp4PzKiwdYshpZCIZY-sSbUxI_w0vzJWMojiQ",
+  "summary": "A party drawing game for your TV",
+  "category": "GAME_CASUAL"
+ },
+ {
+  "packageName": "com.saddlebrookranch.rider",
+  "name": "Saddlebrook Ranch",
+  "icon": "https://play-lh.googleusercontent.com/T8zHXWH_Y20ZjoEzy6QIA9BVTGxTzRWQZluIDcJDKI-RtZ9B-qzOnpPPtqkHuVjiRdDuaGXel4R85GIn4pSNUQ",
+  "summary": "Book equestrian training sessions, manage riding plans, and track your progress.",
+  "category": "BUSINESS"
+ },
+ {
+  "packageName": "com.fresh.sooda.fresh_sooda",
+  "name": "FreshСоода",
+  "icon": "https://play-lh.googleusercontent.com/RfAgxhIhHDmORsy9Pcnve_-6X2bMinL9N8ql7d4P78L5p1lNQuUwOGWb_DS-GMT_DKHdb1nikWxiHuzAHR-iwg",
+  "summary": "Mobile workplace of a sales representative: visits, orders and payments.",
+  "category": "BUSINESS"
+ },
+ {
+  "packageName": "com.hansoz.hansoz_app",
+  "name": "HanSoz",
+  "icon": "https://play-lh.googleusercontent.com/odogMFQ4pqkRDg5t8qIrdba_ZMjrhgiCDZQAuHU6tHTNsj3TPPutHT3O_G5JDx3Xk4-WBdH7nlM2RLviI4zT8Q",
+  "summary": "Chinese-Kyrgyz dictionary, sentences and learning HSK levels 1-6",
+  "category": "EDUCATION"
+ },
+ {
+  "packageName": "app.matadmin.kiosk",
+  "name": "MatAdmin Kiosk",
+  "icon": "https://play-lh.googleusercontent.com/tjWmGAbvPaNSyfSyaXvf5ZJwWw66-Nm6J6ZGPYDaHv2QPhVHER6NFJFu1NytzaGbXiaR2P57Wpr77jnyqi6c6w",
+  "summary": "Front-desk self-check-in for MatAdmin gyms.",
+  "category": "BUSINESS"
+ },
+ {
+  "packageName": "com.cm.corefolio",
+  "name": "Corefolio – Net Worth Tracker",
+  "icon": "https://play-lh.googleusercontent.com/D_8ISpIesvM5nQBJQ3XuwWQh4oifGuc3I9Qqef0pyf5N_Zyxy7X-V6jK1kqx_hHFP3b2vv4whjK1gu8xNmTE",
+  "summary": "Track your net worth: accounts, stocks, property, gold & crypto – fully private.",
+  "category": "FINANCE"
+ },
+ {
+  "packageName": "com.expense.money.tracker",
+  "name": "Expense Manager Money Tracker",
+  "icon": "https://play-lh.googleusercontent.com/zzp7ErtRbvb8i0KNY6oFgq56YiH0G-wDMIkDsaH_khuco2mInd_fsuzxYZP7NUqIiV_mFD37PRkJTFjFns-G3Q",
+  "summary": "Track expenses, income, budgets, accounts and money with ease.",
+  "category": "FINANCE"
+ },
+ {
+  "packageName": "com.dj.musicmixer",
+  "name": "Dj Music Mixer",
+  "icon": "https://play-lh.googleusercontent.com/wiNj6EoqiICCYYVZHkOW18ssbRDQo0kdFbz9-95pT4Awe5hzsyzch5sSnDMXXXz7QoXRDy4PViFOZ8IuFMmfJw",
+  "summary": "Mix music, create beats, use DJ decks, drum pads, loops & record mixes.",
+  "category": "MUSIC_AND_AUDIO"
+ },
+ {
+  "packageName": "com.galleryworld.photo.gallery",
+  "name": "Smart Photo Gallery Vault",
+  "icon": "https://play-lh.googleusercontent.com/KACyS1m34qj3xgeDjwdWNg_W-oPa-ZOD3mJSTk_5yarwFWhbXfCUISSYqog_UKCFeUN04BtS05t5nGNdngg-",
+  "summary": "Smart Photo Gallery, Photo Manager, Editor, Collage Maker & Private Vault.",
+  "category": "TOOLS"
+ },
+ {
+  "packageName": "com.shalomcaras.glider",
+  "name": "Desert Glider",
+  "icon": "https://play-lh.googleusercontent.com/62tg-DUCqWwIASmB9rB_GCdZCy3VfVyFFJSH9NDdVcvuTMkbPGL1NEn7N6qfKpLXHyxf3FplOZW-Kczjmh73D_0",
+  "summary": "Soar through desert skies in a fast, relaxing glider arcade game.",
+  "category": "GAME_ARCADE"
+ },
+ {
+  "packageName": "com.joinrestartabroad.glancedict",
+  "name": "Glance Dictionary",
+  "icon": "https://play-lh.googleusercontent.com/Jzph9umxJYoF-kaiFzu6bbWZTbNyi7RyKQp5Byxrr2bcHVOtuBg8JMsazCAxVSCA3wd2Y-gWJs-JjmMhu9Mk",
+  "summary": "Learn key foreign words faster with an always-ready home screen widget.",
+  "category": "TRAVEL_AND_LOCAL"
+ },
+ {
+  "packageName": "com.codefuzz.mercury",
+  "name": "Mercury Local",
+  "icon": "https://play-lh.googleusercontent.com/Ii_9DwIrRhMHIOWK9c-VkwwgHZO3Xp5gPW_y8lMgYaZ7dn591xEj0uIqriBbrzNq99xZSBWFKkepEgrWiXKdmpY",
+  "summary": "Turn unfinished thoughts into clear next moves with private, on-device AI.",
+  "category": "PRODUCTIVITY"
+ },
+ {
+  "packageName": "com.bytequad.reedin",
+  "name": "ReedIn",
+  "icon": "https://play-lh.googleusercontent.com/gRB3Po_ph3RI_sbA3MEKBhlIeol4GBHonqCa_pOOlwCvg0IUdITvEH5bmdiVBbGwu-VO7WK_uW-usLzWB7MH",
+  "summary": "Smart library management app to discover, borrow, and manage your books.",
+  "category": "EDUCATION"
+ },
+ {
+  "packageName": "com.gadzerstudio.neonrush",
+  "name": "Neon Rush",
+  "icon": "https://play-lh.googleusercontent.com/zM6raGFYvjoE4qCYkb6q7ee85QTIG9SeNarjW8flrecwmy5yTB7Vv68apa0PRTfzHYGSQ1sMlIXZSNbZtVD4OA",
+  "summary": "Only your reflexes matter. Dodge obstacles and survive the neon rush.",
+  "category": "GAME_ARCADE"
+ },
+ {
+  "packageName": "com.vectyr.app",
+  "name": "VECTYR",
+  "icon": "https://play-lh.googleusercontent.com/yZRKfQv2eWUPrzIawMrBJe4mK1jEDgN0MaLSB17Zwe1iJMy5HGZq2hXbjupK-nlibhKNAGwTI69vxlEXNbBNYQ",
+  "summary": "AI coach for workouts, nutrition, recovery, and progress.",
+  "category": "HEALTH_AND_FITNESS"
+ },
+ {
+  "packageName": "com.kwikride.app",
+  "name": "KwikRide",
+  "icon": "https://play-lh.googleusercontent.com/-hJ3D2Mb6O_FStBcw4AC0mn4_RZtQhah3TAL8OqJ_HOwFVqtSShcwEy6sZcmZIM9I6F8Pr47o8-65KjC0IkDO3w",
+  "summary": "Find self-drive cars and bikes nearby and send rental requests.",
+  "category": "AUTO_AND_VEHICLES"
+ },
+ {
+  "packageName": "com.fresh.partners",
+  "name": "FreshPartners",
+  "icon": "https://play-lh.googleusercontent.com/qip6FzuTNveEDFi2yXKRRHFvD28fg8rXWewoQDBD36Ju9_K5rPoput64IitxnUV-Pks2GLOA20UVq8maLflDng",
+  "summary": "FreshPartners — order, product, and sales management",
+  "category": "BUSINESS"
+ },
+ {
+  "packageName": "com.startdayedtech",
+  "name": "Startday",
+  "icon": "https://play-lh.googleusercontent.com/z9l-KNgGNOePM_xoxO5FITDRvN22UNlDM5rLUQECdaxwkbeQAEXCh3UQy2jnylmgN-GR5qUeWCmHh8IY_vCu",
+  "summary": "All-in-one school management app for students, parents, teachers",
+  "category": "EDUCATION"
+ },
+ {
+  "packageName": "com.rapicare.app3",
+  "name": "RapiCare",
+  "icon": "https://play-lh.googleusercontent.com/2M5rE6ofVj5L8RUd0fNRZYpoaAGLf6jZ3ldYxNQBYhqAGs7VrdgcDrwVOMGI1-pxHYt7M5ithrOsrOCLWoJRISk",
+  "summary": "Book verified home services instantly.",
+  "category": "HOUSE_AND_HOME"
+ },
+ {
+  "packageName": "ai.antipolo.bantay",
+  "name": "Bantay",
+  "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphb9N_QQEyYpgqM4XoVcUiNLAwPPnYTUr7LiZIS87zut0KnAvlLhw0HQPtAuL8EzxPEJAT34mipYRSzeKEEqhfkN2ANwSc3u",
+  "summary": "AI fake product detector for Shopee & Lazada. Get a Trust Score instantly.",
+  "category": "SHOPPING"
+ },
+ {
+  "packageName": "com.skdev.chakravyuh",
+  "name": "Chakravyuh",
+  "icon": "https://play-lh.googleusercontent.com/aedqo1SkLvfLM6HqIxiRszJGbAHReM4WroI-CfDMEMAqpcLrwVfeNxJoqa-hDOFshKE3EBHdDw9MQIkE5znSdBk",
+  "summary": "Command India's defense network: procure, research, and out-fly opponents.",
+  "category": "GAME_STRATEGY"
+ },
+ {
+  "packageName": "com.skdev.parakh",
+  "name": "Parakh",
+  "icon": "https://play-lh.googleusercontent.com/wkXE5otwe3mtDJbA5DpJ_Qo18SxF29myFyuHSuwNORQiaJsKVwElek6QALS7Ak2ko7tXGMFyx1ZoI-u-cXgmhPA",
+  "summary": "Know what's in your food. Scan, score, and track your daily nutrition.",
+  "category": "HEALTH_AND_FITNESS"
+ },
+ {
+  "packageName": "com.sapotchat.app",
+  "name": "Mampu Chat",
+  "icon": "https://play-lh.googleusercontent.com/qStURaK-6LprjVQgz0eYDf7wyKDTk0BjtHL__eoTLeRwJTzHx3MWr2MtTSgm3zqKk4b1IcX51XfPJiyj76PZ",
+  "summary": "Manage customer conversations from one inbox — chat, email, social, and more.",
+  "category": "COMMUNICATION"
+ },
+ {
+  "packageName": "calendar.agenda.schedule.event.advance.calendarplanner",
+  "name": "Calendar 2026",
+  "icon": "https://play-lh.googleusercontent.com/6MPdSIz2p9hh9exkvCnyUZq1uZ9rZInuPyDReDP-JOnIhvOU9jbuybRHIdUGSLVo8y6f20zVOvxdGS68Gpax",
+  "summary": "Calendar 2026: Daily Planner, Events, Holidays & Reminder Calendar",
+  "category": "TOOLS"
+ },
+ {
+  "packageName": "co.in.pacey.app",
+  "name": "Pacey",
+  "icon": "https://play-lh.googleusercontent.com/2o7Bvug_IdaW5p9LDFuT-NcamGBj0k3CARuPenxwYui45OKCar2M_wNy18cMOHEh0X2bncRcX6ZTwJuA0FmZ",
+  "summary": "GPS runs + walks. Offline maps. Sync when YOU want + AI coaching & insights.",
+  "category": "HEALTH_AND_FITNESS"
+ },
+ {
+  "packageName": "com.zippyEquestrian",
+  "name": "Zippy Equestrian",
+  "icon": "https://play-lh.googleusercontent.com/xKlW21Z3aamCTEo-f2y84enr6TMTtyIBhaA7Aa9QSPQrneK7ltWaLK9a2TtJlG_85O-Ii-J1ap7YSPntf-JT-w",
+  "summary": "Book horse riding sessions & track your equestrian journey with Zippy.",
+  "category": "BUSINESS"
+ },
+ {
+  "packageName": "com.bytequad.reotec",
+  "name": "Reotec",
+  "icon": "https://play-lh.googleusercontent.com/1oOvPArY2YTjD0QBR9fZiUXF5ttvfsR-V4rHonOtnTdbYscqjHso9Zi7dAOjhbQiQwtpd21h5nMEq2mCDsrQiQ",
+  "summary": "Smart shopping for electronics, accessories & hardware in one place",
+  "category": "SHOPPING"
+ },
+ {
+  "packageName": "com.sabtrack.ai",
+  "name": "SABTRACK AI",
+  "icon": "https://play-lh.googleusercontent.com/4WQAE688pxvdVWYwy4jb9yeWeJdobHONqlAEq2mAZQOerDzeAh0t5t8rG7oUFc1Tiin8llxN0bTQSUy4g1ay",
+  "summary": "AI-powered fitness, nutrition & activity tracker for smarter health.",
+  "category": "HEALTH_AND_FITNESS"
+ },
+ {
+  "packageName": "com.velo.partners",
+  "name": "Velo Partners",
+  "icon": "https://play-lh.googleusercontent.com/sLn_F4PY_xuJNf9wf2GYHaKFZlxRtfdHHcc3UpG0d3qVdqEI0i0PF5dCT1vJYGrCPTgkVsaniNOsL8S6KWXDOA",
+  "summary": "India's Safe student Commute app",
+  "category": "TRAVEL_AND_LOCAL"
+ },
+ {
+  "packageName": "com.velo.parent",
+  "name": "Velo Parent",
+  "icon": "https://play-lh.googleusercontent.com/AJswI3hY6LnrvqlfVqU_UzZGhO_aQAKPiDH0ZMGPEtADvzEteCpxBqBg1I0WWVSIfwHnBXzAA-bR_9-SHyD_Mg",
+  "summary": "Smart Student Ride app",
+  "category": "TRAVEL_AND_LOCAL"
+ },
+ {
+  "packageName": "com.hafidha.app",
+  "name": "حافظة الإشعارات",
+  "icon": "https://play-lh.googleusercontent.com/Ih0Uqy8rNiXLIBeqxpB3iJVZlidgvYRtvBFfLYZmyKtIK9krBs9HmyzukExxhvhQn-9iXT3s6eQMVA6z4PlxcbQ",
+  "summary": "Save your notifications automatically — complete privacy, offline, no tracking",
+  "category": "PRODUCTIVITY"
+ },
+ {
+  "packageName": "com.prepassist.mobile",
+  "name": "PrepAssist | AI-powered UPSC",
+  "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphaYydxjaR0CZoxADnQSQy6g0Yj4TvtefPUY19BLFMnDnCGRdEvoAIAh5NxsNiM9ZrjIGnwiRiqt3841vOLxPERfaZuhMSMc",
+  "summary": "AI UPSC CSE prep: Mains evaluation, PYQs, daily current affairs & smart notes.",
+  "category": "EDUCATION"
+ },
+ {
+  "packageName": "com.abhishek.creatorapp",
+  "name": "CreatorVox",
+  "icon": "https://play-lh.googleusercontent.com/o-H1_6J2g0XwCK-Tpp6ri7F9oGwuGROakAhAU7nJfltokPKb_8DIRB6wReq_73C62w82SeJMAm5QYAlLj48V",
+  "summary": "Track brand deals, invoices, and creator payments in one place.",
+  "category": "BUSINESS"
+ },
+ {
+  "packageName": "com.jojo.gameuhgogoog",
+  "name": "هوزه وتحدي",
+  "icon": "https://play-lh.googleusercontent.com/v3Gg1Yn_Tsp_-dFwgfNN6LNobIKGrGwtQxRdju7Owr3tIJ3un86v9CulsnpEr9JweUvcBQWmDHWnrNQmkQLD",
+  "summary": "Drive at top speed through the city streets, dodging chaos and flying obstacles.",
+  "category": "GAME_RACING"
+ },
+ {
+  "packageName": "com.boostinn",
+  "name": "Reachinn: Auto DM & Reply",
+  "icon": "https://play-lh.googleusercontent.com/FuR09rCYLKcOUO3BeOGtaFPzSx7Tr8_QvLVjGn-JFXf-3OAPUY91aXkb_0oCXALWBS1jVV_3QM45KUdz9rnnQDI",
+  "summary": "Auto reply to Instagram comments & send DMs. Comment to DM for reels & stories.",
+  "category": "TOOLS"
+ },
+ {
+  "packageName": "com.staticxui.ledger",
+  "name": "Chits Ledger",
+  "icon": "https://play-lh.googleusercontent.com/pa_y-zcd5WnF8u5L1ue71Zu-GIfUeC3tnyU9_yPg21tHI0GyA-_ieN82Ne5q3F3FiqYHY9wpW36qqBWn5qf3",
+  "summary": "Track chit funds, manage customers, export reports - all in one ledger app.",
+  "category": "TOOLS"
+ }
+]

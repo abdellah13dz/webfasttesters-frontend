@@ -20,6 +20,7 @@ const RESOURCE_PATH_ALIASES: Record<string, string> = {
 };
 
 const HEADER_SEO_RESOURCE_LINKS: NavLink[] = [
+  { labelKey: 'mk.apps.nav', path: '/tested-apps' },
   { labelKey: 'header.twelveTesters', path: '/google-play-12-testers' },
   { labelKey: 'header.fourteenDayTesting', path: '/google-play-14-day-testing' },
   { labelKey: 'header.testingService', path: '/google-play-testing-service' },
@@ -29,6 +30,7 @@ const HEADER_SEO_RESOURCE_LINKS: NavLink[] = [
 ];
 
 const FOOTER_SEO_RESOURCE_LINKS: NavLink[] = [
+  { labelKey: 'mk.apps.nav', path: '/tested-apps' },
   { labelKey: 'footer.twelveTesters', path: '/google-play-12-testers' },
   { labelKey: 'footer.fourteenDayTesting', path: '/google-play-14-day-testing' },
   { labelKey: 'footer.testingService', path: '/google-play-testing-service' },

@@ -40,6 +40,7 @@ const STATIC_ROUTES: {
   { path: '/google-play-setup-guide', priority: 0.85, changeFrequency: 'monthly' },
   { path: '/guides/enterprise-onboarding', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/about-us', priority: 0.75, changeFrequency: 'monthly' },
+  { path: '/tested-apps', priority: 0.8, changeFrequency: 'weekly' },
   { path: '/case-studies', priority: 0.75, changeFrequency: 'monthly' },
   { path: '/support', priority: 0.75, changeFrequency: 'monthly' },
   { path: '/contact-us', priority: 0.75, changeFrequency: 'monthly' },

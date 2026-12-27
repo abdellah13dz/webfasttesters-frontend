@@ -1,3 +1,4 @@
+import type { StepArtName } from '@/components/marketing/step-art';
 import type { ArticleDiagram } from '@/lib/article-guides';
 import type { SiteVideoKey } from '@/lib/tutorial-video';
 import type { ScreenshotKey } from '@/components/article/screenshot-figure';
@@ -27,6 +28,8 @@ export interface SeoLandingPageConfig {
   screenshot?: ScreenshotKey;
   /** Picture beside the headline. */
   heroScreenshot?: ScreenshotKey;
+  /** Our own drawing beside the headline, instead of a screenshot. */
+  heroArt?: 'coverage' | StepArtName;
   /** Price, app counter and what is included, right after the hero. */
   priceBoard?: boolean;
   /** Override default hero CTA (Start Closed Testing → app). */
@@ -66,7 +69,7 @@ function section(heading: string, body: string) {
 export const SEO_LANDING_PAGES: Record<string, SeoLandingPageConfig> = {
   'google-play-12-testers': {
     slug: 'google-play-12-testers',
-    heroScreenshot: 'timeline',
+    heroArt: 'coverage',
     screenshot: 'productionRequirements',
     title: 'Google Play 12 Testers for 14 Days (2026 Guide)',
     metaDescription:
@@ -218,7 +221,7 @@ Keep your closed test running until you have an answer. If Google asks for more 
 
   'google-play-personal-developer-account': {
     slug: 'google-play-personal-developer-account',
-    heroScreenshot: 'tracks',
+    heroArt: 'account',
     screenshot: 'productionRequirements',
     title: 'Google Play Personal Developer Account Testing Rules | Fast Testers',
     metaDescription:
@@ -330,7 +333,7 @@ We add **15 real testers for 16 days** for $15 per app. You can download feedbac
   'google-play-testing-service': {
     slug: 'google-play-testing-service',
     priceBoard: true,
-    heroScreenshot: 'dashboard',
+    heroArt: 'testers',
     screenshot: 'reports',
     title: 'Google Play Testing Service: 15 Testers for $15',
     metaDescription:
@@ -403,7 +406,7 @@ We do not use bots or emulators, and we do not sell installs, ratings or reviews
 
   'android-closed-testing': {
     slug: 'android-closed-testing',
-    heroScreenshot: 'tracks',
+    heroArt: 'tracks',
     screenshot: 'closedRelease',
     title: 'Android Closed Testing — Complete Guide for Google Play | Fast Testers',
     metaDescription:
@@ -450,7 +453,7 @@ Follow our [step-by-step closed testing guide](/blog/google-play-closed-testing)
 
   'free-testers': {
     slug: 'free-testers',
-    heroScreenshot: 'emailLists',
+    heroArt: 'swap',
     title: 'Free Android Testers Community | Fast Testers',
     metaDescription:
       'Join the free Fast Testers community for peer Android testers. Free is slower and has no guarantee. Need 12 testers for 14 days now? Paid closed testing is 15 testers for 16 days for $15.',

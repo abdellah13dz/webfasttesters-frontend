@@ -76,6 +76,7 @@ Demo: https://app.fasttesters.com/demo
 - [Case studies](https://fasttesters.com/case-studies)
 
 ### Trust / company
+- [Tested apps on Google Play](https://fasttesters.com/tested-apps): Apps that finished their closed test with Fast Testers and are live
 - [Reviews](https://fasttesters.com/reviews)
 - [About us](https://fasttesters.com/about-us)
 - [Contact](https://fasttesters.com/contact-us)

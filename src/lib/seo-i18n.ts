@@ -35,6 +35,7 @@ export const PAGE_SEO_I18N_KEYS: Record<string, string> = {
   '/changelog': 'changelog',
   '/compare': 'compare',
   '/case-studies': 'caseStudies',
+  '/tested-apps': 'testedApps',
   '/cookie-policy': 'cookiePolicy',
   '/login': 'login',
   '/signup': 'signup',

@@ -10,6 +10,7 @@ import { LiveDemoDashboard } from '@/components/live-demo-dashboard';
 import { ClosingBand } from '@/components/marketing/closing-band';
 import { PriceBoard } from '@/components/marketing/price-board';
 import { ReviewWall, pickWallReviews } from '@/components/marketing/review-wall';
+import { TestedAppsStrip } from '@/components/marketing/tested-apps-strip';
 import { TestJourney } from '@/components/marketing/test-journey';
 import { Button } from '@/components/ui/button';
 import { FastTestersTutorial } from '@/components/video-tutorial/fast-testers-tutorial';
@@ -20,9 +21,18 @@ import { useLanguage } from '@/lib/i18n/context';
 import { goToGetStartedPricing, usePricingSectionScroll } from '@/lib/pricing-navigation';
 import { fetchPublicReviews } from '@/lib/reviews-api';
 import { useRouter } from '@/lib/router';
+import type { TestedApp } from '@/lib/tested-apps';
 import type { Review } from '@/lib/types/review';
 
-export default function HomePage({ initialReviews = [] }: { initialReviews?: Review[] }) {
+export default function HomePage({
+  initialReviews = [],
+  apps = [],
+  appCount = 0,
+}: {
+  initialReviews?: Review[];
+  apps?: TestedApp[];
+  appCount?: number;
+}) {
   const { navigate, currentPath } = useRouter();
   const { t } = useLanguage();
   const { trackCta } = useAnalytics();
@@ -52,6 +62,8 @@ export default function HomePage({ initialReviews = [] }: { initialReviews?: Rev
       </section>
 
       <HomeTrustBar />
+
+      <TestedAppsStrip apps={apps} total={appCount} />
 
       <TestJourney />
 

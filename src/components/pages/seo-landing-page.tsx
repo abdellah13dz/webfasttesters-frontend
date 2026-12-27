@@ -10,6 +10,8 @@ import { getSeoLandingPage } from '@/lib/seo-landing-pages';
 import { Button } from '@/components/ui/button';
 import { ClosingBand } from '@/components/marketing/closing-band';
 import { FaqColumns } from '@/components/marketing/faq-columns';
+import { TestCoverageVisual } from '@/components/home/test-coverage-visual';
+import { StepArt } from '@/components/marketing/step-art';
 import { PriceBoard } from '@/components/marketing/price-board';
 import { ArrowRight } from 'lucide-react';
 import { AiCitationSummary } from '@/components/ai-citation-summary';
@@ -101,7 +103,7 @@ export function SeoLandingPage({ config, proof }: SeoLandingPageProps) {
         <div
           className={cn(
             'mx-auto px-4 py-12 sm:px-6 sm:py-16 lg:px-8',
-            config.heroScreenshot ? 'grid max-w-7xl gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-14' : 'max-w-7xl',
+            config.heroScreenshot || config.heroArt ? 'grid max-w-7xl gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-14' : 'max-w-7xl',
           )}
         >
           <div>
@@ -161,6 +163,8 @@ export function SeoLandingPage({ config, proof }: SeoLandingPageProps) {
             </li>
           </ul>
           </div>
+          {config.heroArt === 'coverage' ? <TestCoverageVisual /> : null}
+          {config.heroArt && config.heroArt !== 'coverage' ? <StepArt name={config.heroArt} large /> : null}
           {config.heroScreenshot ? <FramedScreenshot name={config.heroScreenshot} priority /> : null}
         </div>
       </section>

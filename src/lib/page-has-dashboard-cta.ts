@@ -6,6 +6,7 @@ const PAGE_DASHBOARD_CTA_PATHS = new Set([
   '/submit-app',
   '/reviews',
   '/case-studies',
+  '/tested-apps',
   '/compare',
   '/about-us',
   '/referral-program',
