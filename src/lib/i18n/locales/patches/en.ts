@@ -51,7 +51,6 @@ export const patchEn: Record<string, string> = {
   'faq.startBody': '15 real testers for 16 days, $15 per app, no subscription.',
   'faq.a6': 'Yes. Each app needs its own test and costs $15. Orders of more than 5 apps get 10% off automatically at checkout.',
   'pricing.entVolumeDiscount': '10% off orders of more than 5 apps',
-  'croHero.demoCaption': 'The dashboard you use to follow your test. Sample data from our public demo.',
   'proof.blogStoriesTitle': 'Read the full stories',
   'proof.blogStoriesNote': 'What developers did during their test, step by step. Google makes the final decision on every app.',
   'proof.readStory': 'Read the story',
@@ -61,4 +60,9 @@ export const patchEn: Record<string, string> = {
   'proof.story.rejection.body': 'No app updates, testers who left and short answers led to a rejection. See what to fix before you apply again.',
   'proof.story.interview.title': 'Interview: why Alex stopped recruiting testers alone',
   'proof.story.interview.body': 'Five days of asking people brought four testers, and two of them left. Alex, who made PaletteFlow, explains what changed.',
+  'croHero.testTitle': 'Your closed test: 15 testers for 16 days',
+  'croHero.testDay': 'Day',
+  'croHero.testMinimum': 'Google’s minimum: 12 testers for 14 days',
+  'croHero.testMargin': 'Your margin: 3 more testers and 2 more days',
+  'croHero.demoCaption': 'Each row is one tester. Google decides production access.',
 };

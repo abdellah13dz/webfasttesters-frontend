@@ -460,7 +460,6 @@ export const pl: Record<string, string> = {
   'checklist.item12': 'Zrób zrzut wskaźników testu w Play Console 14. dnia',
   'checklist.item13': 'Złóż wniosek o dostęp produkcyjny z opisem testów',
   'checklist.item14': 'Po akceptacji przenieś przetestowaną wersję do produkcji',
-  'croHero.demoCaption': 'Panel, w którym śledzisz test. Przykładowe dane z naszego publicznego dema.',
   'proof.blogStoriesTitle': 'Przeczytaj całe historie',
   'proof.blogStoriesNote': 'Co deweloperzy robili podczas testu, krok po kroku. O każdej aplikacji ostatecznie decyduje Google. Historie są po angielsku.',
   'proof.readStory': 'Przeczytaj historię',
@@ -470,4 +469,9 @@ export const pl: Record<string, string> = {
   'proof.story.rejection.body': 'Brak aktualizacji, odejścia testerów i krótkie odpowiedzi skończyły się odmową. Zobacz, co poprawić przed kolejnym wnioskiem.',
   'proof.story.interview.title': 'Wywiad: dlaczego Alex przestał sam szukać testerów',
   'proof.story.interview.body': 'Pięć dni szukania dało czterech testerów, a dwóch odeszło. Alex, twórca PaletteFlow, opowiada, co się zmieniło.',
+  'croHero.testTitle': 'Twój test zamknięty: 15 testerów przez 16 dni',
+  'croHero.testDay': 'Dzień',
+  'croHero.testMinimum': 'Minimum Google: 12 testerów przez 14 dni',
+  'croHero.testMargin': 'Twój zapas: 3 testerów i 2 dni więcej',
+  'croHero.demoCaption': 'Każdy wiersz to jeden tester. O dostępie do produkcji decyduje Google.',
 };

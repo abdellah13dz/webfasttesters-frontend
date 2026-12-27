@@ -14,7 +14,7 @@
 
 import Link from 'next/link';
 import { ArrowRight, CheckCircle } from 'lucide-react';
-import { FramedScreenshot } from '@/components/article/framed-screenshot';
+import { TestCoverageVisual } from '@/components/home/test-coverage-visual';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { useLanguage } from '@/lib/i18n/context';
@@ -54,12 +54,9 @@ export function CroHero({ onSecondaryAction }: CroHeroProps) {
     <>
       <div className="relative z-0 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid w-full grid-cols-1 items-center gap-8 sm:gap-10 md:gap-12 lg:grid-cols-2 lg:gap-14 xl:gap-16">
-          {/* Real dashboard screen: right on desktop, below the text on phones */}
+          {/* What the service covers: beside the text on desktop, below it on phones */}
           <div className="order-2 flex w-full min-w-0 justify-center py-2 sm:py-4 lg:order-2">
-            <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-              <FramedScreenshot name="timeline" priority />
-              <p className="mt-3 text-center text-xs text-muted-foreground">{t('croHero.demoCaption')}</p>
-            </div>
+            <TestCoverageVisual />
           </div>
 
           {/* Text — left on desktop, above illustration on mobile */}

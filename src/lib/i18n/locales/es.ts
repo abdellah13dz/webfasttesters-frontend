@@ -191,7 +191,7 @@ export const es: Record<string, string> = {
   'croHero.headlineHighlight2': '~1 hora',
   'croHero.subheadlinePrefix': 'Cumple el requisito de',
   'croHero.subheadlineHighlight': 'pruebas cerradas de 14 días',
-  'croHero.subheadlineSuffix': 'de Google',
+  'croHero.subheadlineSuffix': '',
   'croHero.headline': 'Obtén 15 testers Android reales en ~1 hora',
   'croHero.subheadline': 'Cumple el requisito de pruebas cerradas de 14 días de Google',
   'croHero.paymentNote': 'Pago único de $15 • Sin suscripción',

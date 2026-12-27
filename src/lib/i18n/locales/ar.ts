@@ -192,7 +192,7 @@ export const ar: Record<string, string> = {
   'croHero.headlineHighlight2': '~ساعة واحدة',
   'croHero.subheadlinePrefix': 'أكمل متطلب',
   'croHero.subheadlineHighlight': 'الاختبار المغلق لمدة 14 يوماً',
-  'croHero.subheadlineSuffix': 'من Google',
+  'croHero.subheadlineSuffix': '',
   'croHero.headline': 'احصل على 15 مختبر Android حقيقي في ~ساعة واحدة',
   'croHero.subheadline': 'أكمل متطلب Google للاختبار المغلق لمدة 14 يوماً',
   'croHero.paymentNote': 'دفعة واحدة $15 • بدون اشتراك',

@@ -191,7 +191,7 @@ export const tr: Record<string, string> = {
   'croHero.headlineHighlight2': 'Edinin',
   'croHero.subheadlinePrefix': "Google'ın",
   'croHero.subheadlineHighlight': '14 Günlük Kapalı Test',
-  'croHero.subheadlineSuffix': 'Gereksinimini Tamamlayın',
+  'croHero.subheadlineSuffix': '',
   'croHero.headline': '~1 Saatte 15 Gerçek Android Testçi Edinin',
   'croHero.subheadline': "Google'ın 14 Günlük Kapalı Test Gereksinimini Tamamlayın",
   'croHero.paymentNote': 'Tek Seferlik $15 • Abonelik Yok',

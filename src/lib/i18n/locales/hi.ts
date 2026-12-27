@@ -460,7 +460,6 @@ export const hi: Record<string, string> = {
   'checklist.item12': '14वें दिन Play Console के आंकड़ों का स्क्रीनशॉट लें',
   'checklist.item13': 'टेस्टिंग के सबूत के साथ प्रोडक्शन एक्सेस के लिए आवेदन करें',
   'checklist.item14': 'मंज़ूरी के बाद टेस्ट किया हुआ बिल्ड प्रोडक्शन पर डालें',
-  'croHero.demoCaption': 'वह डैशबोर्ड जहां आप टेस्ट देखते हैं। हमारे पब्लिक डेमो का सैंपल डेटा।',
   'proof.blogStoriesTitle': 'पूरी कहानियां पढ़ें',
   'proof.blogStoriesNote': 'टेस्ट के दौरान डेवलपर्स ने क्या किया, स्टेप बाय स्टेप। हर ऐप पर आखिरी फैसला Google का होता है। कहानियां अंग्रेज़ी में हैं।',
   'proof.readStory': 'कहानी पढ़ें',
@@ -470,4 +469,9 @@ export const hi: Record<string, string> = {
   'proof.story.rejection.body': 'ऐप में कोई अपडेट नहीं, टेस्टर्स का छोड़ जाना और छोटे जवाब रिजेक्शन की वजह बने। दोबारा आवेदन से पहले क्या ठीक करें, देखें।',
   'proof.story.interview.title': 'इंटरव्यू: Alex ने खुद टेस्टर्स ढूंढना क्यों छोड़ा',
   'proof.story.interview.body': 'पांच दिन की कोशिश से चार टेस्टर्स मिले और दो चले गए। PaletteFlow बनाने वाले Alex बताते हैं कि फिर क्या बदला।',
+  'croHero.testTitle': 'आपका क्लोज्ड टेस्ट: 16 दिन के लिए 15 टेस्टर्स',
+  'croHero.testDay': 'दिन',
+  'croHero.testMinimum': 'Google का न्यूनतम: 14 दिन के लिए 12 टेस्टर्स',
+  'croHero.testMargin': 'आपका मार्जिन: 3 टेस्टर्स और 2 दिन ज़्यादा',
+  'croHero.demoCaption': 'हर पंक्ति एक टेस्टर है। प्रोडक्शन एक्सेस का फैसला Google करता है।',
 };
