@@ -17,6 +17,7 @@ export type ArticleTopic =
   | 'general';
 
 export function getArticleTopic(slug: string): ArticleTopic {
+  if (/servicetestrule/.test(slug)) return 'general'; // Android "services", not ours
   if (/internal-test/.test(slug)) return 'internal';
   if (/cost|hire|service|worth-it|vs-diy|buying|professional-testers|recruitment/.test(slug)) return 'service';
   if (/production-access|production-approval/.test(slug)) return 'production';
@@ -168,6 +169,11 @@ const SOURCES = {
   identity: { label: 'Verify your developer identity information', url: `${HELP}/10841920` },
   formFactors: { label: 'Manage form factor releases on dedicated tracks', url: `${HELP}/13295490` },
   wearPackaging: { label: 'Package and distribute Wear OS apps', url: 'https://developer.android.com/training/wearables/packaging' },
+  countries: { label: 'Country and region targeting', url: `${HELP}/7550024` },
+  userReviews: { label: 'Rate and review apps on Google Play', url: 'https://support.google.com/googleplay/answer/4346705' },
+  bundle: { label: 'About Android App Bundles', url: 'https://developer.android.com/guide/app-bundle' },
+  serviceTests: { label: 'Test your service', url: 'https://developer.android.com/training/testing/other-components/services' },
+  pseudolocales: { label: 'Test your app with pseudolocales', url: 'https://developer.android.com/guide/topics/resources/pseudolocales' },
   prepare: { label: 'Control when app changes are reviewed and published', url: `${HELP}/9859654` },
 } satisfies Record<string, ArticleSource>;
 
@@ -225,11 +231,17 @@ const GUIDES: Record<string, ArticleGuide> = {
         ['“App not available” for this account', 'Wrong Google account, or not on your list', 'Use the exact address you added'],
         ['Group members cannot join', 'They have not joined the Google Group', 'Join the group first, then open the link'],
         ['The app is not in Play search', 'Unreleased closed tests are not searchable', 'Install from the opt-in link'],
-        ['The app is not available in their country', 'That country is not on the track', 'Add it under Countries / regions'],
+        ['The app is not available in their country', 'The country of their Google Play account is not on the track', 'Add it under Countries / regions'],
       ],
     },
-    sources: [SOURCES.setup, SOURCES.requirement],
-    checked: CHECKED,
+    points: [
+      'Google uses the country where a tester’s Play account is registered, not where they are now.',
+      'If your app is paid, closed testers have to buy it. Internal testers install it for free.',
+      'Price changes apply to every track, so a new price for the test also changes production.',
+      'Testers cannot leave public reviews for a test version. Give them an email or form for feedback.',
+    ],
+    sources: [SOURCES.setup, SOURCES.countries, SOURCES.requirement],
+    checked: '2026-12-27',
   },
   'google-play-closed-testing-requirements-the-mandatory-gate-before-production-for-new-personal-accounts': {
     answer:
@@ -315,6 +327,81 @@ const GUIDES: Record<string, ArticleGuide> = {
     points: ['A tester who joined your internal test will not receive the closed version until they leave the internal test.'],
     sources: [SOURCES.setup, SOURCES.requirement],
     checked: CHECKED,
+  },
+  'google-play-review-policies-developer-guide': {
+    answer:
+      'This guide is about reviews that users write on Google Play. You can review an app if you downloaded it and are signed in to the same Google Account. You cannot review it from a work or school account, or while any account on your device is in its beta program.',
+    table: {
+      caption: 'Why you cannot write a review',
+      head: ['Problem', 'Cause', 'Fix'],
+      rows: [
+        ['There is no review option', 'You have not downloaded the app with this account', 'Install it, or switch to the account you used'],
+        ['You use a work or school account', 'Google does not accept reviews from enterprise accounts', 'Use a personal Google Account'],
+        ['You are a beta tester of the app', 'Beta testers cannot leave public reviews', 'Leave the beta program, then write your review'],
+        ['You want to change your review', 'Reviews can be edited or deleted', 'Open the app’s page and scroll to the reviews section'],
+      ],
+    },
+    points: [
+      'Reviews are public and linked to your Google Account.',
+      'Books are reviewed in the Google Play Books app.',
+      'Closed testers send private feedback, so a closed test does not change your public rating.',
+    ],
+    sources: [SOURCES.userReviews, SOURCES.setup],
+    checked: '2026-12-27',
+  },
+  'google-play-testing-requirements-workflow-guide': {
+    answer:
+      'Upload an Android App Bundle, check it with an internal test if you like, then run a closed test. New personal accounts need at least 12 testers opted in for 14 days in a row before they can apply for production.',
+    table: {
+      caption: 'What each stage needs',
+      head: ['Stage', 'What you need', 'Who can install'],
+      rows: [
+        ['Internal testing (optional)', 'An app bundle', 'Up to 100 testers you list'],
+        ['Closed testing', 'App setup finished, countries and testers added', 'Testers on your list or in your Google Group'],
+        ['Production access', '12 testers opted in for 14 days in a row, then an application', 'Not applicable'],
+        ['Production', 'Google’s approval', 'Everyone in the countries you choose'],
+      ],
+    },
+    points: [
+      'New apps have had to use the App Bundle format since August 2021. TV apps have had to since June 2023.',
+      'Google Play builds a smaller download for each device from your bundle.',
+    ],
+    sources: [SOURCES.requirement, SOURCES.setup, SOURCES.bundle],
+    checked: '2026-12-27',
+  },
+  'android-service-testing-servicetestrule': {
+    answer:
+      'ServiceTestRule is a JUnit 4 rule that starts your service before each test and shuts it down afterwards. Use it in an instrumented test on a device or emulator. It does not support IntentService: move that logic into its own class and unit test the class.',
+    table: {
+      caption: 'When a service test fails',
+      head: ['What you see', 'Likely cause', 'Fix'],
+      rows: [
+        ['ServiceTestRule cannot be resolved', 'AndroidX Test is not set up', 'Add the AndroidX Test dependencies for instrumented tests'],
+        ['The test never runs', 'It is in the local unit test folder', 'Move it to the androidTest source set'],
+        ['Even an empty test fails', 'Setup or device connection problem', 'Fix that first, then return to your service test'],
+        ['You are testing an IntentService', 'The rule does not support it', 'Test its logic in a separate class'],
+      ],
+    },
+    sources: [SOURCES.serviceTests],
+    checked: '2026-12-27',
+  },
+  'multi-language-app-testing': {
+    answer:
+      'Check five things in every language: complete translations, text that fits, local date and number formats, right-to-left layout, and images or examples that suit the market. Start with Android’s pseudolocales, then ask native speakers to use the app itself.',
+    table: {
+      caption: 'What to test in each language',
+      head: ['Check', 'What goes wrong', 'How to find it'],
+      rows: [
+        ['Missing translations', 'Text written in code stays in English', 'Use the English (XA) pseudolocale and look for normal text'],
+        ['Text length', 'Longer words are cut off in buttons and tabs', 'English (XA) also makes text longer'],
+        ['Right-to-left layout', 'Arrows and alignment do not flip', 'Use the AR (XB) pseudolocale, then real Arabic text'],
+        ['Dates and numbers', '03/04 means March 4 in the US and 3 April in many other countries', 'Change the device language and region'],
+        ['Meaning', 'A correct translation is wrong for that button', 'Ask a native speaker to use the app, not a spreadsheet'],
+      ],
+    },
+    points: ['Closed testing checks that your app works for testers. It is not a translation review, so ask for one separately.'],
+    sources: [SOURCES.pseudolocales],
+    checked: '2026-12-27',
   },
   'internal-testing-vs-production-release': {
     answer:

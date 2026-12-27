@@ -211,15 +211,6 @@ export const pageSeoConfig: Record<string, PageSeo> = {
     type: 'article',
   },
 
-  '/blog/google-play-12-testers-policy': {
-    title: 'Google Play 12 Testers Policy: The 14-Day Rule',
-    description:
-      'The Google Play 12 testers policy for new personal accounts: 14 consecutive days of closed testing before you can request production access.',
-    keywords: mergeKeywords('google play 12 testers policy', '12 tester requirement explained'),
-    ogImage: '/images/blog/blog-12-testers.png',
-    type: 'article',
-  },
-
   '/blog/how-to-find-beta-testers-for-android-apps': {
     title:
       'How to Find Beta Testers for Android Apps - Fast Testers | Expert Guide',

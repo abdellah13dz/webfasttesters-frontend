@@ -60,6 +60,9 @@ const REPLACEMENTS: [string, string][] = [
   ['paying a modest fee to guarantee the tester side', 'paying a modest fee to cover the tester side'],
   ['Market presentation guarantees', 'Market presentation helps ensure'],
   ['Android Android', 'Android'],
+  // Google: with any account on the device in an app's beta, that app cannot be reviewed until you leave the beta.
+  ['you are permitted to leave a review if you choose to join a beta program', 'you can leave the beta program and then write your review'],
+  ['You can leave a review for an app even if any account on your device is part of a beta program for that application, provided you wish to write a review.', 'No. If any account on your device is in the app’s beta program, you cannot review that app. You can leave the beta program first and then write your review.'],
   ['a service to guarantee the core count', 'a service for the core group'],
   ['using a service to guarantee they hit and hold the required twelve testers', 'using a service to reach and hold the required twelve testers'],
   ['while guaranteeing you reach a safe, buffered, diverse group', 'and gives you a buffered, more diverse group'],

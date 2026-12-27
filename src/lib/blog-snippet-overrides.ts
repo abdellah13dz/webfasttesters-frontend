@@ -89,16 +89,6 @@ export const BLOG_SNIPPET_OVERRIDES: Record<string, BlogSnippetOverride> = {
     description:
       'Firebase App Distribution does not replace Google Play closed testing. Personal accounts still need 12 testers for 14 consecutive days.',
   },
-  'google-play-12-testers-policy': {
-    title: 'Google Play 12 Testers Policy: The 14-Day Rule',
-    description:
-      'The Google Play 12 testers policy for new personal accounts: 14 consecutive days of closed testing before you can request production access.',
-  },
-  'google-play-12-testers-explained-for-indie-developers': {
-    title: 'Google Play 12 Testers Explained for Indie Devs',
-    description:
-      'Indie guide to Google Play’s 12 testers / 14 days closed-testing rule, what counts as a tester, and a $15 path with 15 testers for 16 days.',
-  },
 };
 
 export function applyBlogSnippetOverride(

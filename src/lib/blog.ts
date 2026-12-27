@@ -1,5 +1,6 @@
 import { CLEANUP_DATE, isCleanedArticle } from '@/lib/article-cleanup';
 import { apiUrl } from '@/lib/api';
+import { BLOG_CANONICAL_REDIRECT_SLUGS } from '@/lib/blog-canonical-redirects';
 import { mergeKeywords } from '@/lib/seo-keywords';
 
 /** ISR / server fetch cache for public CMS reads (seconds). */
@@ -29,6 +30,11 @@ export function blogArticleKeywords(article: ApiArticle): string {
   );
 }
 
+/** Published articles that still have their own page. Merged ones redirect, so lists leave them out. */
+export function listedArticles<T extends Pick<ApiArticle, 'slug' | 'status'>>(articles: T[]): T[] {
+  return articles.filter((a) => a.status === 'published' && !BLOG_CANONICAL_REDIRECT_SLUGS.has(a.slug));
+}
+
 export async function fetchPublishedArticles(): Promise<ApiArticle[]> {
   return fetchPublishedArticleSummaries();
 }
@@ -40,7 +46,7 @@ export async function fetchPublishedArticleSummaries(): Promise<ApiArticle[]> {
     });
     if (!res.ok) return [];
     const articles = (await res.json()) as ApiArticle[];
-    return articles.filter((a) => a.status === 'published');
+    return listedArticles(articles);
   } catch {
     return [];
   }

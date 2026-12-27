@@ -13,7 +13,6 @@ const PAGE_DASHBOARD_CTA_PATHS = new Set([
   '/changelog',
   '/guides/publish-app-google-play',
   '/guides/enterprise-onboarding',
-  '/blog/google-play-12-testers-policy',
   '/sample-app',
   '/google-play-closed-testing',
   '/google-play-production-access-12-testers',

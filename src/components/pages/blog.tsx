@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRouter } from '@/lib/router';
 import { useLanguage } from '@/lib/i18n/context';
 import { apiFetch } from '@/lib/api';
-import { blogArticlePath, mapApiArticle, type ApiArticle } from '@/lib/blog';
+import { blogArticlePath, listedArticles, mapApiArticle, type ApiArticle } from '@/lib/blog';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -67,7 +67,7 @@ export default function BlogPage({ initialArticles = [] }: BlogPageProps) {
         if (!res.ok) return;
         const data = (await res.json()) as ApiArticle[];
         if (Array.isArray(data)) {
-          setArticles(data.map(mapApiArticle));
+          setArticles(listedArticles(data).map(mapApiArticle));
         }
       } catch {
         setArticles([]);

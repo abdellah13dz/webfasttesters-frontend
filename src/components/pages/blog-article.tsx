@@ -8,7 +8,7 @@ import { apiFetch } from '@/lib/api';
 import { articleEditedAt,
   blogArticleKeywords,
   blogArticlePath,
-  mapApiArticle,
+  listedArticles, mapApiArticle,
   pickRelatedArticles,
   type ApiArticle,
 } from '@/lib/blog';
@@ -124,7 +124,7 @@ export default function BlogArticlePage({
         let related: ReturnType<typeof mapApiArticle>[] = [];
         if (listRes.ok) {
           const summaries = (await listRes.json()) as ApiArticle[];
-          related = pickRelatedArticles(current, summaries, 6).map(mapApiArticle);
+          related = pickRelatedArticles(current, listedArticles(summaries), 6).map(mapApiArticle);
         }
 
         const enhanced = enhanceArticleHtml(current.content ?? '', {

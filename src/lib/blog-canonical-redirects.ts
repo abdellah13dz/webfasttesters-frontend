@@ -108,6 +108,52 @@ export const BLOG_CANONICAL_REDIRECTS: Record<string, string> = {
     '/blog/android-service-testing-servicetestrule',
   'google-play-beta-testing-recruitment-device-coverage':
     '/blog/google-play-beta-testing-structured-tester-recruitment-device-coverage',
+
+  // Merged on 27 December 2026 with the owner's approval. The CMS still holds the original text.
+  // 12 testers rule
+  'google-play-12-testers-policy':
+    '/google-play-12-testers',
+  'google-play-12-testers-explained-for-indie-developers':
+    '/google-play-12-testers',
+  'mandatory-compliance-guide-google-play-personal-account-testing-requirements':
+    '/blog/google-play-12-testers-14-days-requirement',
+  'google-play-personal-account-testing-requirements-12-testers-14-days':
+    '/blog/google-play-12-testers-14-days-requirement',
+  'google-play-personal-account-testing-requirements-compliance':
+    '/blog/google-play-12-testers-14-days-requirement',
+  '12-app-testers-google-play-closed-testing-requirement':
+    '/blog/google-play-12-testers-14-days-requirement',
+  'google-play-closed-testing-requirement-personal-accounts':
+    '/blog/google-play-12-testers-14-days-requirement',
+  // Closed testing setup and tracks
+  'closed-testing-vs-internal-testing-google-play-console':
+    '/blog/closed-testing-vs-internal-testing-google-play-console-revised',
+  'google-play-closed-testing-how-to-set-up-a-closed-test-and-meet-production-access-requirements':
+    '/blog/google-play-closed-testing',
+  'google-play-closed-testing-the-complete-guide-to-requirements-setup-and-earning-production-access':
+    '/blog/google-play-closed-testing',
+  'google-play-closed-testing-guide':
+    '/blog/google-play-closed-testing',
+  'google-play-console-testing-requirements-guide':
+    '/blog/google-play-testing-requirements-workflow-guide',
+  'google-play-testing-requirements-best-practices':
+    '/blog/google-play-closed-testing-requirements-new-developers',
+  // How to write a Play Store review
+  'google-play-review-policy-compliance-guide':
+    '/blog/google-play-review-policies-developer-guide',
+  'android-to-review-technical-guide':
+    '/blog/google-play-review-policies-developer-guide',
+  'android-to-review-guide-google-play-ecosystem':
+    '/blog/google-play-review-policies-developer-guide',
+  'official-google-play-policy-guide-how-to-review-android-apps':
+    '/blog/google-play-review-policies-developer-guide',
+  'how-to-review-android-app-technical-guide':
+    '/blog/google-play-review-policies-developer-guide',
+  // Other duplicates
+  'testing-android-services-with-servicetestrule-a-complete-guide':
+    '/blog/android-service-testing-servicetestrule',
+  'localization-testing-guide-for-android-apps':
+    '/blog/multi-language-app-testing',
 };
 
 export const BLOG_CANONICAL_REDIRECT_SLUGS = new Set(

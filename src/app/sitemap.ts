@@ -24,7 +24,6 @@ const STATIC_ROUTES: {
   { path: '/compare', priority: 0.85, changeFrequency: 'monthly' },
   { path: '/faq', priority: 0.85, changeFrequency: 'monthly' },
   { path: '/blog', priority: 0.9, changeFrequency: 'weekly' },
-  { path: '/blog/google-play-12-testers-policy', priority: 0.5, changeFrequency: 'monthly' },
   { path: '/blog/how-to-find-beta-testers-for-android-apps', priority: 0.85, changeFrequency: 'monthly' },
   { path: '/blog/google-play-closed-testing', priority: 0.85, changeFrequency: 'monthly' },
   { path: '/blog/app-rejected-google-play', priority: 0.85, changeFrequency: 'monthly' },
@@ -59,7 +58,6 @@ const STATIC_ROUTES: {
 ];
 
 const STATIC_BLOG_SLUGS = new Set([
-  'google-play-12-testers-policy',
   'how-to-find-beta-testers-for-android-apps',
   'google-play-closed-testing',
   'app-rejected-google-play',

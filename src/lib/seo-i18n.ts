@@ -21,7 +21,6 @@ export const PAGE_SEO_I18N_KEYS: Record<string, string> = {
   '/blog': 'blog',
   '/guides/publish-app-google-play': 'publishAppGooglePlay',
   '/guides/enterprise-onboarding': 'enterpriseOnboarding',
-  '/blog/google-play-12-testers-policy': 'blog12TestersPolicy',
   '/android-app-testers': 'androidAppTesters',
   '/how-to-find-beta-testers-for-android-apps': 'betaTestersGuide',
   '/google-play-production-access-12-testers': 'productionAccess12Testers',
