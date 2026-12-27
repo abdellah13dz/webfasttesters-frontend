@@ -193,6 +193,12 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        // Deleted article, still linked from published Instagram and Threads posts.
+        source: "/blog/android-vitals-guide-play-console",
+        destination: "/blog/google-play-android-vitals-during-closed-testing",
+        permanent: true,
+      },
+      {
         source: "/closed-testing",
         destination: "/blog/google-play-closed-testing",
         permanent: true,
