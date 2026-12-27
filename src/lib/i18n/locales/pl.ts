@@ -460,4 +460,5 @@ export const pl: Record<string, string> = {
   'checklist.item12': 'Zrób zrzut wskaźników testu w Play Console 14. dnia',
   'checklist.item13': 'Złóż wniosek o dostęp produkcyjny z opisem testów',
   'checklist.item14': 'Po akceptacji przenieś przetestowaną wersję do produkcji',
+  'croHero.demoCaption': 'Panel, w którym śledzisz test. Przykładowe dane z naszego publicznego dema.',
 };

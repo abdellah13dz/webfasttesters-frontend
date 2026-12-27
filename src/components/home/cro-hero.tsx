@@ -12,9 +12,9 @@
  * Analytics: hero_cta → hero_cta_click + funnel_* ; hero_how_it_works → funnel_cta_click
  */
 
-import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, CheckCircle, Users } from 'lucide-react';
+import { ArrowRight, CheckCircle } from 'lucide-react';
+import { FramedScreenshot } from '@/components/article/framed-screenshot';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { useLanguage } from '@/lib/i18n/context';
@@ -54,33 +54,11 @@ export function CroHero({ onSecondaryAction }: CroHeroProps) {
     <>
       <div className="relative z-0 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid w-full grid-cols-1 items-center gap-8 sm:gap-10 md:gap-12 lg:grid-cols-2 lg:gap-14 xl:gap-16">
-          {/* Hero illustration — right on desktop, below text on mobile */}
+          {/* Real dashboard screen: right on desktop, below the text on phones */}
           <div className="order-2 flex w-full min-w-0 justify-center py-2 sm:py-4 lg:order-2">
-            <div className="relative mx-auto w-full max-w-[260px] px-2 sm:max-w-xs sm:px-0 md:max-w-sm lg:max-w-md xl:max-w-lg">
-              <div className="absolute -inset-4 rounded-3xl bg-blue-500/5 blur-2xl" />
-              <Image
-                src="/images/illustrations/app-testing.png"
-                alt="Google Play closed testing — Fast Testers assigns real Android app testers"
-                width={1077}
-                height={737}
-                sizes="(max-width: 640px) 280px, (max-width: 768px) 320px, (max-width: 1024px) 384px, 512px"
-                className="relative mx-auto h-auto w-full animate-float-slow drop-shadow-2xl"
-                priority
-                fetchPriority="high"
-                decoding="async"
-              />
-              <div className="absolute -top-2 end-0 animate-float rounded-xl border border-border/60 bg-card px-2.5 py-1.5 shadow-lg sm:-top-4 sm:-end-4 sm:px-3 sm:py-2">
-                <div className="flex items-center gap-1.5 sm:gap-2">
-                  <CheckCircle className="h-3.5 w-3.5 text-green-400 sm:h-4 sm:w-4" />
-                  <span className="text-[10px] font-semibold text-foreground sm:text-xs">{t('croHero.badgeApproved')}</span>
-                </div>
-              </div>
-              <div className="absolute -bottom-1 start-0 animate-float-delay rounded-xl border border-border/60 bg-card px-2.5 py-1.5 shadow-lg sm:-bottom-2 sm:-start-4 sm:px-3 sm:py-2">
-                <div className="flex items-center gap-1.5 sm:gap-2">
-                  <Users className="h-3.5 w-3.5 text-blue-400 sm:h-4 sm:w-4" />
-                  <span className="text-[10px] font-semibold text-foreground sm:text-xs">{t('croHero.badgeTesters')}</span>
-                </div>
-              </div>
+            <div className="relative mx-auto w-full max-w-md lg:max-w-none">
+              <FramedScreenshot name="timeline" priority />
+              <p className="mt-3 text-center text-xs text-muted-foreground">{t('croHero.demoCaption')}</p>
             </div>
           </div>
 

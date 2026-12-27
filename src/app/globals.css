@@ -578,7 +578,6 @@ body {
 /* NOTE: Do NOT globally reverse flex-row as it breaks many layouts */
 
 /* RTL rotate for chevrons and arrows */
-[dir="rtl"] .rtl\:rotate-180 { transform: rotate(180deg); }
 
 /* RTL for tiptap editor */
 [dir="rtl"] .tiptap-editor-content ul,
@@ -1213,3 +1212,6 @@ body {
     display: none;
   }
 }
+
+/* Forward arrows point left where the text runs right to left. */
+.lucide-arrow-right:dir(rtl) { rotate: 180deg; }

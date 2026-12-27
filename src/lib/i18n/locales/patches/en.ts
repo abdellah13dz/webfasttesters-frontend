@@ -51,4 +51,5 @@ export const patchEn: Record<string, string> = {
   'faq.startBody': '15 real testers for 16 days, $15 per app, no subscription.',
   'faq.a6': 'Yes. Each app needs its own test and costs $15. Orders of more than 5 apps get 10% off automatically at checkout.',
   'pricing.entVolumeDiscount': '10% off orders of more than 5 apps',
+  'croHero.demoCaption': 'The dashboard you use to follow your test. Sample data from our public demo.',
 };

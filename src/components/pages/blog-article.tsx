@@ -239,7 +239,8 @@ export default function BlogArticlePage({
       <div className="mx-auto max-w-6xl px-4 pb-16 pt-6 sm:px-6 lg:px-8">
         <Breadcrumbs items={breadcrumbItems} />
 
-        <div className="lg:grid lg:grid-cols-[minmax(0,45rem)_16rem] lg:justify-between lg:gap-12">
+        {/* Articles are in English, whatever language the menus use. */}
+        <div dir="ltr" lang="en" className="text-start lg:grid lg:grid-cols-[minmax(0,45rem)_16rem] lg:justify-between lg:gap-12">
           <article className="min-w-0">
             <header className="mb-8">
               <p className="mb-3 text-sm font-medium text-blue-700 dark:text-blue-300">

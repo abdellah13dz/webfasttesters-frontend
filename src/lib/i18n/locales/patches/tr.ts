@@ -199,4 +199,5 @@ export const patchTr: Record<string, string> = {
   'faq.startBody': '16 gün boyunca 15 gerçek test kullanıcısı, uygulama başına 15 $, abonelik yok.',
   'faq.a6': 'Evet. Her uygulamanın kendi testine ihtiyacı vardır ve 15 $ tutar. 5’ten fazla uygulamalık siparişlerde ödeme sırasında otomatik %10 indirim uygulanır.',
   'pricing.entVolumeDiscount': '5’ten fazla uygulamada %10 indirim',
+  'croHero.demoCaption': 'Testinizi takip ettiğiniz panel. Herkese açık demomuzdan örnek veriler.',
 };

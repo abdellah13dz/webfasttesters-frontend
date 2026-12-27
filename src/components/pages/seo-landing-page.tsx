@@ -90,7 +90,7 @@ export function SeoLandingPage({ config, proof }: SeoLandingPageProps) {
   const primary = config.heroCta;
 
   return (
-    <div className="min-h-screen bg-background">
+    <div dir="ltr" lang="en" className="min-h-screen bg-background text-start">
       <section className="border-b border-border bg-blue-50/60 dark:bg-blue-950/20">
         <div
           className={cn(
@@ -139,14 +139,14 @@ export function SeoLandingPage({ config, proof }: SeoLandingPageProps) {
           </div>
 
           <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
-            <li>{t('seoLanding.factPrice')}</li>
-            <li>{t('seoLanding.factStripe')}</li>
+            <li dir="auto">{t('seoLanding.factPrice')}</li>
+            <li dir="auto">{t('seoLanding.factStripe')}</li>
             <li>
               <Link href="/refund-policy" className="underline underline-offset-2 hover:text-foreground">
                 {t('seoLanding.factRefund')}
               </Link>
             </li>
-            <li>
+            <li dir="auto">
               <a href={TRUSTPILOT_REVIEW_URL} target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-foreground">
                 {t('seoLanding.factTrustpilot')
                   .replace('{rating}', TRUSTPILOT_SNAPSHOT.rating)

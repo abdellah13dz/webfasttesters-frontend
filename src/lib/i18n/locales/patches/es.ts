@@ -199,4 +199,5 @@ export const patchEs: Record<string, string> = {
   'faq.startBody': '15 testers reales durante 16 días, 15 $ por app, sin suscripción.',
   'faq.a6': 'Sí. Cada app necesita su propia prueba y cuesta 15 $. Los pedidos de más de 5 apps tienen un 10 % de descuento automático al pagar.',
   'pricing.entVolumeDiscount': '10 % de descuento en pedidos de más de 5 apps',
+  'croHero.demoCaption': 'El panel donde sigues tu prueba. Datos de ejemplo de nuestra demo pública.',
 };
