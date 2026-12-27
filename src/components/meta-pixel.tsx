@@ -62,6 +62,7 @@ export function MetaPixel({
   useEffect(() => {
     if (!requireConsent) return;
     const refresh = () => setConsentTick((n) => n + 1);
+    refresh();
     window.addEventListener('ft-meta-consent', refresh);
     window.addEventListener('storage', refresh);
     return () => {
@@ -70,8 +71,8 @@ export function MetaPixel({
     };
   }, [requireConsent]);
 
-  const canLoad = !requireConsent || hasMetaTrackingConsent();
-  void consentTick;
+  // Consent lives in the browser, so the first render must match the server and leave the pixel out.
+  const canLoad = !requireConsent || (consentTick > 0 && hasMetaTrackingConsent());
 
   useEffect(() => {
     if (!pixelReady || !isMetaPixelConfigured()) return;
