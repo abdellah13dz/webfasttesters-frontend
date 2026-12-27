@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { useRouter } from '@/lib/router';
+import { LANGUAGES } from '@/lib/i18n/languages';
 import { useLanguage } from '@/lib/i18n/context';
 import { NewsletterSection } from '@/components/newsletter-section';
 import { SubmitAppTestingCta } from '@/components/submit-app-testing-cta';
@@ -23,7 +24,7 @@ import { TrustpilotWidget } from '@/components/trustpilot/trustpilot-widget';
 
 export function Footer() {
   const { currentPath } = useRouter();
-  const { t } = useLanguage();
+  const { t, setLanguage } = useLanguage();
   const showSubmitCta = shouldShowFooterSubmitCta(currentPath);
   const navigation = useSiteNavigation();
   const footerSections = navigation.footerSections?.length
@@ -130,6 +131,21 @@ export function Footer() {
             />
           </div>
         </div>
+
+        <nav aria-label={t('header.language')} className="flex flex-wrap justify-center gap-x-5 border-t border-border/40 py-4 text-sm">
+          {LANGUAGES.map(({ code, label }) => (
+            <Link
+              key={code}
+              href={code === 'en' ? '/' : `/${code}`}
+              hrefLang={code}
+              lang={code}
+              onClick={() => setLanguage(code)}
+              className="inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground"
+            >
+              {label}
+            </Link>
+          ))}
+        </nav>
 
         <div className="border-t border-border/40 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left safe-area-bottom">
           <p className="text-xs text-muted-foreground order-2 sm:order-1">

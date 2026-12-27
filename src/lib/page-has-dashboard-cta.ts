@@ -18,6 +18,7 @@ const PAGE_DASHBOARD_CTA_PATHS = new Set([
   '/google-play-closed-testing',
   '/google-play-production-access-12-testers',
   '/google-play-12-testers',
+  '/google-play-production-access-questions',
   '/google-play-14-day-testing',
   '/google-play-testing-service',
   '/google-play-personal-developer-account',

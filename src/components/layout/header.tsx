@@ -21,14 +21,8 @@ import { useSiteNavigation } from '@/lib/hooks/use-site-navigation';
 import { useAppLoggedIn } from '@/lib/hooks/use-app-logged-in';
 import { resolveNavLabel } from '@/lib/navigation';
 import { getCmsIcon } from '@/lib/cms-icons';
+import { LANGUAGES, localeFromPath, type Language } from '@/lib/i18n/languages';
 import { goToGetStartedPricing } from '@/lib/pricing-navigation';
-
-const languages = [
-  { code: 'en' as const, flag: '🇺🇸', label: 'English', shortLabel: 'EN' },
-  { code: 'es' as const, flag: '🇪🇸', label: 'Español', shortLabel: 'ES' },
-  { code: 'tr' as const, flag: '🇹🇷', label: 'Türkçe', shortLabel: 'TR' },
-  { code: 'ar' as const, flag: '🇸🇦', label: 'العربية', shortLabel: 'AR' },
-];
 
 export function Header() {
   const { currentPath, navigate } = useRouter();
@@ -69,7 +63,12 @@ export function Header() {
     handleNav(APP_DASHBOARD_URL);
   };
 
-  const currentLang = languages.find(l => l.code === language) || languages[0];
+  const chooseLanguage = (code: Language) => {
+    setLanguage(code);
+    if (localeFromPath(currentPath)) navigate(code === 'en' ? '/' : `/${code}`);
+  };
+
+  const currentLang = LANGUAGES.find(l => l.code === language) || LANGUAGES[0];
 
   return (
     <header className="relative w-full shadow-sm min-w-0 max-w-full border-b border-border/40 bg-background/95 backdrop-blur-xl supports-[backdrop-filter]:bg-background/80 safe-area-top safe-area-x">
@@ -145,13 +144,13 @@ export function Header() {
               </button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-40 bg-card border-border">
-              {languages.map((lang) => (
+              {LANGUAGES.map((lang) => (
                 <DropdownMenuItem
                   key={lang.code}
-                  onClick={() => setLanguage(lang.code)}
+                  onClick={() => chooseLanguage(lang.code)}
                   className={`cursor-pointer ${language === lang.code ? 'bg-blue-500/10 text-blue-500' : ''}`}
                 >
-                  {lang.flag} {lang.label}
+                  {lang.label}
                 </DropdownMenuItem>
               ))}
             </DropdownMenuContent>
@@ -304,19 +303,19 @@ export function Header() {
                         {t('header.language')}
                       </div>
                       <div className="grid grid-cols-2 gap-1 px-1">
-                        {languages.map((lang) => (
+                        {LANGUAGES.map((lang) => (
                           <button
                             type="button"
                             suppressHydrationWarning
                             key={lang.code}
-                            onClick={() => { setLanguage(lang.code); setMobileOpen(false); }}
+                            onClick={() => { chooseLanguage(lang.code); setMobileOpen(false); }}
                             className={`px-3 py-2.5 text-sm rounded-lg transition-colors cursor-pointer ${
                               language === lang.code
                                 ? 'text-blue-500 bg-blue-500/10 font-medium'
                                 : 'text-muted-foreground hover:text-foreground hover:bg-muted'
                             }`}
                           >
-                            {lang.flag} {lang.shortLabel}
+                            {lang.shortLabel}
                           </button>
                         ))}
                       </div>

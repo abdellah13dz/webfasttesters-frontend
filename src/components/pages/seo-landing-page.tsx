@@ -18,8 +18,10 @@ import { ArrowRight } from 'lucide-react';
 import { AiCitationSummary } from '@/components/ai-citation-summary';
 import { Diagram } from '@/components/article/diagrams';
 import { VideoEmbed } from '@/components/article/video-embed';
+import { FramedScreenshot } from '@/components/article/framed-screenshot';
 import { ScreenshotFigure } from '@/components/article/screenshot-figure';
 import { TRUSTPILOT_REVIEW_URL, TRUSTPILOT_SNAPSHOT } from '@/lib/trustpilot';
+import { cn } from '@/lib/utils';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
@@ -71,9 +73,11 @@ function renderMarkdown(text: string) {
 
 interface SeoLandingPageProps {
   config: SeoLandingPageConfig;
+  /** Server-rendered customer reviews. */
+  proof?: React.ReactNode;
 }
 
-export function SeoLandingPage({ config }: SeoLandingPageProps) {
+export function SeoLandingPage({ config, proof }: SeoLandingPageProps) {
   const { navigate, currentPath } = useRouter();
   const { trackCta, trackFaq } = useAnalytics();
   const { t } = useLanguage();
@@ -87,8 +91,14 @@ export function SeoLandingPage({ config }: SeoLandingPageProps) {
 
   return (
     <div className="min-h-screen bg-background">
-      <section className="border-b border-border">
-        <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <section className="border-b border-border bg-blue-50/60 dark:bg-blue-950/20">
+        <div
+          className={cn(
+            'mx-auto px-4 py-12 sm:px-6 sm:py-16 lg:px-8',
+            config.heroScreenshot ? 'grid max-w-6xl gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-14' : 'max-w-4xl',
+          )}
+        >
+          <div>
           <h1 className="text-balance text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
             {config.h1}
           </h1>
@@ -144,6 +154,8 @@ export function SeoLandingPage({ config }: SeoLandingPageProps) {
               </a>
             </li>
           </ul>
+          </div>
+          {config.heroScreenshot ? <FramedScreenshot name={config.heroScreenshot} priority /> : null}
         </div>
       </section>
 
@@ -190,6 +202,8 @@ export function SeoLandingPage({ config }: SeoLandingPageProps) {
           </Accordion>
         </section>
       </article>
+
+      {proof}
 
       <section className="border-y border-border bg-muted/40">
         <div className="mx-auto flex max-w-4xl flex-col gap-6 px-4 py-12 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">

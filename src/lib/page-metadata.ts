@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { articleEditedAt } from '@/lib/blog';
+import { languageAlternates } from '@/lib/i18n/languages';
 import { BRAND_OG_IMAGE_PATH } from '@/lib/brand';
 import { applyBlogSnippetOverride } from '@/lib/blog-snippet-overrides';
 import {
@@ -123,8 +124,9 @@ export function pageSeoToMetadata(path: string, seo: PageSeo): Metadata {
     publisher: SITE_NAME,
     referrer: 'origin-when-cross-origin',
     alternates: {
-      // No hreflang: translations are switched in the browser and have no URLs of their own.
       canonical: url,
+      // Only the home page has translated versions with their own URLs.
+      ...(path === '/' ? { languages: languageAlternates(SITE_URL) } : {}),
     },
     openGraph,
     twitter: {

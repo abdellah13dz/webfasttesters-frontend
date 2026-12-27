@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { BLOG_CANONICAL_REDIRECT_SLUGS } from '@/lib/blog-canonical-redirects';
 import { articleEditedAt, fetchPublishedArticles } from '@/lib/blog';
 import { BRAND_OG_IMAGE_PATH } from '@/lib/brand';
+import { LOCALE_PAGES, languageAlternates } from '@/lib/i18n/languages';
 import { pageSeoConfig } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site-url';
 
@@ -36,6 +37,7 @@ const STATIC_ROUTES: {
   { path: '/android-closed-testing', priority: 0.85, changeFrequency: 'monthly' },
   { path: '/resources/google-play-checklist', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/google-play-production-access-12-testers', priority: 0.85, changeFrequency: 'monthly' },
+  { path: '/google-play-production-access-questions', priority: 0.85, changeFrequency: 'monthly' },
   { path: '/google-play-setup-guide', priority: 0.85, changeFrequency: 'monthly' },
   { path: '/guides/enterprise-onboarding', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/about-us', priority: 0.75, changeFrequency: 'monthly' },
@@ -87,6 +89,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   );
 
+  const languages = languageAlternates(baseUrl);
+  staticEntries[0].alternates = { languages };
+  const localeEntries: MetadataRoute.Sitemap = LOCALE_PAGES.map(({ code }) => ({
+    url: `${baseUrl}/${code}`,
+    changeFrequency: 'weekly' as const,
+    priority: 0.9,
+    alternates: { languages },
+  }));
+
   const articles = await fetchPublishedArticles();
   // An API outage returns an empty list. Failing here keeps the last good sitemap live
   // instead of publishing one with every article missing.
@@ -106,5 +117,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return !STATIC_BLOG_SLUGS.has(slug) && !BLOG_CANONICAL_REDIRECT_SLUGS.has(slug);
   });
 
-  return [...staticEntries, ...dedupedArticles];
+  return [...staticEntries, ...localeEntries, ...dedupedArticles];
 }

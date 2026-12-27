@@ -12,7 +12,7 @@ import {
   usePricingSectionScroll,
 } from '@/lib/pricing-navigation';
 import { StripePoweredBadge } from '@/components/stripe-powered-badge';
-import { TrustpilotWidget } from '@/components/trustpilot/trustpilot-widget';
+import { TrustpilotStars, TrustpilotWidget } from '@/components/trustpilot/trustpilot-widget';
 import { FullDemoCta } from '@/components/full-demo-cta';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -94,7 +94,7 @@ const enterpriseFeatureKeys = [
   { key: 'pricing.entCustomPlans', icon: Settings },
 ];
 
-export default function Pricing() {
+export default function Pricing({ proof }: { proof?: React.ReactNode }) {
   const { navigate } = useRouter();
   const { t } = useLanguage();
   const { trackCta } = useAnalytics();
@@ -137,14 +137,7 @@ export default function Pricing() {
 
             {/* Trustpilot social proof */}
             <div className="mt-8 flex items-center justify-center gap-3">
-              <div className="flex items-center gap-1">
-                {[...Array(5)].map((_, i) => (
-                  <Star
-                    key={i}
-                    className="h-5 w-5 fill-yellow-400 text-yellow-400"
-                  />
-                ))}
-              </div>
+              <TrustpilotStars />
               <span className="text-foreground font-semibold text-lg">4.3</span>
               <span className="text-muted-foreground text-sm">{t('pricing.onTrustpilot')}</span>
             </div>
@@ -441,6 +434,8 @@ export default function Pricing() {
       </AnimatedSection>
 
       <FullDemoCta trackingId="pricing_full_demo" />
+
+      {proof}
 
       {/* Bottom CTA */}
       <AnimatedSection>

@@ -1,5 +1,6 @@
 'use client'
 
+import { FramedScreenshot } from '@/components/article/framed-screenshot';
 import { useRouter } from '@/lib/router'
 import { APP_SIGNUP_URL } from '@/lib/app-urls'
 import { useLanguage } from '@/lib/i18n/context'
@@ -93,7 +94,7 @@ const stats = [
   { valueKey: 'productionAccess.stat3Value', labelKey: 'productionAccess.stat3Label', descriptionKey: 'productionAccess.stat3Desc' },
 ]
 
-export default function ProductionAccessPage() {
+export default function ProductionAccessPage({ proof }: { proof?: React.ReactNode }) {
   const { navigate } = useRouter()
   const { t } = useLanguage()
 
@@ -102,7 +103,8 @@ export default function ProductionAccessPage() {
       {/* Hero Section */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-blue-100/80 dark:from-blue-950/30 to-transparent" />
-        <div className="relative mx-auto max-w-4xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+        <div className="relative mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-14 lg:px-8">
+          <div>
           <div className="flex flex-wrap items-center gap-2 mb-6">
             <Badge className="border-blue-800 dark:border-blue-950/50 bg-blue-200/50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-800/50 text-[13px] tracking-wider">
               <CheckCircle2 className="mr-1 size-3" />
@@ -145,6 +147,8 @@ export default function ProductionAccessPage() {
               {t('productionAccess.ctaLearnClosedTesting')}
             </Button>
           </div>
+          </div>
+          <FramedScreenshot name="accessGranted" priority />
         </div>
       </section>
 
@@ -267,6 +271,8 @@ export default function ProductionAccessPage() {
 
       <FullDemoCta trackingId="production_access_full_demo" />
 
+      {proof}
+
       {/* CTA Section */}
       <section className="border-t border-border bg-background">
         <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
@@ -289,6 +295,11 @@ export default function ProductionAccessPage() {
                   <ArrowRight className="ml-2 size-4" />
                 </Button>
               </div>
+              <p className="mt-4 text-sm">
+                <a href="/google-play-production-access-questions" className="text-blue-700 underline underline-offset-2 dark:text-blue-300">
+                  What Google asks when you apply
+                </a>
+              </p>
               <p className="mt-4 text-xs text-muted-foreground">
                 {t('productionAccess.ctaFootnote')}
               </p>

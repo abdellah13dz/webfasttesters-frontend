@@ -1,3 +1,4 @@
+import { APP_SIGNUP_URL } from '@/lib/app-urls';
 import { apiFetch } from './api';
 import type { PageSeo } from './seo';
 
@@ -56,7 +57,7 @@ export const DEFAULT_ANNOUNCEMENT_BANNER: AnnouncementBannerSetting = {
   enabled: true,
   message: '🚀 Google Play closed testing — 15 testers for 16 days for $15/app. Covers Google’s 12 testers / 14 days requirement.',
   ctaText: 'Get Started →',
-  ctaLink: 'https://app.fasttesters.com/',
+  ctaLink: APP_SIGNUP_URL,
 };
 
 export const DEFAULT_HERO_STATS: HeroStatsSetting = {

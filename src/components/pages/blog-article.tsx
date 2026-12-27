@@ -21,7 +21,7 @@ import {
 import { isHtmlArticleContent } from '@/lib/article-content';
 import { enhanceArticleHtml, type ArticleTocItem } from '@/lib/article-enhance';
 import { readingMinutes } from '@/lib/article-cleanup';
-import { getArticleGuide, getArticleVideo } from '@/lib/article-guides';
+import { getArticleGuide, getArticleNextLinks, getArticleVideo } from '@/lib/article-guides';
 import { BLOG_CANONICAL_REDIRECTS } from '@/lib/blog-canonical-redirects';
 import { BRAND_OG_IMAGE_PATH } from '@/lib/brand';
 import { Breadcrumbs } from '@/components/breadcrumbs';
@@ -131,6 +131,7 @@ export default function BlogArticlePage({
           title: current.title,
           redirects: BLOG_CANONICAL_REDIRECTS,
           slug,
+          hasShortAnswer: Boolean(getArticleGuide(slug)),
         });
         setRawArticle(current);
         setArticle(mapApiArticle({
@@ -343,6 +344,23 @@ export default function BlogArticlePage({
               <ArticleFeedback slug={slug} />
             </div>
             <ArticleCta slug={slug} location="article_end" className="mt-8" />
+            <nav aria-labelledby="article-next" className="mt-8">
+              <h2 id="article-next" className="font-semibold text-foreground">
+                Read next
+              </h2>
+              <ul className="mt-2 space-y-1">
+                {getArticleNextLinks(slug).map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="inline-flex min-h-11 items-center text-blue-700 underline underline-offset-2 dark:text-blue-300"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </article>
 
           <aside className="hidden lg:block">

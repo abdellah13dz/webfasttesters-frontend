@@ -457,7 +457,7 @@ const ar: SeoTranslationMap = {
     'أعد تعيين كلمة مرور حساب فاست تسترز لاستعادة الوصول إلى لوحة اختبار التطبيقات.',
 };
 
-export const seoTranslations: Record<Language, SeoTranslationMap> = {
+export const seoTranslations: Partial<Record<Language, SeoTranslationMap>> & { en: SeoTranslationMap } = {
   en,
   es,
   tr,

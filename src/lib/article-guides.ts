@@ -4,7 +4,7 @@ import type { SiteVideoKey } from '@/lib/tutorial-video';
  * Per-topic calls to action and the "at a glance" block shown above key articles.
  *
  * Every statement about Google's rules here was checked against the linked
- * support.google.com pages on 26 December 2026. Re-check them before editing.
+ * support.google.com pages on 26 and 27 December 2026. Re-check them before editing.
  */
 
 export type ArticleTopic =
@@ -79,8 +79,58 @@ const CTA: Record<ArticleTopic, ArticleCtaCopy> = {
   },
 };
 
-export function getArticleCta(slug: string): ArticleCtaCopy {
-  return CTA[getArticleTopic(slug)];
+/** Someone who finished a service article has seen the details, so the last offer goes to signup. */
+const SERVICE_END: ArticleCtaCopy = {
+  title: '15 testers, 16 days, $15 per app',
+  body: 'Create your account, share your closed testing link, and testers usually join within about an hour. Google decides production access.',
+  label: 'Start closed testing',
+  destination: 'signup',
+};
+
+export function getArticleCta(slug: string, atEnd = false): ArticleCtaCopy {
+  const topic = getArticleTopic(slug);
+  return atEnd && topic === 'service' ? SERVICE_END : CTA[topic];
+}
+
+export interface ArticleNextLink {
+  label: string;
+  href: string;
+}
+
+const NEXT: Record<ArticleTopic, ArticleNextLink[]> = {
+  review: [
+    { label: 'What Google asks before production access', href: '/google-play-production-access-questions' },
+    { label: 'Fix a rejected app', href: '/blog/app-rejected-google-play' },
+  ],
+  requirement: [
+    { label: 'Get 15 testers for $15', href: '/google-play-testing-service' },
+    { label: 'How the 14 days are counted', href: '/google-play-14-day-testing' },
+  ],
+  setup: [
+    { label: 'Get 15 testers for $15', href: '/google-play-testing-service' },
+    { label: 'What Google asks after the test', href: '/google-play-production-access-questions' },
+  ],
+  production: [
+    { label: 'Production access questions and notes template', href: '/google-play-production-access-questions' },
+    { label: 'Get 15 testers for $15', href: '/google-play-testing-service' },
+  ],
+  service: [
+    { label: 'Compare the options side by side', href: '/compare' },
+    { label: 'Read customer reviews', href: '/reviews' },
+  ],
+  internal: [
+    { label: 'The 12 testers rule', href: '/google-play-12-testers' },
+    { label: 'Get 15 testers for $15', href: '/google-play-testing-service' },
+  ],
+  general: [
+    { label: 'Does the 12 testers rule apply to you?', href: '/google-play-personal-developer-account' },
+    { label: 'Get 15 testers for $15', href: '/google-play-testing-service' },
+  ],
+};
+
+/** Pages on this site that answer the reader's likely next question. */
+export function getArticleNextLinks(slug: string): ArticleNextLink[] {
+  return NEXT[getArticleTopic(slug)].filter((link) => link.href !== `/blog/${slug}`);
 }
 
 /** The video shown under an article, when one fits its topic. */
@@ -115,6 +165,9 @@ const SOURCES = {
   requirement: { label: 'Testing requirements for new personal accounts', url: `${HELP}/14151465` },
   setup: { label: 'Set up an open, closed, or internal test', url: `${HELP}/9845334` },
   publish: { label: 'Publish your app', url: `${HELP}/9859751` },
+  identity: { label: 'Verify your developer identity information', url: `${HELP}/10841920` },
+  formFactors: { label: 'Manage form factor releases on dedicated tracks', url: `${HELP}/13295490` },
+  wearPackaging: { label: 'Package and distribute Wear OS apps', url: 'https://developer.android.com/training/wearables/packaging' },
   prepare: { label: 'Control when app changes are reviewed and published', url: `${HELP}/9859654` },
 } satisfies Record<string, ArticleSource>;
 
@@ -370,6 +423,275 @@ const GUIDES: Record<string, ArticleGuide> = {
     },
     sources: [SOURCES.requirement],
     checked: CHECKED,
+  },
+  'google-play-closed-testing-service': {
+    answer:
+      'A closed testing service supplies real people who opt in to your closed test and stay for the 14 days Google requires. Fast Testers assigns 15 testers for 16 days for $15 per app. You keep control of Play Console, and Google decides on production access.',
+    diagram: 'rule-vs-service',
+    table: {
+      caption: 'What to check before paying any service',
+      head: ['Ask', 'Good sign', 'Warning sign'],
+      rows: [
+        ['Who are the testers?', 'Real people on real Android devices', 'Bots, emulators or bulk installs'],
+        ['How many, and for how long?', 'More than 12 testers for more than 14 days', 'Exactly 12, with no room for a dropout'],
+        ['How do they join?', 'Through your own closed testing opt-in link', 'They ask for your Google password'],
+        ['What do they promise?', 'Testers and a testing period', 'Guaranteed approval by Google'],
+        ['What do you receive?', 'Progress you can follow and reports', 'Nothing you can check'],
+      ],
+    },
+    sources: [SOURCES.requirement, SOURCES.setup],
+    checked: '2026-12-27',
+  },
+  'how-much-does-google-play-closed-testing-cost': {
+    answer:
+      'Google charges nothing for closed testing beyond your developer account. The cost is finding 12 people who stay for 14 days: free if you recruit them yourself, or $15 per app with Fast Testers, paid once, for 15 testers over 16 days.',
+    table: {
+      caption: 'What each option costs you',
+      head: ['Option', 'Money', 'Your time'],
+      rows: [
+        ['Friends and colleagues', 'Free', 'Inviting, helping them join, and reminding them for two weeks'],
+        ['Tester exchange groups', 'Free', 'Testing other people’s apps in return, and replacing people who leave'],
+        ['Fast Testers', '$15 per app, no subscription', 'Set up the track and share your opt-in link'],
+      ],
+    },
+    sources: [SOURCES.requirement],
+    checked: '2026-12-27',
+  },
+  'google-play-testing-service-vs-diy': {
+    answer:
+      'Recruit testers yourself if you already know 12 or more people who will stay opted in for 14 days in a row. Use a service if you do not, or if starting again after a dropout would cost you more than $15 of your time.',
+    diagram: 'rule-vs-service',
+    table: {
+      caption: 'Doing it yourself or using Fast Testers',
+      head: ['', 'Do it yourself', 'Fast Testers'],
+      rows: [
+        ['Price', 'Free', '$15 per app, paid once'],
+        ['Testers', 'As many as you can find', '15'],
+        ['Time to find them', 'Depends on your network', 'Usually about an hour after a working link'],
+        ['If someone leaves', 'You find a replacement', 'You start three above Google’s minimum'],
+        ['Records for your application', 'You keep your own notes', 'Downloadable reports'],
+        ['Final decision', 'Google', 'Google'],
+      ],
+    },
+    sources: [SOURCES.requirement],
+    checked: '2026-12-27',
+  },
+  'buy-google-play-testers-is-it-safe': {
+    answer:
+      'Google lets you choose your own closed testers and does not say they must be people you know. The risk is in what you buy: real people who opt in and use your app are what closed testing is for, while bots, fake accounts, paid ratings and paid reviews can put your account at risk.',
+    points: [
+      'Never share your Google password. Testers only need your closed testing opt-in link.',
+      'Avoid anyone who sells installs, ratings or reviews together with testers.',
+      'Avoid anyone who guarantees production access. Only Google decides.',
+    ],
+    sources: [SOURCES.requirement, SOURCES.setup],
+    checked: '2026-12-27',
+  },
+  'hire-android-app-testers': {
+    answer:
+      'First decide what you need. To meet Google’s closed testing rule you need 12 people opted in for 14 days, which costs $15 per app with Fast Testers. To find deep bugs you need a QA tester who follows a test plan, which is a different job.',
+    table: {
+      caption: 'Which kind of tester do you need?',
+      head: ['Your goal', 'Who to hire', 'What you get'],
+      rows: [
+        ['Apply for production access', 'A closed testing service', 'Enough opted-in testers for the full period'],
+        ['Find and document bugs', 'A freelance or in-house QA tester', 'Test cases and detailed bug reports'],
+        ['Learn if people like the app', 'People from your target audience', 'Opinions and usage feedback'],
+      ],
+    },
+    sources: [SOURCES.requirement],
+    checked: '2026-12-27',
+  },
+  'where-to-find-real-android-app-testers': {
+    answer:
+      'Start with people you know, then your users or followers, then developer communities where you test each other’s apps. If you still do not have 12 people who will stay 14 days in a row, a testing service can supply them.',
+    table: {
+      caption: 'Where to look, and what to expect',
+      head: ['Source', 'Cost', 'Best for', 'Watch out for'],
+      rows: [
+        ['Friends, family, colleagues', 'Free', 'Your first few testers', 'People who never accept the link'],
+        ['Existing users or followers', 'Free', 'Useful feedback', 'You need an audience first'],
+        ['Tester exchange communities', 'Free, you test in return', 'Reaching 12', 'People leaving before day 14'],
+        ['Fast Testers', '$15 per app', '15 testers without recruiting', 'It is not a full QA service'],
+      ],
+    },
+    sources: [SOURCES.requirement],
+    checked: '2026-12-27',
+  },
+  'how-to-get-12-testers-without-friends-or-family': {
+    answer:
+      'You can use tester exchange communities, your own users or followers, or a paid service. Google does not require testers to be people you know. It requires at least 12 of them to stay opted in for 14 days in a row.',
+    diagram: 'consecutive-days',
+    points: [
+      'Invite more than 12. If you have exactly 12 and one leaves, you no longer meet the rule.',
+      'Tell people before they join that they must stay opted in for 14 days.',
+      'Fast Testers assigns 15 testers for 16 days for $15 if you would rather not recruit.',
+    ],
+    sources: [SOURCES.requirement],
+    checked: '2026-12-27',
+  },
+  'avoiding-tester-dropout-during-14-day-testing': {
+    answer:
+      'If a tester drops out, only that person’s days are lost. You are still fine while at least 12 others have been opted in for 14 days in a row. If you fall below 12, a replacement must complete a full 14 days of their own.',
+    diagram: 'consecutive-days',
+    table: {
+      caption: 'A tester left. What now?',
+      head: ['Your situation', 'Effect', 'What to do'],
+      rows: [
+        ['15 testers, 1 leaves', 'You still have 14', 'Nothing, keep the test running'],
+        ['12 testers, 1 leaves', 'You are below the minimum', 'Add a new tester today; their 14 days start when they opt in'],
+        ['A tester left and came back', 'Their count starts again', 'Wait until they reach 14 days in a row'],
+        ['A tester stopped opening the app', 'Still opted in, but less engaged', 'Send a short task; Google also looks at engagement'],
+      ],
+    },
+    sources: [SOURCES.requirement],
+    checked: '2026-12-27',
+  },
+  'google-play-says-not-enough-testers': {
+    answer:
+      'Play Console counts people who accepted the opt-in link, not people you invited. Check that number on your Dashboard, ask the missing testers to open the link with the Google account you added, and invite a few more than 12.',
+    table: {
+      caption: 'Why your count is lower than you expect',
+      head: ['Cause', 'Fix'],
+      rows: [
+        ['Testers were invited but never opted in', 'Send them the opt-in link and ask them to accept it'],
+        ['They used a different Google account', 'Add the account they use on their phone'],
+        ['Google Group testers did not join the group', 'They must join the group before opting in'],
+        ['They are on the internal testing track', 'Ask them to join the closed test; internal testing does not count'],
+        ['Someone left the test', 'Add a replacement, who then needs 14 days in a row'],
+      ],
+    },
+    sources: [SOURCES.requirement, SOURCES.setup],
+    checked: '2026-12-27',
+  },
+  'what-happens-after-14-days-of-closed-testing': {
+    answer:
+      'Nothing is published automatically. Once 12 testers have been opted in for 14 days in a row, open your app’s Dashboard, select Apply for production and answer Google’s questions. The review usually takes seven days or less. If you are approved, you create a production release.',
+    diagram: 'application',
+    points: [
+      'Keep the closed test running until Google answers. Your 12 testers must still be opted in when you apply.',
+      'Google asks about your testers, their feedback, your app and what you changed.',
+      'If Google asks for more testing, the reason may be too few opted-in testers or too little engagement.',
+      'After approval, create a release on the Production track and send it for review.',
+    ],
+    sources: [SOURCES.requirement],
+    checked: '2026-12-27',
+  },
+  'google-play-production-access-rejection-reasons': {
+    answer:
+      'Google gives two main reasons for asking you to keep testing: fewer than 12 testers were opted in for the full 14 days, or testers did not engage with your app enough. Fix the cause, keep the closed test running, then apply again.',
+    table: {
+      caption: 'Before you apply again',
+      head: ['Check', 'Why it matters'],
+      rows: [
+        ['At least 12 testers opted in for the last 14 days', 'This is the minimum you must meet when you apply'],
+        ['Testers used the main features', 'The form asks whether they did'],
+        ['You collected feedback', 'You must summarise it and say how you collected it'],
+        ['You released a fix or improvement', 'The form asks what you changed because of the test'],
+        ['Working login details are in Play Console', 'Google needs them if your app requires an account'],
+      ],
+    },
+    sources: [SOURCES.requirement],
+    checked: '2026-12-27',
+  },
+  'app-not-eligible-for-production-access': {
+    answer:
+      'Your personal account was probably created after November 13, 2023, and the closed testing requirement is not met yet. You need at least 12 testers opted in to a closed test for 14 days in a row. Internal testing does not count.',
+    diagram: 'application',
+    sources: [SOURCES.requirement],
+    checked: '2026-12-27',
+  },
+  'fastest-way-to-get-google-play-production-access': {
+    answer:
+      'Plan for about three weeks after your closed test is approved: 14 days of testing that nobody can shorten, then a Google review that usually takes seven days or less. You save time by having testers ready on day one and never dropping below 12.',
+    table: {
+      caption: 'Where the time goes',
+      head: ['Stage', 'Typical time', 'How to avoid delay'],
+      rows: [
+        ['Google reviews your closed release', 'Usually up to 7 days', 'Finish app setup and send it early'],
+        ['The opt-in link becomes active', 'Up to several hours', 'Have testers ready to join'],
+        ['Closed test', '14 days in a row', 'Start with more than 12 testers'],
+        ['Google reviews your application', 'Usually 7 days or less', 'Keep notes so your answers are specific'],
+      ],
+    },
+    sources: [SOURCES.requirement, SOURCES.publish, SOURCES.setup],
+    checked: '2026-12-27',
+  },
+  'how-to-pass-google-play-closed-testing-on-the-first-try': {
+    answer:
+      'Use the closed testing track, start with more than 12 testers, keep them opted in for 14 days in a row, act on their feedback, and write specific answers when you apply. Google decides, so no method can guarantee the result.',
+    diagram: 'consecutive-days',
+    points: [
+      'Give testers a short list of features to try, because Google asks whether they used them.',
+      'Write down feedback and fixes as they happen. You will need both in the application.',
+      'Run a pre-launch report and fix crashes before you apply.',
+    ],
+    sources: [SOURCES.requirement],
+    checked: '2026-12-27',
+  },
+  'closed-testing-track-not-showing': {
+    answer:
+      'In Play Console, open your app, then Test and release > Testing > Closed testing. If you cannot use it, your app setup is usually unfinished or your account lacks permission for that app. Internal testing works before setup is complete; closed testing does not.',
+    video: 'setup',
+    table: {
+      caption: 'Find the cause',
+      head: ['What you see', 'Likely cause', 'Fix'],
+      rows: [
+        ['Closed testing is locked', 'App setup is not finished', 'Complete the setup tasks on the Dashboard'],
+        ['Only some menus are visible', 'Your user has limited permissions', 'Ask the account owner for release permissions'],
+        ['The track exists but there is no opt-in link', 'The release is a draft or in review', 'Send it for review and wait'],
+        ['Testers cannot find the app in search', 'Closed tests are not searchable', 'Share the opt-in link instead'],
+      ],
+    },
+    sources: [SOURCES.setup, SOURCES.requirement],
+    checked: '2026-12-27',
+  },
+  'wear-os-companion-apps-and-play-store-testing': {
+    answer:
+      'Wear OS apps are uploaded separately from your phone app, on a dedicated Wear OS track, and must go through closed testing before they reach the Play Store. If a phone app already exists, the watch app must use the same package name with its own version code.',
+    table: {
+      caption: 'Wear OS setup checklist',
+      head: ['Item', 'What Google asks for'],
+      rows: [
+        ['Form factor', 'Add Wear OS under Test and release > Advanced settings > Form factors'],
+        ['Package name', 'The same as your phone app, if you have one'],
+        ['Version code', 'Different from every phone version code'],
+        ['Manifest', 'Declare the watch hardware feature, and whether the app is standalone'],
+        ['Store listing', 'Mention Wear OS and add at least one watch screenshot'],
+        ['Review', 'Opt in to Wear OS and accept its review policy'],
+      ],
+    },
+    points: [
+      'Common reasons for rejection are a layout that breaks on round screens, no watch screenshot, and a listing that does not mention Wear OS.',
+      'Test on a real watch as well as the emulator.',
+      'Fast Testers uses Android phones and tablets. We can test the phone app, but not a watch-only app.',
+    ],
+    sources: [SOURCES.wearPackaging, SOURCES.formFactors],
+    checked: '2026-12-27',
+  },
+  'google-play-developer-identity-verification-2026': {
+    answer:
+      'Google checks your legal name, address and contact details before you can publish. Personal accounts may need a government ID and must confirm access to a real Android phone. Organizations also need a D-U-N-S number, an official organization document and a verified website.',
+    table: {
+      caption: 'What each account type must verify',
+      head: ['Requirement', 'Personal', 'Organization'],
+      rows: [
+        ['Legal name and address', 'Yes', 'Yes'],
+        ['Government ID', 'If your payments profile is not verified', 'Yes'],
+        ['D-U-N-S number', 'No', 'Yes, except known government bodies'],
+        ['Organization document', 'No', 'Yes'],
+        ['Website', 'Optional', 'Yes, for new accounts'],
+        ['Real Android device check', 'Yes, for new accounts', 'Not listed'],
+        ['Contact email and phone', 'Yes', 'Yes'],
+      ],
+    },
+    points: [
+      'Your documents must match your payments profile exactly.',
+      'If Google cannot verify you, your developer profile and apps can be removed until you finish.',
+      'Verification is separate from the 12 testers rule. New personal accounts need both.',
+    ],
+    sources: [SOURCES.identity, SOURCES.requirement],
+    checked: '2026-12-27',
   },
 };
 

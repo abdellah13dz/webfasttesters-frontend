@@ -5,6 +5,7 @@ import { JsonLdForPath } from '@/components/site-json-ld';
 import { isHtmlArticleContent } from '@/lib/article-content';
 import { readingMinutes } from '@/lib/article-cleanup';
 import { enhanceArticleHtml } from '@/lib/article-enhance';
+import { getArticleGuide } from '@/lib/article-guides';
 import { BLOG_CANONICAL_REDIRECTS, getBlogCanonicalRedirect } from '@/lib/blog-canonical-redirects';
 import {
   articleEditedAt,
@@ -64,7 +65,7 @@ export default async function BlogSlugPage({ params }: Props) {
 
   const content = article.content ?? '';
   const enhanced = isHtmlArticleContent(content)
-    ? enhanceArticleHtml(content, { title: article.title, redirects: BLOG_CANONICAL_REDIRECTS, slug })
+    ? enhanceArticleHtml(content, { title: article.title, redirects: BLOG_CANONICAL_REDIRECTS, slug, hasShortAnswer: Boolean(getArticleGuide(slug)) })
     : { html: content, toc: [] };
 
   const editedAt = articleEditedAt(article);

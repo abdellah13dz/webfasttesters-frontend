@@ -1,5 +1,7 @@
 'use client'
 
+import { ScreenshotFigure, type ScreenshotKey } from '@/components/article/screenshot-figure';
+import { FramedScreenshot } from '@/components/article/framed-screenshot';
 import { useRouter } from '@/lib/router'
 import { APP_SIGNUP_URL } from '@/lib/app-urls'
 import { useLanguage } from '@/lib/i18n/context'
@@ -22,6 +24,14 @@ import {
   XCircle,
 } from 'lucide-react'
 import { AppSetupGuideCta } from '@/components/app-setup-guide-cta'
+
+/** Play Console screen shown with each step. */
+const stepScreens: Partial<Record<number, ScreenshotKey>> = {
+  3: 'closedRelease',
+  4: 'emailLists',
+  5: 'optInLink',
+  6: 'productionRequirements',
+}
 
 const steps = [
   {
@@ -146,7 +156,8 @@ export default function SetupGuidePage() {
       {/* Hero Section */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-blue-100/80 dark:from-blue-950/20 to-transparent" />
-        <div className="relative mx-auto max-w-4xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+        <div className="relative mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-14 lg:px-8">
+          <div>
           <div className="flex items-center gap-3 mb-6">
             <Badge className="border-blue-800 dark:border-blue-950/50 bg-blue-200/50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-800/50 text-[13px] tracking-wider">
               <BookOpen className="mr-1 size-3" />
@@ -163,6 +174,8 @@ export default function SetupGuidePage() {
           <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
             {t('setupGuide.heroDescription')}
           </p>
+          </div>
+          <FramedScreenshot name="tracks" priority />
         </div>
       </section>
 
@@ -193,6 +206,7 @@ export default function SetupGuidePage() {
                 </div>
 
                 <p className="text-muted-foreground leading-relaxed mb-6">{t(step.descriptionKey)}</p>
+                {stepScreens[step.step] ? <ScreenshotFigure name={stepScreens[step.step]!} className="mb-6" /> : null}
 
                 <div className="grid gap-6 sm:grid-cols-2">
                   {/* Tips */}

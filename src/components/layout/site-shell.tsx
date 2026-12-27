@@ -4,7 +4,7 @@ import React from 'react';
 import { RouterProvider, useRouter } from '@/lib/router';
 import { FixedSiteHeader } from '@/components/layout/fixed-site-header';
 import { Footer } from '@/components/layout/footer';
-import { LanguageProvider, useLanguage } from '@/lib/i18n/context';
+import { LanguageProvider, useLanguage, type Language } from '@/lib/i18n/context';
 import { useAnalytics } from '@/lib/analytics';
 import { useMetaPageEvents } from '@/hooks/use-meta-page-events';
 import { BackToTop } from '@/components/back-to-top';
@@ -20,7 +20,7 @@ import { useUtmInit } from '@/hooks/use-utm-init';
 import { ExitIntentPopup } from '@/components/exit-intent-popup';
 
 function SiteShellInner({ children }: { children: React.ReactNode }) {
-  const { dir } = useLanguage();
+  const { dir, language } = useLanguage();
   const { currentPath } = useRouter();
 
   useSeo();
@@ -29,7 +29,7 @@ function SiteShellInner({ children }: { children: React.ReactNode }) {
   useUtmInit();
 
   return (
-    <div className="min-h-screen flex flex-col" dir={dir} suppressHydrationWarning>
+    <div className="min-h-screen flex flex-col" lang={language} dir={dir} suppressHydrationWarning>
       <a
         href="#main-content"
         className="absolute left-4 top-0 z-[100] -translate-y-full rounded-md bg-background px-4 py-2 text-sm font-medium shadow-lg outline-none ring-2 ring-blue-500 transition-transform focus:translate-y-4"
@@ -54,9 +54,15 @@ function SiteShellInner({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function SiteShell({ children }: { children: React.ReactNode }) {
+interface SiteShellProps {
+  children: React.ReactNode;
+  initialLanguage?: Language;
+  initialMessages?: Record<string, string>;
+}
+
+export function SiteShell({ children, initialLanguage, initialMessages }: SiteShellProps) {
   return (
-    <LanguageProvider>
+    <LanguageProvider initialLanguage={initialLanguage} initialMessages={initialMessages}>
       <RouterProvider>
         <SiteShellInner>{children}</SiteShellInner>
       </RouterProvider>

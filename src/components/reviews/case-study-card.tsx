@@ -44,7 +44,7 @@ export function CaseStudyCard({
     .slice(0, 2)
     .toUpperCase();
 
-  const resultText = review.result || review.role;
+  const resultText = review.result;
 
   if (compact) {
     return (

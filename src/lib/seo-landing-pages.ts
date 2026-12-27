@@ -25,6 +25,8 @@ export interface SeoLandingPageConfig {
   diagram?: ArticleDiagram;
   video?: SiteVideoKey;
   screenshot?: ScreenshotKey;
+  /** Picture beside the headline. */
+  heroScreenshot?: ScreenshotKey;
   /** Override default hero CTA (Start Closed Testing → app). */
   heroCta?: { label: string; href: string };
   heroSecondaryCta?: { label: string; href: string };
@@ -62,6 +64,7 @@ function section(heading: string, body: string) {
 export const SEO_LANDING_PAGES: Record<string, SeoLandingPageConfig> = {
   'google-play-12-testers': {
     slug: 'google-play-12-testers',
+    heroScreenshot: 'timeline',
     screenshot: 'productionRequirements',
     title: 'Google Play 12 Testers for 14 Days (2026 Guide)',
     metaDescription:
@@ -123,6 +126,7 @@ The three extra testers and two extra days are a margin, not a Google rule. Afte
 
   'google-play-14-day-testing': {
     slug: 'google-play-14-day-testing',
+    heroScreenshot: 'timeline',
     screenshot: 'productionRequirements',
     title: 'Google Play 14-Day Closed Testing Requirement',
     metaDescription:
@@ -166,7 +170,7 @@ This is where Fast Testers helps. We usually assign 15 testers within about an h
       section('What happens after day 14?', `
 The option to **apply for production** appears on your app’s Dashboard. Google says its review usually takes seven days or less, and sometimes longer. The account owner gets an email with the result.
 
-Keep your closed test running until you have an answer. If Google asks for more testing, you will need it. See [how to apply for production access](/google-play-production-access-12-testers).`),
+Keep your closed test running until you have an answer. If Google asks for more testing, you will need it. See [what Google asks in the application](/google-play-production-access-questions).`),
     ],
     faq: [
       { question: 'Do weekends and holidays count?', answer: 'Yes. They are 14 calendar days in a row.' },
@@ -180,6 +184,7 @@ Keep your closed test running until you have an answer. If Google asks for more 
 
   'google-play-personal-developer-account': {
     slug: 'google-play-personal-developer-account',
+    heroScreenshot: 'tracks',
     screenshot: 'productionRequirements',
     title: 'Google Play Personal Developer Account Testing Rules | Fast Testers',
     metaDescription:
@@ -220,9 +225,78 @@ Only if you really are publishing for an organization. Google verifies organizat
     ogImage: '/images/blog/guide-publish.png',
   },
 
+  'google-play-production-access-questions': {
+    slug: 'google-play-production-access-questions',
+    heroScreenshot: 'reports',
+    screenshot: 'productionRequirements',
+    lastReviewed: '2026-12-27',
+    title: 'Google Play Production Access Questions: What to Prepare',
+    metaDescription:
+      'See what Google asks when you apply for production access: your closed test, your app and your readiness. Includes a notes template to fill in during testing.',
+    keywords: ['google play production access questions', 'apply for production access', 'production access application'],
+    h1: 'What Google Asks When You Apply for Production Access',
+    intro:
+      'The application has **three parts**: your closed test, your app, and why it is ready. The answers are much easier to write if you take notes during the 14 days. This page shows what to record.',
+    keyTakeaways: [
+      'You can apply once at least 12 testers have been opted in to your closed test for 14 days in a row.',
+      'Google asks about tester engagement, the feedback you received and what you changed because of it.',
+      'The review usually takes seven days or less, and Google alone decides.',
+    ],
+    diagram: 'application',
+    sections: [
+      section('Part 1: your closed test', `
+| Google asks about | Write this down during the test |
+|---|---|
+| How easy it was to recruit testers | How you found them, and how long it took |
+| How testers engaged with your app | Which features they used, and which they skipped |
+| Whether that matches real use | Differences you expect once the app is public |
+| The feedback you received | The main points, and how you collected them |
+
+Source: ${RULE_SOURCE}.`),
+      section('Part 2: your app or game', `
+- **Who it is for.** Be specific. “Nurses who work rotating shifts” says more than “everyone”.
+- **What value it offers.** For a game, say what makes it different.
+- **Expected installs in the first year.** You choose a range.
+
+Google says these answers are not shown publicly and do not affect how visible your app is.`),
+      section('Part 3: your production readiness', `
+- **What you changed because of the closed test.** Name the fix, not just “bug fixes”.
+- **How you decided the app was ready.** Mention what you checked, such as crashes, the pre-launch report and open feedback.`),
+      section('A notes template you can copy', `
+Fill this in as the test runs:
+
+| Date | What a tester reported | What you did | Version |
+|---|---|---|---|
+| Day 3 | _Problem or suggestion_ | _Fix, or why you left it_ | _Version name_ |
+| Day 7 | | | |
+| Day 12 | | | |
+
+Only record what really happened. Your answers describe your own app and test, so do not copy sample answers from the internet.`),
+      section('Check this before you apply', `
+1. At least **12 testers** are opted in today, and have been for the last 14 days.
+2. Your latest build does not crash on start.
+3. Working **login details** are in Play Console, if your app needs an account.
+4. Your store listing and declarations match what the app does.
+5. The closed test is **still running**. Keep it that way until Google answers.`),
+      section('What if Google asks for more testing?', `
+Google names two reasons: fewer than 12 testers were opted in, or testers did not engage enough. Keep the test running, give testers specific features to try, release an improvement, and apply again. See [common reasons and fixes](/blog/google-play-production-access-rejection-reasons).`),
+      section('How Fast Testers helps', `
+We add **15 real testers for 16 days** for $15 per app. You can download feedback reports from your dashboard and use them as notes for Part 1. You still write the answers, because you know what you changed and why. See [what is included](/google-play-testing-service).`),
+    ],
+    faq: [
+      { question: 'Where do I apply for production access?', answer: 'On your app’s Dashboard in Play Console. The option becomes available when the closed testing requirement is met.' },
+      { question: 'How long does the review take?', answer: 'Google says usually seven days or less, and sometimes longer. The account owner receives an email with the result.' },
+      { question: 'Can I save my answers and return later?', answer: 'Each part is saved when you continue to the next one. If you leave a part without continuing, you lose what you typed there, so write your answers in a document first.' },
+      { question: 'Does Fast Testers write the answers for me?', answer: 'No. We give you reports on what testers did and said. The answers should be your own.' },
+    ],
+    relatedSlugs: ['google-play-14-day-testing', 'google-play-12-testers', 'google-play-testing-service', 'google-play-personal-developer-account'],
+    ogImage: '/images/blog/guide-publish.png',
+  },
+
   'google-play-testing-service': {
     slug: 'google-play-testing-service',
-    screenshot: 'dashboard',
+    heroScreenshot: 'dashboard',
+    screenshot: 'reports',
     title: 'Google Play Testing Service: 15 Testers for $15',
     metaDescription:
       'Professional Google Play closed-testing service: 15 real Android testers for 16 days for $15, covering Google’s 12 testers / 14 consecutive days. Google decides production access.',
@@ -279,7 +353,7 @@ We do not use bots or emulators, and we do not sell installs, ratings or reviews
       { question: 'How soon do testers start?', answer: 'Usually within about an hour of submitting a working closed testing link. If your release is still in review, testers can only join after Google approves it.' },
       { question: 'Will this put my developer account at risk?', answer: 'Our testers are real people who join through your official closed testing link, which is how closed testing is meant to work. We cannot control Google’s decisions, and your app still has to follow Google Play policy.' },
       { question: 'Do you test Wear OS or Android TV apps?', answer: 'Only if the app also runs on an Android phone or tablet. We do not test Wear OS-only or Android TV-only apps.' },
-      { question: 'Can I test several apps?', answer: 'Yes. Each app is $15. Contact us before ordering if you have five or more.' },
+      { question: 'Can I test several apps?', answer: 'Yes. Each app is $15, and orders of more than 5 apps get 10% off automatically at checkout. See [testing for agencies](/guides/enterprise-onboarding).' },
     ],
     relatedSlugs: ['google-play-12-testers', 'google-play-14-day-testing', 'android-closed-testing', 'free-testers'],
     ogImage: '/images/illustrations/app-testing.png',
@@ -287,6 +361,7 @@ We do not use bots or emulators, and we do not sell installs, ratings or reviews
 
   'android-closed-testing': {
     slug: 'android-closed-testing',
+    heroScreenshot: 'tracks',
     screenshot: 'closedRelease',
     title: 'Android Closed Testing — Complete Guide for Google Play | Fast Testers',
     metaDescription:
@@ -333,6 +408,7 @@ Follow our [step-by-step closed testing guide](/blog/google-play-closed-testing)
 
   'free-testers': {
     slug: 'free-testers',
+    heroScreenshot: 'emailLists',
     title: 'Free Android Testers Community | Fast Testers',
     metaDescription:
       'Join the free Fast Testers community for peer Android testers. Free is slower and has no guarantee. Need 12 testers for 14 days now? Paid closed testing is 15 testers for 16 days for $15.',

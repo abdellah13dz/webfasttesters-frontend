@@ -19,7 +19,7 @@ interface ArticleCtaProps {
 export function ArticleCta({ slug, location, className }: ArticleCtaProps) {
   const { currentPath, navigate } = useRouter();
   const { trackCta } = useAnalytics();
-  const cta = getArticleCta(slug);
+  const cta = getArticleCta(slug, location === 'article_end');
   const isSignup = cta.destination === 'signup';
   const compact = location === 'article_sidebar';
 

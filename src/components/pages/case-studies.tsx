@@ -9,6 +9,7 @@ import { fetchPublicReviews } from '@/lib/reviews-api';
 import type { Review } from '@/lib/types/review';
 import { CaseStudyCard } from '@/components/reviews/case-study-card';
 import { TrustpilotWidget } from '@/components/trustpilot/trustpilot-widget';
+import { FramedScreenshot } from '@/components/article/framed-screenshot';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -20,13 +21,8 @@ import {
   ArrowRight,
   CheckCircle,
   Shield,
-  Globe,
   Trophy,
-  Zap,
   BarChart3,
-  ThumbsUp,
-  Smartphone,
-  Target,
   Award,
   Quote,
 } from 'lucide-react';
@@ -58,31 +54,19 @@ const dashboardMetrics = [
   { labelKey: 'caseStudies.metricAvgTime', value: '16 days', icon: Clock, color: 'text-blue-500', bg: 'bg-blue-500/10' },
   { labelKey: 'caseStudies.metricAppsPublished', value: '15 testers', icon: TrendingUp, color: 'text-violet-500', bg: 'bg-violet-500/10' },
   { labelKey: 'caseStudies.metricAvgRating', value: '4.3★', icon: Star, color: 'text-yellow-500', bg: 'bg-yellow-500/10' },
-  { labelKey: 'caseStudies.metricFirstAttempt', value: 'Google decides', icon: Target, color: 'text-blue-500', bg: 'bg-blue-500/10' },
-  { labelKey: 'caseStudies.metricCountries', value: 'None', icon: Globe, color: 'text-cyan-500', bg: 'bg-cyan-500/10' },
-];
-
-const appCategories = [
-  { labelKey: 'caseStudies.catFinance', icon: BarChart3 },
-  { labelKey: 'caseStudies.catProductivity', icon: Zap },
-  { labelKey: 'caseStudies.catEducation', icon: Target },
-  { labelKey: 'caseStudies.catHealth', icon: Shield },
-  { labelKey: 'caseStudies.catSocial', icon: Users },
-  { labelKey: 'caseStudies.catUtilities', icon: Smartphone },
-  { labelKey: 'caseStudies.catLifestyle', icon: ThumbsUp },
-  { labelKey: 'caseStudies.catEntertainment', icon: Trophy },
 ];
 
 // ─── Main component ─────────────────────────────────────────────────────────
 
-export default function CaseStudies() {
+export default function CaseStudies({ initialReviews = [] }: { initialReviews?: Review[] }) {
   const { navigate, currentPath } = useRouter();
   const { t } = useLanguage();
   useAnalytics();
-  const [caseStudies, setCaseStudies] = useState<Review[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [caseStudies, setCaseStudies] = useState<Review[]>(initialReviews);
+  const [loading, setLoading] = useState(initialReviews.length === 0);
 
   useEffect(() => {
+    if (initialReviews.length > 0) return;
     (async () => {
       try {
         setLoading(true);
@@ -94,7 +78,7 @@ export default function CaseStudies() {
         setLoading(false);
       }
     })();
-  }, []);
+  }, [initialReviews.length]);
 
   const featuredStudy = caseStudies[0];
   const moreStudies = caseStudies.slice(1);
@@ -122,7 +106,7 @@ export default function CaseStudies() {
             {t('caseStudies.heroBadge')}
           </Badge>
           <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-            {t('caseStudies.heroTitle')}
+            {t('proof.storiesTitle')}
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground sm:text-xl">
             {t('caseStudies.heroSubtitle')}
@@ -227,7 +211,7 @@ export default function CaseStudies() {
               {t('caseStudies.moreStoriesTitle')}
             </h2>
             <p className="mt-3 text-muted-foreground max-w-2xl mx-auto">
-              {t('caseStudies.moreStoriesSubtitle')}
+              {t('proof.selected')}
             </p>
           </div>
 
@@ -265,7 +249,7 @@ export default function CaseStudies() {
           </p>
         </div>
 
-        <div className="grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 sm:gap-6 grid-cols-2 lg:grid-cols-4">
           {dashboardMetrics.map((metric) => {
             const Icon = metric.icon;
             return (
@@ -290,45 +274,14 @@ export default function CaseStudies() {
         </div>
       </section>
 
-      {/* ── App Categories ────────────────────────────────────────────────── */}
-      <section className="border-t border-border bg-card/50">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 py-16 sm:py-24">
-          <div className="text-center mb-12">
-            <Badge
-              variant="outline"
-              className="mb-6 border-blue-400/30 text-blue-400 bg-blue-400/10 px-4 py-1.5 text-sm"
-            >
-              <Smartphone className="h-4 w-4 mr-1" />
-              {t('caseStudies.categoriesBadge')}
-            </Badge>
-            <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
-              {t('caseStudies.categoriesTitle')}
-            </h2>
-            <p className="mt-3 text-muted-foreground max-w-2xl mx-auto">
-              {t('caseStudies.categoriesSubtitle')}
-            </p>
+      {/* What a test looks like from the inside */}
+      <section className="border-t border-border">
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:items-center">
+          <div>
+            <h2 className="text-2xl font-bold text-foreground sm:text-3xl">{t('proof.insideTitle')}</h2>
+            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t('proof.insideBody')}</p>
           </div>
-
-          <div className="grid gap-3 sm:gap-4 grid-cols-2 sm:grid-cols-4">
-            {appCategories.map((cat) => {
-              const Icon = cat.icon;
-              return (
-                <Card
-                  key={cat.labelKey}
-                  className="border border-border bg-card/50 backdrop-blur-sm hover:border-blue-400/20 transition-all duration-300 group"
-                >
-                  <CardContent className="p-4 sm:p-5 text-center">
-                    <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-blue-500/10 group-hover:bg-blue-500/20 transition-colors">
-                      <Icon className="h-5 w-5 text-blue-400" />
-                    </div>
-                    <span className="text-sm font-medium text-foreground group-hover:text-blue-400 transition-colors">
-                      {t(cat.labelKey)}
-                    </span>
-                  </CardContent>
-                </Card>
-              );
-            })}
-          </div>
+          <FramedScreenshot name="timeline" />
         </div>
       </section>
 

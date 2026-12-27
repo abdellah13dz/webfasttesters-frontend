@@ -1,4 +1,5 @@
 import Page from '@/components/pages/seo-landing-page';
+import { CustomerProof } from '@/components/reviews/customer-proof';
 import { PageSeoShell } from '@/components/page-seo-shell';
 import { createPageMetadata } from '@/lib/page-metadata';
 import { getSeoLandingPage } from '@/lib/seo-landing-pages';
@@ -11,7 +12,7 @@ export default function RoutePage() {
   if (!config) notFound();
   return (
     <PageSeoShell path="/google-play-personal-developer-account" faq={config.faq}>
-      <Page config={config} />
+      <Page config={config} proof={<CustomerProof />} />
     </PageSeoShell>
   );
 }

@@ -10,9 +10,7 @@ import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import {
   CreditCard,
-  Send,
   Users,
-  Rocket,
   CheckCircle2,
   ArrowRight,
   Shield,
@@ -25,6 +23,8 @@ import { AppSetupGuideCta } from '@/components/app-setup-guide-cta';
 import { FastTestersTutorial } from '@/components/video-tutorial/fast-testers-tutorial';
 import { PageFaqSection } from '@/components/page-faq-section';
 import { AiEntityDefinition } from '@/components/ai-citation-summary';
+import { FramedScreenshot } from '@/components/article/framed-screenshot';
+import type { ScreenshotKey } from '@/components/article/screenshot-figure';
 import { AnimatedSection } from '@/components/animated-section';
 
 
@@ -33,48 +33,36 @@ const steps = [
     number: 1,
     titleKey: 'howItWorks.step1Title',
     descriptionKey: 'howItWorks.step1Desc',
-    icon: CreditCard,
-    color: 'text-blue-400',
-    bgColor: 'bg-blue-400/10',
-    borderColor: 'border-blue-400/20',
+    screen: null as ScreenshotKey | null,
   },
   {
     number: 2,
     titleKey: 'howItWorks.step2Title',
     descriptionKey: 'howItWorks.step2Desc',
-    icon: Send,
-    color: 'text-cyan-400',
-    bgColor: 'bg-cyan-400/10',
-    borderColor: 'border-cyan-400/20',
+    screen: 'optInLink' as ScreenshotKey | null,
   },
   {
     number: 3,
     titleKey: 'howItWorks.step3Title',
     descriptionKey: 'howItWorks.step3Desc',
-    icon: Users,
-    color: 'text-blue-400',
-    bgColor: 'bg-blue-400/10',
-    borderColor: 'border-blue-400/20',
+    screen: 'timeline' as ScreenshotKey | null,
   },
   {
     number: 4,
     titleKey: 'howItWorks.step4Title',
     descriptionKey: 'howItWorks.step4Desc',
-    icon: Rocket,
-    color: 'text-cyan-400',
-    bgColor: 'bg-cyan-400/10',
-    borderColor: 'border-cyan-400/20',
+    screen: 'productionRequirements' as ScreenshotKey | null,
   },
 ];
 
 const stats = [
   { labelKey: 'howItWorks.statSuccessRate', value: '$15', icon: Shield },
-  { labelKey: 'howItWorks.statTesterAssignment', value: 'Instant', icon: Clock },
+  { labelKey: 'howItWorks.statTesterAssignment', valueKey: 'pricing.compTimeFT', icon: Clock },
   { labelKey: 'howItWorks.statTestingPeriod', value: '16 Days', icon: Star },
   { labelKey: 'howItWorks.statProfessionalTesters', value: '15', icon: Users },
 ];
 
-export default function HowItWorks() {
+export default function HowItWorks({ proof }: { proof?: React.ReactNode }) {
   const { navigate, currentPath } = useRouter();
   const { t } = useLanguage();
   const { trackCta } = useAnalytics();
@@ -119,67 +107,39 @@ export default function HowItWorks() {
         </div>
       </section>
 
-      {/* Steps Section */}
-      <section className="relative mx-auto max-w-5xl px-4 sm:px-6 py-16">
-        <div className="grid gap-6 sm:gap-8">
-          {steps.map((step, index) => {
-            const Icon = step.icon;
-            return (
-              <AnimatedSection key={step.number} delay={index * 150}>
-                <div className="relative">
-                  <Card
-                    className={`relative overflow-hidden border bg-card/50 backdrop-blur-sm hover:border-blue-400/30 transition-all duration-300 group gradient-border`}
-                  >
-                    <CardContent className="relative p-6 sm:p-8 z-10">
-                      <div className="flex flex-col sm:flex-row items-start gap-6">
-                        {/* Step Number & Icon */}
-                        <div className="flex items-center gap-4 sm:flex-col sm:items-center">
-                          <div
-                            className={`flex items-center justify-center w-16 h-16 rounded-2xl ${step.bgColor} ${step.borderColor} border group-hover:scale-110 transition-transform duration-300`}
-                          >
-                            <Icon className={`h-8 w-8 ${step.color}`} />
-                          </div>
-                          <span
-                            className={`text-3xl font-bold ${step.color} opacity-50`}
-                          >
-                            {String(step.number).padStart(2, '0')}
-                          </span>
-                        </div>
-
-                        {/* Step Content */}
-                        <div className="flex-1">
-                          <h3 className="text-xl font-semibold text-foreground sm:text-2xl mb-2 group-hover:text-blue-400 transition-colors">
-                            {t(step.titleKey)}
-                          </h3>
-                          <p className="text-muted-foreground text-base leading-relaxed">
-                            {t(step.descriptionKey)}
-                          </p>
-                        </div>
-
-                        {/* Check indicator */}
-                        <CheckCircle2
-                          className={`h-6 w-6 ${step.color} opacity-0 group-hover:opacity-100 transition-opacity shrink-0 mt-2 sm:mt-0`}
-                        />
-                      </div>
-                    </CardContent>
-                    {/* Floating dot near card */}
-                    <div className={`absolute top-4 right-4 w-2 h-2 rounded-full ${step.bgColor} animate-float opacity-60`} />
-                  </Card>
-
-                  {/* Animated connector line between steps */}
-                  {index < steps.length - 1 && (
-                    <div className="flex justify-center py-2">
-                      <div className="relative flex flex-col items-center">
-                        <div className="w-px h-8 bg-gradient-to-b from-blue-400/30 to-cyan-400/20" />
-                        <div className="w-2 h-2 rounded-full bg-blue-400/40 animate-pulse-ring" />
-                      </div>
-                    </div>
-                  )}
+      {/* Steps: text on one side, the real screen on the other */}
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+        <ol className="space-y-16 sm:space-y-24">
+          {steps.map((step, index) => (
+            <li key={step.number} className="grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-14">
+              <div className={index % 2 ? 'lg:order-2' : undefined}>
+                <span className="flex size-10 items-center justify-center rounded-full bg-blue-600 text-lg font-bold text-white">
+                  {step.number}
+                </span>
+                <h2 className="mt-4 text-2xl font-bold text-foreground sm:text-3xl">{t(step.titleKey)}</h2>
+                <p className="mt-3 text-lg leading-relaxed text-muted-foreground">{t(step.descriptionKey)}</p>
+              </div>
+              {step.screen ? (
+                <FramedScreenshot name={step.screen} />
+              ) : (
+                <div className="rounded-xl border border-border bg-card p-8 shadow-xl shadow-blue-950/10">
+                  <p className="text-5xl font-bold text-foreground">
+                    $15<span className="text-lg font-medium text-muted-foreground"> {t('pricing.perOneTime')}</span>
+                  </p>
+                  <ul className="mt-6 space-y-3">
+                    {['pricing.featureProfessionals', 'pricing.featurePeriod', 'pricing.featureReports', 'pricing.featureGuarantee'].map((key) => (
+                      <li key={key} className="flex items-center gap-3 text-foreground">
+                        <CheckCircle2 className="size-5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden />
+                        {t(key)}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-6 text-sm text-muted-foreground">{t('seoLanding.factStripe')}</p>
                 </div>
-              </AnimatedSection>
-            );
-          })}
-        </div>
+              )}
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section className="mx-auto max-w-5xl px-4 sm:px-6 pb-4">
@@ -207,7 +167,7 @@ export default function HowItWorks() {
                       </div>
                     </div>
                     <div className="text-2xl font-bold text-foreground sm:text-3xl">
-                      {stat.value}
+                      {'valueKey' in stat ? t(stat.valueKey!) : stat.value}
                     </div>
                     <div className="text-sm text-muted-foreground mt-1">{t(stat.labelKey)}</div>
                   </div>
@@ -217,6 +177,8 @@ export default function HowItWorks() {
           </div>
         </section>
       </AnimatedSection>
+
+      {proof}
 
       {/* CTA Section */}
       <PageFaqSection

@@ -316,7 +316,7 @@ function CellRenderer({ cell, t, isFT }: { cell: CellValue; t: (k: string) => st
 // Main component
 // ──────────────────────────────────────────────
 
-export default function ComparePage() {
+export default function ComparePage({ proof }: { proof?: React.ReactNode }) {
   const { navigate, currentPath } = useRouter();
   const { t } = useLanguage();
   const { trackCta } = useAnalytics();
@@ -848,6 +848,8 @@ export default function ComparePage() {
         </div>
       </section>
       ) : null}
+
+      {proof}
 
       <FullDemoCta trackingId="compare_full_demo" />
 

@@ -93,16 +93,16 @@ export function CookieConsent() {
 
   return (
     <div
-      className={`fixed inset-x-0 z-[46] p-3 sm:p-6 transition-all duration-300 ${
+      className={`fixed inset-x-0 z-[46] p-2 sm:p-6 transition-all duration-300 ${
         footerVisible
           ? 'bottom-16 md:bottom-6'
           : 'bottom-0'
       }`}
-    >      <Card className="mx-auto max-w-3xl border-border/60 bg-card/95 backdrop-blur-md shadow-xl">
-        <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:gap-6 sm:p-5">
+    >      <Card className="mx-auto max-w-3xl gap-0 py-0 border-border/60 bg-card/95 backdrop-blur-md shadow-xl">
+        <div className="flex flex-col gap-2 p-3 sm:flex-row sm:items-center sm:gap-6 sm:p-5">
           {/* Text content */}
           <div className="flex-1 space-y-1">
-            <p className="text-sm text-foreground leading-relaxed">
+            <p className="text-[13px] leading-snug text-foreground sm:text-sm sm:leading-relaxed">
               {t('cookies.message')}{' '}
               <button
                 type="button"
@@ -120,14 +120,14 @@ export function CookieConsent() {
               variant="outline"
               size="sm"
               onClick={handleDecline}
-              className="text-xs sm:text-sm cursor-pointer"
+              className="min-h-11 flex-1 cursor-pointer text-sm sm:flex-none"
             >
               {t('cookies.decline')}
             </Button>
             <Button
               size="sm"
               onClick={handleAccept}
-              className="bg-blue-500 text-xs text-white hover:bg-blue-600 sm:text-sm cursor-pointer"
+              className="min-h-11 flex-1 cursor-pointer bg-blue-600 text-sm text-white hover:bg-blue-700 sm:flex-none"
             >
               {t('cookies.acceptAll')}
             </Button>

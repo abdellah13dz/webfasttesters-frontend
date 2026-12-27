@@ -7,7 +7,7 @@ import { pageSeoConfig, defaultSeo, SITE_URL, SITE_NAME, type PageSeo } from '@/
 import { resolvePageSeo } from '@/lib/page-metadata';
 import { fetchSiteSettings } from '@/lib/site-settings';
 import { localizePageSeo, ogLocaleForLanguage } from '@/lib/seo-i18n';
-import type { Language } from '@/lib/i18n/context';
+import { localeFromPath, type Language } from '@/lib/i18n/languages';
 
 function getOrCreateMeta(attr: string, attrValue: string): HTMLMetaElement {
   let el = document.querySelector(`meta[${attr}="${attrValue}"]`);
@@ -147,10 +147,10 @@ export function useSeo(): PageSeo | null {
     })();
   }, []);
 
+  // Articles and language pages keep the tags the server sent.
   const isDynamicBlog =
-    currentPath.startsWith('/blog/') &&
-    currentPath !== '/blog' &&
-    !pageSeoConfig[currentPath];
+    localeFromPath(currentPath) !== null ||
+    (currentPath.startsWith('/blog/') && currentPath !== '/blog' && !pageSeoConfig[currentPath]);
 
   const baseSeo = mergeSeo(defaultSeo, dynamicSeo?.defaults);
   const pathSeo = pageSeoConfig[currentPath]

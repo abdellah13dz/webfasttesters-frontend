@@ -4,6 +4,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Quote, ExternalLink, Smartphone, ShieldCheck, Star } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n/context';
+import { getReviewSource } from '@/lib/review-source';
 import type { Review } from '@/lib/types/review';
 
 function StarRating({ rating }: { rating: number }) {
@@ -35,7 +36,8 @@ function AuthorAvatar({ author, avatarUrl }: { author: string; avatarUrl: string
     return (
       <img
         src={avatarUrl}
-        alt={author}
+        alt=""
+        loading="lazy"
         className="w-9 h-9 rounded-full object-cover shrink-0"
       />
     );
@@ -46,10 +48,6 @@ function AuthorAvatar({ author, avatarUrl }: { author: string; avatarUrl: string
       {initials}
     </div>
   );
-}
-
-function isVerified(review: Review): boolean {
-  return review.rating >= 4;
 }
 
 function formatRelativeDate(dateString: string): string {
@@ -73,6 +71,7 @@ interface ReviewCardProps {
 
 export function ReviewCard({ review, className = '' }: ReviewCardProps) {
   const { t } = useLanguage();
+  const source = getReviewSource(review.link);
 
   return (
     <Card
@@ -83,13 +82,13 @@ export function ReviewCard({ review, className = '' }: ReviewCardProps) {
 
         <div className="flex items-center gap-2 flex-wrap">
           <StarRating rating={review.rating} />
-          {isVerified(review) && (
+          {source && (
             <Badge
               variant="outline"
               className="border-emerald-500/30 text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 text-[10px] px-1.5 py-0 h-5 gap-0.5"
             >
               <ShieldCheck className="h-3 w-3" />
-              {t('reviews.verifiedReviewer')}
+              {t('proof.source').replace('{source}', source)}
             </Badge>
           )}
         </div>
@@ -123,6 +122,7 @@ export function ReviewCard({ review, className = '' }: ReviewCardProps) {
                     href={review.link}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label={t('proof.source').replace('{source}', source ?? '')}
                     className="shrink-0 text-blue-400 hover:text-blue-500 transition-colors"
                   >
                     <ExternalLink className="h-3 w-3" />
@@ -134,7 +134,7 @@ export function ReviewCard({ review, className = '' }: ReviewCardProps) {
                   {review.role}
                 </span>
               )}
-              <div className="text-muted-foreground/60 text-[11px] mt-0.5">
+              <div className="mt-0.5 text-xs text-muted-foreground" suppressHydrationWarning>
                 {formatRelativeDate(review.createdAt)}
               </div>
             </div>

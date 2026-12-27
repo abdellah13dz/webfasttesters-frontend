@@ -203,10 +203,9 @@ export const pageSeoConfig: Record<string, PageSeo> = {
   },
 
   '/guides/enterprise-onboarding': {
-    title:
-      'Enterprise Onboarding Guide - Fast Testers | Bulk App Testing Setup',
+    title: 'Closed Testing for Agencies: Several Apps, One Account',
     description:
-      'Complete enterprise onboarding guide for teams with multiple apps. Learn how to set up bulk testing, manage testers, and streamline Google Play compliance.',
+      'Run Google Play closed tests for several client apps: 15 real testers for 16 days per app, one dashboard, and 10% off orders of more than 5 apps.',
     keywords: DEFAULT_KEYWORDS_META,
     ogImage: '/images/blog/guide-publish.png',
     type: 'article',
@@ -355,6 +354,15 @@ export const pageSeoConfig: Record<string, PageSeo> = {
       'Google Play’s 14 consecutive days of closed testing, how the clock starts, and how 15 testers for 16 days covers the rule.',
     keywords: mergeKeywords('google play 14 day testing', '14 day closed testing'),
     ogImage: '/images/blog/closed-testing.png',
+    type: 'article',
+  },
+
+  '/google-play-production-access-questions': {
+    title: 'Google Play Production Access Questions: What to Prepare',
+    description:
+      'See what Google asks when you apply for production access: your closed test, your app and your readiness. Includes a notes template to fill in during testing.',
+    keywords: mergeKeywords('google play production access questions', 'apply for production access'),
+    ogImage: '/images/blog/guide-publish.png',
     type: 'article',
   },
 

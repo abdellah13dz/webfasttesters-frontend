@@ -1,8 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { Download, CheckCircle2, ArrowRight, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
 import { Card, CardContent } from '@/components/ui/card';
 import { useRouter } from '@/lib/router';
 import { goToGetStartedPricing } from '@/lib/pricing-navigation';
@@ -28,11 +29,39 @@ const CHECKLIST_ITEM_KEYS = [
   'checklist.item14',
 ] as const;
 
+const STORAGE_KEY = 'ft-checklist';
+
+function subscribe(onChange: () => void) {
+  window.addEventListener('storage', onChange);
+  return () => window.removeEventListener('storage', onChange);
+}
+
+function readDone() {
+  try {
+    return localStorage.getItem(STORAGE_KEY) ?? '';
+  } catch {
+    return '';
+  }
+}
+
 export default function GooglePlayChecklistPage() {
   const { navigate, currentPath } = useRouter();
   const { trackCta } = useAnalytics();
   const { t, isRtl } = useLanguage();
   const [downloading, setDownloading] = useState(false);
+  const saved = useSyncExternalStore(subscribe, readDone, () => '');
+  const done = new Set(saved.split(',').filter(Boolean).map(Number));
+
+  const toggle = (index: number) => {
+    const next = new Set(done);
+    if (!next.delete(index)) next.add(index);
+    try {
+      localStorage.setItem(STORAGE_KEY, [...next].join(','));
+    } catch {
+      return;
+    }
+    window.dispatchEvent(new Event('storage'));
+  };
 
   const handleDownload = async () => {
     if (downloading) return;
@@ -70,13 +99,26 @@ export default function GooglePlayChecklistPage() {
 
         <Card className="border-blue-500/20 mb-8">
           <CardContent className="p-6 sm:p-8">
-            <ol className="space-y-4">
+            <div className="mb-6">
+              <p className="mb-2 font-semibold text-foreground" aria-live="polite">
+                {t('checklist.progress').replace('{done}', String(done.size)).replace('{total}', String(CHECKLIST_ITEM_KEYS.length))}
+              </p>
+              <div className="h-2 overflow-hidden rounded-full bg-muted">
+                <div
+                  className="h-full rounded-full bg-blue-600 transition-[width] motion-reduce:transition-none"
+                  style={{ width: `${(done.size / CHECKLIST_ITEM_KEYS.length) * 100}%` }}
+                />
+              </div>
+            </div>
+            <ol className="space-y-1">
               {CHECKLIST_ITEM_KEYS.map((key, idx) => (
-                <li key={key} className="flex items-start gap-3">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-500/10 text-sm font-bold text-blue-400">
-                    {idx + 1}
-                  </span>
-                  <span className="text-foreground/90 pt-0.5">{t(key)}</span>
+                <li key={key}>
+                  <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-lg px-2 py-2.5 hover:bg-muted/60">
+                    <Checkbox checked={done.has(idx)} onCheckedChange={() => toggle(idx)} className="mt-0.5 size-5" />
+                    <span className={done.has(idx) ? 'text-muted-foreground line-through' : 'text-foreground'}>
+                      {idx + 1}. {t(key)}
+                    </span>
+                  </label>
                 </li>
               ))}
             </ol>

@@ -12,8 +12,6 @@ import { trackGa4Event } from '@/lib/ga4-events';
 
 const DISMISS_KEY = 'ft_exit_intent_dismissed';
 const DISMISS_DAYS = 7;
-const MOBILE_MIN_MS = 45000;
-const MOBILE_MIN_SCROLL = 0.45;
 
 function wasRecentlyDismissed(): boolean {
   try {
@@ -70,20 +68,7 @@ export function ExitIntentPopup() {
       return () => document.removeEventListener('mouseleave', onMouseLeave);
     }
 
-    // Soft mobile trigger: after meaningful scroll + dwell time (non-intrusive)
-    const startedAt = Date.now();
-    const onScroll = () => {
-      const doc = document.documentElement;
-      const scrollable = doc.scrollHeight - window.innerHeight;
-      if (scrollable <= 0) return;
-      const depth = window.scrollY / scrollable;
-      if (depth >= MOBILE_MIN_SCROLL && Date.now() - startedAt >= MOBILE_MIN_MS) {
-        show();
-        window.removeEventListener('scroll', onScroll);
-      }
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    // No popup on phones: it covers the page and few people used it.
   }, [currentPath, show]);
 
   if (!visible) return null;

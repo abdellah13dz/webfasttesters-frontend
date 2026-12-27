@@ -42,20 +42,25 @@ const androidFeatures = [
 
 
 // ─── Main Component ────────────────────────────────────────────────────
-export default function HomePage() {
+export default function HomePage({ initialReviews = [] }: { initialReviews?: Review[] }) {
   const { navigate, currentPath } = useRouter();
   const { t } = useLanguage();
   const { trackCta } = useAnalytics();
   const { primaryPlan } = usePricingPlans();
-  const [featuredReviews, setFeaturedReviews] = useState<Review[]>([]);
-  const [caseStudyReviews, setCaseStudyReviews] = useState<Review[]>([]);
-  const [reviewsLoading, setReviewsLoading] = useState(true);
+  const [featuredReviews, setFeaturedReviews] = useState<Review[]>(
+    initialReviews.filter((review) => review.featured).slice(0, 3)
+  );
+  const [caseStudyReviews, setCaseStudyReviews] = useState<Review[]>(
+    initialReviews.filter((review) => review.caseStudy && !review.featured).slice(0, 3)
+  );
+  const [reviewsLoading, setReviewsLoading] = useState(initialReviews.length === 0);
   const pricingSectionRef = useSectionViewTracking('view_pricing', '/');
   const reviewsSectionRef = useSectionViewTracking('reviews_view', '/');
   const caseStudiesSectionRef = useSectionViewTracking('case_studies_view', '/');
   usePricingSectionScroll('home');
 
   useEffect(() => {
+    if (initialReviews.length > 0) return;
     (async () => {
       try {
         setReviewsLoading(true);
@@ -71,7 +76,7 @@ export default function HomePage() {
         setReviewsLoading(false);
       }
     })();
-  }, []);
+  }, [initialReviews.length]);
 
   const planFeatures = primaryPlan ? parsePlanFeatures(primaryPlan.features) : [];
   const displayFeatures = planFeatures.length > 0

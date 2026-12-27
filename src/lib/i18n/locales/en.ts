@@ -262,7 +262,7 @@ export const en: Record<string, string> = {
     'You can request a refund if Google declines your app after the full test and you meet the conditions in our refund policy. It does not cover policy violations. Google alone decides.',
   'homeFaq.fallback7Q': 'Can you test apps in any language?',
   'homeFaq.fallback7A':
-    'Yes. Our tester network covers 30+ languages. Note your app\'s primary language when you submit and we assign testers who can meaningfully use and review your app.',
+    "We test apps in many languages. Note your app's main language when you submit, and message us first if it is a rare one.",
   'homeFaq.fallback8Q': "What's the difference between your paid and free testing options?",
   'homeFaq.fallback8A':
     'Free: swap testing with other developers at community.fasttesters.com. You test their apps, they test yours, and there is no promised number of testers. Paid: $15 per app for 15 testers over 16 days, with reports.',

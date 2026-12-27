@@ -1,4 +1,4 @@
-import type { Language } from '@/lib/i18n/context';
+import { LANGUAGES, type Language } from '@/lib/i18n/languages';
 import { seoTranslations } from '@/lib/i18n/seo-translations';
 import type { PageSeo } from '@/lib/seo';
 
@@ -65,14 +65,5 @@ export function localizePageSeo(
 }
 
 export function ogLocaleForLanguage(language: Language): string {
-  switch (language) {
-    case 'ar':
-      return 'ar_SA';
-    case 'es':
-      return 'es_ES';
-    case 'tr':
-      return 'tr_TR';
-    default:
-      return 'en_US';
-  }
+  return LANGUAGES.find(({ code }) => code === language)?.ogLocale ?? 'en_US';
 }

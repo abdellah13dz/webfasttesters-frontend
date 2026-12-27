@@ -1,183 +1,139 @@
 'use client';
 
-import { useState, useEffect, useMemo } from 'react';
-import { useRouter } from '@/lib/router';
-import { useLanguage } from '@/lib/i18n/context';
-import { fetchPublicFaq } from '@/lib/cms';
-import { getCmsIcon } from '@/lib/cms-icons';
-import type { FaqItem } from '@/lib/cms';
-import { getFullFaqI18nItems } from '@/lib/faq-i18n-items';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion';
-import { Card, CardContent } from '@/components/ui/card';
+import Link from 'next/link';
+import { useDeferredValue, useEffect, useMemo, useState } from 'react';
+import { ArrowRight, Search } from 'lucide-react';
+import { FramedScreenshot } from '@/components/article/framed-screenshot';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import {
-  Search,
-  ArrowRight,
-  HelpCircle,
-  MessageSquare,
-} from 'lucide-react';
-import { AnimatedSection } from '@/components/animated-section';
+import { Input } from '@/components/ui/input';
+import { fetchPublicFaq, type FaqItem } from '@/lib/cms';
+import { getFullFaqI18nItems } from '@/lib/faq-i18n-items';
+import { useLanguage } from '@/lib/i18n/context';
+import { goToGetStartedPricing } from '@/lib/pricing-navigation';
+import { useRouter } from '@/lib/router';
 
-const faqItems = getFullFaqI18nItems();
+const GROUPS = [
+  { titleKey: 'faq.groupRule', ids: ['faq-policy', 'home-faq-2', 'home-faq-10', 'home-faq-12'] },
+  { titleKey: 'faq.groupTesters', ids: ['faq-how-it-works', 'home-faq-1', 'home-faq-5', 'home-faq-13', 'home-faq-9', 'home-faq-4'] },
+  { titleKey: 'faq.groupPrice', ids: ['home-faq-3', 'home-faq-16', 'faq-multiple-apps', 'home-faq-14', 'home-faq-6', 'home-faq-8', 'home-faq-11'] },
+  { titleKey: 'faq.groupApp', ids: ['home-faq-15', 'home-faq-7', 'faq-data-security'] },
+];
+
+const ITEMS = new Map(getFullFaqI18nItems().map((item) => [item.id, item]));
+
+/** Older CMS answers promise approval, full refunds or 14 testers. The page must not repeat those. */
+const OUTDATED = /guarantee|refund|14 professional|6 hours|30\+/i;
+const normalize = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
 export default function FAQ() {
-  const { navigate } = useRouter();
+  const { navigate, currentPath } = useRouter();
   const { t, language } = useLanguage();
   const [cmsItems, setCmsItems] = useState<FaqItem[]>([]);
+  const [query, setQuery] = useState('');
+  const needle = normalize(useDeferredValue(query));
 
   useEffect(() => {
-    (async () => {
-      const items = await fetchPublicFaq();
-      if (items.length > 0) setCmsItems(items);
-    })();
+    void fetchPublicFaq().then(setCmsItems);
   }, []);
 
-  const displayItems = useMemo(() => {
-    if (cmsItems.length > 0 && language === 'en') {
-      return cmsItems.map((item) => ({
-        id: item.id,
-        question: item.question,
-        answer: item.answer,
-        icon: getCmsIcon(item.icon),
-      }));
-    }
-    return faqItems.map((faq) => ({
-      id: faq.id,
-      question: t(faq.questionKey),
-      answer: t(faq.answerKey),
-      icon: faq.icon,
+  const groups = useMemo(() => {
+    const base = GROUPS.map((group) => ({
+      titleKey: group.titleKey,
+      items: group.ids.flatMap((id) => {
+        const item = ITEMS.get(id);
+        return item ? [{ id, question: t(item.questionKey), answer: t(item.answerKey) }] : [];
+      }),
     }));
-  }, [cmsItems, language, t]);
+    // Questions added later in the admin panel still appear, after the main ones.
+    if (language === 'en') {
+      const known = new Set(base.flatMap((group) => group.items.map((item) => normalize(item.question))));
+      base[base.length - 1].items.push(
+        ...cmsItems
+          .filter((item) => !known.has(normalize(item.question)) && !OUTDATED.test(`${item.question} ${item.answer}`))
+          .map(({ id, question, answer }) => ({ id, question, answer }))
+      );
+    }
+    if (!needle) return base;
+    return base
+      .map((group) => ({ ...group, items: group.items.filter((item) => normalize(`${item.question} ${item.answer}`).includes(needle)) }))
+      .filter((group) => group.items.length > 0);
+  }, [cmsItems, language, needle, t]);
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 via-blue-500/5 to-cyan-500/10" />
-        <div className="absolute inset-0 hero-grid-pattern opacity-20" />
-        {/* Decorative floating question marks */}
-        <div className="absolute top-20 left-[8%] animate-float opacity-10">
-          <HelpCircle className="h-10 w-10 text-blue-400" />
-        </div>
-        <div className="absolute top-32 right-[10%] animate-float-slow opacity-[0.07]">
-          <HelpCircle className="h-14 w-14 text-cyan-400" />
-        </div>
-        <div className="absolute bottom-24 left-[20%] animate-float-delay opacity-[0.08]">
-          <HelpCircle className="h-8 w-8 text-blue-400" />
-        </div>
-        <div className="absolute top-44 left-[55%] animate-float opacity-[0.06]">
-          <HelpCircle className="h-12 w-12 text-cyan-400" />
-        </div>
-        <div className="absolute bottom-16 right-[22%] animate-float-slow opacity-[0.09]">
-          <HelpCircle className="h-9 w-9 text-blue-400" />
-        </div>
-        <div className="absolute top-16 left-[40%] animate-float-delay opacity-[0.05]">
-          <HelpCircle className="h-6 w-6 text-cyan-400" />
-        </div>
-        <div className="relative mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24 text-center">
-          <AnimatedSection>
-            <Badge
-              variant="outline"
-              className="mb-6 border-blue-400/30 text-blue-400 bg-blue-400/10 px-4 py-1.5 text-sm"
-            >
-              <HelpCircle className="h-4 w-4 mr-1" />
-              {t('faq.badge')}
-            </Badge>
-            <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-              {t('faq.title')}
-            </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground sm:text-xl">
-              {t('faq.subtitle')}
-            </p>
-
-            {/* Search-like decorative bar */}
-            <div className="mx-auto mt-8 max-w-lg">
-              <div className="flex items-center gap-3 rounded-xl border border-border bg-card/50 px-4 py-3 hover:border-blue-400/30 transition-colors">
-                <Search className="h-5 w-5 text-muted-foreground" />
-                <span className="text-muted-foreground text-sm">
-                  {t('faq.searchPlaceholder')}
-                </span>
-              </div>
-            </div>
-          </AnimatedSection>
+    <div className="bg-background text-foreground">
+      <section className="border-b border-border bg-muted/30">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+          <h1 className="text-balance text-3xl font-bold tracking-tight sm:text-5xl">{t('faq.title')}</h1>
+          <p className="mt-4 max-w-2xl text-lg text-muted-foreground">{t('faq.subtitle')}</p>
+          <div className="relative mt-7 max-w-xl">
+            <Search className="pointer-events-none absolute start-4 top-1/2 size-5 -translate-y-1/2 text-muted-foreground" aria-hidden />
+            <Input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              aria-label={t('faq.searchLabel')}
+              placeholder={t('faq.searchPlaceholder')}
+              className="h-12 bg-background ps-12 text-base"
+            />
+          </div>
         </div>
       </section>
 
-      {/* FAQ Accordion Section */}
-      <section className="mx-auto max-w-3xl px-4 sm:px-6 py-16">
-        <AnimatedSection delay={100}>
-          <Card className="border border-border bg-card/50 backdrop-blur-sm gradient-border overflow-hidden">
-            <CardContent className="p-4 sm:p-6">
-              <Accordion type="single" collapsible className="w-full">
-                {displayItems.map((faq, index) => {
-                  const Icon = faq.icon;
-                  return (
-                    <AnimatedSection key={faq.id} delay={index * 80}>
-                      <AccordionItem
-                        value={faq.id}
-                        className="border-border hover:bg-blue-400/[0.03] transition-colors duration-200 rounded-lg px-2"
-                      >
-                        <AccordionTrigger className="hover:no-underline hover:text-blue-400 transition-colors py-5">
-                          <div className="flex items-center gap-3 text-left">
-                            <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-blue-400/10 shrink-0">
-                              <Icon className="h-4 w-4 text-blue-400" />
-                            </div>
-                            <span className="text-sm sm:text-base font-medium text-foreground">
-                              {faq.question}
-                            </span>
-                          </div>
-                        </AccordionTrigger>
-                        <AccordionContent>
-                          <div className="pl-11 pr-2">
-                            <p className="text-muted-foreground text-sm leading-relaxed">
-                              {faq.answer}
-                            </p>
-                          </div>
-                        </AccordionContent>
-                      </AccordionItem>
-                    </AnimatedSection>
-                  );
-                })}
-              </Accordion>
-            </CardContent>
-          </Card>
-        </AnimatedSection>
-      </section>
-
-      {/* CTA Section */}
-      <AnimatedSection>
-        <section className="mx-auto max-w-5xl px-4 sm:px-6 py-16 sm:py-24">
-          <Card className="border-blue-400/20 bg-gradient-to-br from-blue-500/5 to-blue-500/10 backdrop-blur-sm">
-            <CardContent className="p-8 sm:p-12 text-center">
-              <div className="flex justify-center mb-4">
-                <div className="flex items-center justify-center w-14 h-14 rounded-2xl bg-blue-400/10">
-                  <MessageSquare className="h-7 w-7 text-blue-400" />
-                </div>
-              </div>
-              <h2 className="text-2xl font-bold text-foreground sm:text-3xl mb-3">
-                {t('faq.stillHaveQuestions')}
+      <div className="mx-auto grid max-w-6xl gap-12 px-4 py-12 sm:px-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:py-16">
+        <div className="space-y-12" aria-live="polite">
+          {groups.length === 0 ? <p className="text-muted-foreground">{t('faq.none')}</p> : null}
+          {groups.map((group) => (
+            <section key={group.titleKey} aria-labelledby={group.titleKey}>
+              <h2 id={group.titleKey} className="text-xl font-bold sm:text-2xl">
+                {t(group.titleKey)}
               </h2>
-              <p className="text-muted-foreground text-lg mb-8 max-w-2xl mx-auto">
-                {t('faq.supportTeamHelp')}
-              </p>
+              <Accordion
+                key={needle ? 'search' : 'all'}
+                type="multiple"
+                defaultValue={needle ? group.items.map((item) => item.id) : group.items.slice(0, 1).map((item) => item.id)}
+                className="mt-3 border-t border-border"
+              >
+                {group.items.map((item) => (
+                  <AccordionItem key={item.id} value={item.id} className="border-border">
+                    <AccordionTrigger className="py-4 text-start text-base font-medium hover:text-blue-700 hover:no-underline dark:hover:text-blue-300">
+                      {item.question}
+                    </AccordionTrigger>
+                    <AccordionContent className="max-w-prose pb-5 text-base leading-relaxed text-muted-foreground">{item.answer}</AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
+            </section>
+          ))}
+        </div>
+
+        <aside>
+          <div className="space-y-6 lg:sticky lg:top-24">
+            <div className="rounded-xl border border-blue-600/25 bg-blue-600/5 p-5 dark:border-blue-400/30 dark:bg-blue-400/10">
+              <FramedScreenshot name="timeline" className="mb-5 shadow-none" />
+              <h2 className="text-lg font-semibold">{t('faq.startTitle')}</h2>
+              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t('faq.startBody')}</p>
               <Button
-                onClick={() => navigate('/contact-us')}
-                size="lg"
-                className="bg-blue-500 hover:bg-blue-600 text-white font-semibold px-8 py-6 text-base rounded-xl cursor-pointer"
+                className="mt-4 min-h-11 w-full bg-blue-600 text-white hover:bg-blue-700"
+                onClick={() => goToGetStartedPricing(currentPath, navigate)}
+              >
+                {t('pricing.getStartedNow')}
+                <ArrowRight className="size-4 rtl:rotate-180" aria-hidden />
+              </Button>
+            </div>
+            <div>
+              <h2 className="font-semibold">{t('faq.stillHaveQuestions')}</h2>
+              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t('faq.supportTeamHelp')}</p>
+              <Link
+                href="/contact-us"
+                className="mt-1 inline-flex min-h-11 items-center text-blue-700 underline underline-offset-2 dark:text-blue-300"
               >
                 {t('faq.contactSupportTeam')}
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-            </CardContent>
-          </Card>
-        </section>
-      </AnimatedSection>
+              </Link>
+            </div>
+          </div>
+        </aside>
+      </div>
     </div>
   );
 }

@@ -1,22 +1,12 @@
 'use client';
 
 import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
-import { en } from './locales/en';
-import { es } from './locales/es';
-import { tr } from './locales/tr';
-import { ar } from './locales/ar';
-import { contentPagesEn, contentPagesEs, contentPagesTr, contentPagesAr } from './locales/content-pages';
-import {
-  closedTestingGuideEn,
-  closedTestingGuideEs,
-  closedTestingGuideTr,
-  closedTestingGuideAr,
-} from './locales/closed-testing-guide';
-import { legalPagesEn, legalPagesEs, legalPagesTr, legalPagesAr } from './locales/legal-pages';
-import { seoTranslations } from './seo-translations';
+import en from './dictionaries/en';
+import { isLanguage, localeFromPath, type Language } from './languages';
+import { loadDictionary } from './load-dictionary';
 import { apiFetch } from '@/lib/api';
 
-export type Language = 'en' | 'es' | 'tr' | 'ar';
+export type { Language } from './languages';
 
 interface LanguageContextType {
   language: Language;
@@ -26,12 +16,7 @@ interface LanguageContextType {
   dir: 'rtl' | 'ltr';
 }
 
-const allTranslations: Record<Language, Record<string, string>> = {
-  en: { ...en, ...contentPagesEn, ...legalPagesEn, ...closedTestingGuideEn, ...seoTranslations.en },
-  es: { ...es, ...contentPagesEs, ...legalPagesEs, ...closedTestingGuideEs, ...seoTranslations.es },
-  tr: { ...tr, ...contentPagesTr, ...legalPagesTr, ...closedTestingGuideTr, ...seoTranslations.tr },
-  ar: { ...ar, ...contentPagesAr, ...legalPagesAr, ...closedTestingGuideAr, ...seoTranslations.ar },
-};
+type Dictionaries = Partial<Record<Language, Record<string, string>>>;
 
 const LanguageContext = createContext<LanguageContextType>({
   language: 'en',
@@ -48,19 +33,14 @@ export function useLanguage() {
 function getTranslation(
   lang: Language,
   key: string,
-  overrides: Record<string, Record<string, string>>
+  overrides: Record<string, Record<string, string>>,
+  dictionaries: Dictionaries
 ): string {
   // An empty translation is a choice (nothing to show), so it must not fall through to the key.
   if (overrides[lang]?.[key]) {
     return overrides[lang][key];
   }
-  if (typeof allTranslations[lang]?.[key] === 'string') {
-    return allTranslations[lang][key];
-  }
-  if (typeof allTranslations.en?.[key] === 'string') {
-    return allTranslations.en[key];
-  }
-  return key;
+  return dictionaries[lang]?.[key] ?? en[key] ?? key;
 }
 
 const TRANSLATIONS_CACHE_KEY = 'ft_tr_overrides_v1';
@@ -100,20 +80,46 @@ function writeTranslationsCache(data: Record<string, Record<string, string>>): v
   }
 }
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguageState] = useState<Language>('en');
+interface LanguageProviderProps {
+  children: React.ReactNode;
+  /** Set on the language pages, so the server renders them translated. */
+  initialLanguage?: Language;
+  initialMessages?: Record<string, string>;
+}
+
+export function LanguageProvider({ children, initialLanguage = 'en', initialMessages }: LanguageProviderProps) {
+  const [language, setLanguageState] = useState<Language>(initialLanguage);
   const [overrides, setOverrides] = useState<Record<string, Record<string, string>>>({});
+  const [dictionaries, setDictionaries] = useState<Dictionaries>(
+    initialMessages ? { [initialLanguage]: initialMessages } : {}
+  );
+
+  /** Switches after the text has arrived, so nobody sees half a page in each language. */
+  const activate = useCallback(async (lang: Language) => {
+    if (lang !== 'en') {
+      try {
+        const dictionary = await loadDictionary(lang);
+        setDictionaries((prev) => ({ ...prev, [lang]: dictionary }));
+      } catch {
+        return;
+      }
+    }
+    setLanguageState(lang);
+  }, []);
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem('ft-lang') as Language | null;
-      if (saved && ['en', 'es', 'tr', 'ar'].includes(saved)) {
-        setLanguageState(saved);
+      const pageLanguage = localeFromPath(window.location.pathname);
+      if (pageLanguage) {
+        localStorage.setItem('ft-lang', pageLanguage);
+        return;
       }
+      const saved = localStorage.getItem('ft-lang');
+      if (isLanguage(saved) && saved !== 'en') void activate(saved);
     } catch {
       /* storage can throw in private mode */
     }
-  }, []);
+  }, [activate]);
 
   useEffect(() => {
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
@@ -144,7 +150,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   }, [language]);
 
   const setLanguage = useCallback((lang: Language) => {
-    setLanguageState(lang);
+    void activate(lang);
     try {
       localStorage.setItem('ft-lang', lang);
     } catch {
@@ -162,11 +168,11 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       .catch(() => {
         // Locale files remain the source of truth when API is unavailable
       });
-  }, [overrides]);
+  }, [overrides, activate]);
 
   const t = useCallback((key: string): string => {
-    return getTranslation(language, key, overrides);
-  }, [language, overrides]);
+    return getTranslation(language, key, overrides, dictionaries);
+  }, [language, overrides, dictionaries]);
 
   const isRtl = language === 'ar';
   const dir = isRtl ? 'rtl' : 'ltr';

@@ -185,7 +185,7 @@ export default function ReferralProgramPage() {
             {t('referralProgram.dashboardTitle')}
           </h2>
           <p className="mt-2 text-muted-foreground">
-            {t('referralProgram.dashboardSubtitle')}
+            {t('referralProgram.dashboardSubtitle')} {t('proof.sampleData')}
           </p>
         </div>
 

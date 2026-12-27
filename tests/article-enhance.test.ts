@@ -61,3 +61,13 @@ test('a boxed contents list is removed together with its box', () => {
   );
   assert.equal(html, '<p>Intro</p><h2 id="a">A</h2>');
 });
+
+test('drops the stored quick answer only when the page has its own', () => {
+  const html = '<p>Intro</p><h2>Quick answer</h2><p>Old</p><p>Older</p><h2>Next</h2><p>Kept</p>';
+  const shown = enhanceArticleHtml(html, { title: 'T' }).html;
+  const hidden = enhanceArticleHtml(html, { title: 'T', hasShortAnswer: true });
+  assert.match(shown, /Old/);
+  assert.doesNotMatch(hidden.html, /Old/);
+  assert.match(hidden.html, /Kept/);
+  assert.deepEqual(hidden.toc.map((item) => item.text), ['Next']);
+});

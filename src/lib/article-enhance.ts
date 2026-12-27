@@ -26,6 +26,8 @@ export interface EnhanceArticleOptions {
   redirects?: Record<string, string>;
   /** Enables the screenshots chosen for this article. */
   slug?: string;
+  /** The page already opens with a checked short answer, so the stored one is left out. */
+  hasShortAnswer?: boolean;
 }
 
 const ENTITIES: Record<string, string> = {
@@ -118,6 +120,14 @@ function labelStockExamples(html: string): string {
   );
 }
 
+/** Drops the stored "Quick answer" section, up to the next H2. */
+function removeStoredAnswer(html: string): string {
+  return html.replace(
+    /<h2\b[^>]*>\s*(?:<[^>]+>\s*)*(?:quick answer|short answer|the 60-second answer)\s*(?:<\/[^>]+>\s*)*<\/h2\s*>(?:(?!<h2\b|<\/?(?:div|section|article)\b)[\s\S])*/gi,
+    ''
+  );
+}
+
 function fixLinks(html: string, redirects: Record<string, string>): string {
   return html.replace(
     /(<a\b[^>]*?\shref=)(["'])([^"']*)\2/gi,
@@ -168,6 +178,7 @@ export function enhanceArticleHtml(html: string, options: EnhanceArticleOptions)
   out = normalizeArticleMarkup(out);
   out = removeInventedPractice(out);
   out = fixH1(out, options.title);
+  if (options.hasShortAnswer) out = removeStoredAnswer(out);
   out = labelStockExamples(out);
   out = fixLinks(out, options.redirects ?? {});
   if (options.slug) out = addFigures(out, options.slug);

@@ -5,6 +5,8 @@ import { useRouter } from '@/lib/router';
 import { goToGetStartedPricing } from '@/lib/pricing-navigation';
 import { useLanguage } from '@/lib/i18n/context';
 import { fetchPublicReviews } from '@/lib/reviews-api';
+import { getReviewSource } from '@/lib/review-source';
+import { TRUSTPILOT_SNAPSHOT } from '@/lib/trustpilot';
 import type { Review } from '@/lib/types/review';
 import { ReviewCard } from '@/components/reviews/review-card';
 import { TrustpilotWidget } from '@/components/trustpilot/trustpilot-widget';
@@ -12,7 +14,6 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
-import { Progress } from '@/components/ui/progress';
 import {
   Select,
   SelectContent,
@@ -24,44 +25,26 @@ import {
   Star,
   ArrowRight,
   Trophy,
-  Globe,
   Quote,
   Search,
   X,
-  Users,
 } from 'lucide-react';
 import { AnimatedSection } from '@/components/animated-section';
-
-function StarRating({ rating }: { rating: number }) {
-  return (
-    <div className="flex items-center gap-0.5">
-      {[1, 2, 3, 4, 5].map((star) => (
-        <Star
-          key={star}
-          className={`h-4 w-4 ${
-            star <= rating
-              ? 'fill-yellow-400 text-yellow-400'
-              : 'fill-none text-muted-foreground/30'
-          }`}
-        />
-      ))}
-    </div>
-  );
-}
 
 type StarFilter = 'all' | '5' | '4' | '3';
 type SortOption = 'recent' | 'highest' | 'lowest';
 
-export default function Reviews() {
+export default function Reviews({ initialReviews = [] }: { initialReviews?: Review[] }) {
   const { navigate, currentPath } = useRouter();
   const { t } = useLanguage();
-  const [reviews, setReviews] = useState<Review[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [reviews, setReviews] = useState<Review[]>(initialReviews);
+  const [loading, setLoading] = useState(initialReviews.length === 0);
   const [starFilter, setStarFilter] = useState<StarFilter>('all');
   const [sortOption, setSortOption] = useState<SortOption>('recent');
   const [searchQuery, setSearchQuery] = useState('');
 
   useEffect(() => {
+    if (initialReviews.length > 0) return;
     const loadReviews = async () => {
       try {
         setLoading(true);
@@ -74,23 +57,15 @@ export default function Reviews() {
       }
     };
     loadReviews();
-  }, []);
+  }, [initialReviews.length]);
 
-  // Compute stats from all reviews
-  const stats = useMemo(() => {
-    if (reviews.length === 0) {
-      return { average: 0, total: 0, distribution: { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 } };
+  const sources = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const review of reviews) {
+      const source = getReviewSource(review.link);
+      if (source) counts.set(source, (counts.get(source) ?? 0) + 1);
     }
-    const total = reviews.length;
-    const sum = reviews.reduce((acc, r) => acc + r.rating, 0);
-    const average = sum / total;
-    const distribution: Record<number, number> = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
-    reviews.forEach((r) => {
-      if (r.rating >= 1 && r.rating <= 5) {
-        distribution[r.rating]++;
-      }
-    });
-    return { average: Math.round(average * 10) / 10, total, distribution };
+    return [...counts].sort((a, b) => b[1] - a[1]);
   }, [reviews]);
 
   // Filter and sort reviews
@@ -152,25 +127,6 @@ export default function Reviews() {
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 via-blue-500/5 to-cyan-500/10" />
         <div className="absolute inset-0 hero-grid-pattern opacity-20" />
-        {/* Floating star decorations */}
-        <div className="absolute top-20 left-[8%] animate-float opacity-15">
-          <Star className="h-8 w-8 text-yellow-400 fill-yellow-400/30" />
-        </div>
-        <div className="absolute top-28 right-[12%] animate-float-slow opacity-10">
-          <Star className="h-12 w-12 text-yellow-400 fill-yellow-400/20" />
-        </div>
-        <div className="absolute bottom-24 left-[22%] animate-float-delay opacity-12">
-          <Star className="h-6 w-6 text-yellow-400 fill-yellow-400/25" />
-        </div>
-        <div className="absolute top-40 left-[48%] animate-float opacity-[0.08]">
-          <Star className="h-10 w-10 text-yellow-400 fill-yellow-400/20" />
-        </div>
-        <div className="absolute bottom-16 right-[20%] animate-float-slow opacity-10">
-          <Star className="h-7 w-7 text-yellow-400 fill-yellow-400/25" />
-        </div>
-        <div className="absolute top-14 right-[35%] animate-float-delay opacity-[0.07]">
-          <Star className="h-5 w-5 text-yellow-400 fill-yellow-400/20" />
-        </div>
         <div className="relative mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24 text-center">
           <AnimatedSection>
             <Badge
@@ -181,10 +137,10 @@ export default function Reviews() {
               {t('reviews.trustedByDevelopers')}
             </Badge>
             <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-              {t('reviews.title')}
+              {t('proof.reviewsTitle')}
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground sm:text-xl">
-              {t('reviews.subtitle')}
+              {t('proof.reviewsSubtitle')}
             </p>
             <div className="mx-auto mt-8 flex max-w-md justify-center">
               <TrustpilotWidget className="w-full" align="center" />
@@ -193,96 +149,26 @@ export default function Reviews() {
         </div>
       </section>
 
-      {/* Stats Section with Rating Distribution */}
-      <AnimatedSection>
-        <section className="relative border-y border-border bg-card/50 gradient-bg-section">
-          <div className="mx-auto max-w-5xl px-4 sm:px-6 py-12">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-              {/* Left: Average rating + totals */}
-              <div className="flex items-center gap-6 sm:gap-8">
-                {/* Large average number */}
-                <div className="text-center shrink-0">
-                  <div className="text-5xl sm:text-6xl font-bold text-foreground">
-                    {stats.average}
-                  </div>
-                  <StarRating rating={Math.round(stats.average)} />
-                  <div className="text-sm text-muted-foreground mt-1">
-                    {t('reviews.averageRating')}
-                  </div>
-                </div>
-                {/* Quick stats */}
-                <div className="flex flex-col gap-3">
-                  <div className="flex items-center gap-2">
-                    <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-blue-400/10">
-                      <Star className="h-4 w-4 text-blue-400" />
-                    </div>
-                    <div>
-                      <div className="text-sm font-semibold text-foreground">
-                        {stats.average}/5
-                      </div>
-                      <div className="text-xs text-muted-foreground">
-                        {t('reviews.averageRating')}
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-blue-400/10">
-                      <Users className="h-4 w-4 text-blue-400" />
-                    </div>
-                    <div>
-                      <div className="text-sm font-semibold text-foreground">
-                        {stats.total}
-                      </div>
-                      <div className="text-xs text-muted-foreground">
-                        {t('reviews.totalReviews')}
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-blue-400/10">
-                      <Trophy className="h-4 w-4 text-blue-400" />
-                    </div>
-                    <div>
-                      <div className="text-sm font-semibold text-foreground">15 testers</div>
-                      <div className="text-xs text-muted-foreground">
-                        {t('reviews.appsPublished')}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Right: Rating distribution */}
+      {/* Where the reviews come from */}
+      {sources.length > 0 ? (
+        <section className="border-y border-border bg-muted/40">
+          <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+            <dl className="grid gap-8 text-center sm:grid-cols-2 lg:grid-cols-4">
               <div>
-                <h3 className="text-sm font-medium text-foreground mb-3">
-                  {t('reviews.ratingDistribution')}
-                </h3>
-                <div className="space-y-2">
-                  {[5, 4, 3, 2, 1].map((star) => {
-                    const count = stats.distribution[star] || 0;
-                    const percentage = stats.total > 0 ? Math.round((count / stats.total) * 100) : 0;
-                    return (
-                      <div key={star} className="flex items-center gap-3">
-                        <div className="flex items-center gap-1 shrink-0 w-14">
-                          <span className="text-sm text-foreground font-medium">{star}</span>
-                          <Star className="h-3 w-3 fill-yellow-400 text-yellow-400" />
-                        </div>
-                        <Progress
-                          value={percentage}
-                          className="h-2 flex-1"
-                        />
-                        <span className="text-xs text-muted-foreground w-10 text-right shrink-0">
-                          {percentage}%
-                        </span>
-                      </div>
-                    );
-                  })}
-                </div>
+                <dt className="text-sm text-muted-foreground">Trustpilot</dt>
+                <dd className="mt-1 text-3xl font-bold text-foreground">{TRUSTPILOT_SNAPSHOT.rating}/5</dd>
               </div>
-            </div>
+              {sources.map(([source, count]) => (
+                <div key={source}>
+                  <dt className="text-sm text-muted-foreground">{t('proof.source').replace('{source}', source)}</dt>
+                  <dd className="mt-1 text-3xl font-bold text-foreground">{count}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-muted-foreground">{t('proof.selected')}</p>
           </div>
         </section>
-      </AnimatedSection>
+      ) : null}
 
       {/* Filters & Reviews */}
       <section className="mx-auto max-w-6xl px-4 sm:px-6 py-16">
