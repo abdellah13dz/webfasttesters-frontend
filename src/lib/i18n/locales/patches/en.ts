@@ -52,4 +52,13 @@ export const patchEn: Record<string, string> = {
   'faq.a6': 'Yes. Each app needs its own test and costs $15. Orders of more than 5 apps get 10% off automatically at checkout.',
   'pricing.entVolumeDiscount': '10% off orders of more than 5 apps',
   'croHero.demoCaption': 'The dashboard you use to follow your test. Sample data from our public demo.',
+  'proof.blogStoriesTitle': 'Read the full stories',
+  'proof.blogStoriesNote': 'What developers did during their test, step by step. Google makes the final decision on every app.',
+  'proof.readStory': 'Read the story',
+  'proof.story.first.title': 'A first app, from closed test to Google Play',
+  'proof.story.first.body': 'A solo developer started with 15 testers, released a fix on day 8 and applied for production on day 16.',
+  'proof.story.rejection.title': 'Turned down for production access: what went wrong',
+  'proof.story.rejection.body': 'No app updates, testers who left and short answers led to a rejection. See what to fix before you apply again.',
+  'proof.story.interview.title': 'Interview: why Alex stopped recruiting testers alone',
+  'proof.story.interview.body': 'Five days of asking people brought four testers, and two of them left. Alex, who made PaletteFlow, explains what changed.',
 };

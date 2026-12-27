@@ -461,4 +461,13 @@ export const pl: Record<string, string> = {
   'checklist.item13': 'Złóż wniosek o dostęp produkcyjny z opisem testów',
   'checklist.item14': 'Po akceptacji przenieś przetestowaną wersję do produkcji',
   'croHero.demoCaption': 'Panel, w którym śledzisz test. Przykładowe dane z naszego publicznego dema.',
+  'proof.blogStoriesTitle': 'Przeczytaj całe historie',
+  'proof.blogStoriesNote': 'Co deweloperzy robili podczas testu, krok po kroku. O każdej aplikacji ostatecznie decyduje Google. Historie są po angielsku.',
+  'proof.readStory': 'Przeczytaj historię',
+  'proof.story.first.title': 'Pierwsza aplikacja: od testu zamkniętego do Google Play',
+  'proof.story.first.body': 'Niezależny deweloper zaczął z 15 testerami, 8. dnia wydał poprawkę, a 16. dnia złożył wniosek o dostęp do produkcji.',
+  'proof.story.rejection.title': 'Odmowa dostępu do produkcji: co poszło nie tak',
+  'proof.story.rejection.body': 'Brak aktualizacji, odejścia testerów i krótkie odpowiedzi skończyły się odmową. Zobacz, co poprawić przed kolejnym wnioskiem.',
+  'proof.story.interview.title': 'Wywiad: dlaczego Alex przestał sam szukać testerów',
+  'proof.story.interview.body': 'Pięć dni szukania dało czterech testerów, a dwóch odeszło. Alex, twórca PaletteFlow, opowiada, co się zmieniło.',
 };

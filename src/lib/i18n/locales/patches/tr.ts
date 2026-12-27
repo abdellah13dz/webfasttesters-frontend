@@ -200,4 +200,13 @@ export const patchTr: Record<string, string> = {
   'faq.a6': 'Evet. Her uygulamanın kendi testine ihtiyacı vardır ve 15 $ tutar. 5’ten fazla uygulamalık siparişlerde ödeme sırasında otomatik %10 indirim uygulanır.',
   'pricing.entVolumeDiscount': '5’ten fazla uygulamada %10 indirim',
   'croHero.demoCaption': 'Testinizi takip ettiğiniz panel. Herkese açık demomuzdan örnek veriler.',
+  'proof.blogStoriesTitle': 'Hikâyelerin tamamını okuyun',
+  'proof.blogStoriesNote': 'Geliştiricilerin test boyunca adım adım yaptıkları. Her uygulama için son kararı Google verir. Hikâyeler İngilizcedir.',
+  'proof.readStory': 'Hikâyeyi oku',
+  'proof.story.first.title': 'İlk uygulama: kapalı testten Google Play’e',
+  'proof.story.first.body': 'Bağımsız bir geliştirici 15 test kullanıcısıyla başladı, 8. gün bir düzeltme yayınladı ve 16. gün üretim için başvurdu.',
+  'proof.story.rejection.title': 'Üretim erişimi reddedildi: sorun neydi?',
+  'proof.story.rejection.body': 'Güncelleme yapılmaması, ayrılan test kullanıcıları ve kısa yanıtlar redde yol açtı. Yeniden başvurmadan önce neyi düzeltmeniz gerektiğini görün.',
+  'proof.story.interview.title': 'Röportaj: Alex neden tek başına test kullanıcısı aramayı bıraktı?',
+  'proof.story.interview.body': 'Beş günlük arayış dört test kullanıcısı getirdi, ikisi ayrıldı. PaletteFlow’un geliştiricisi Alex neyin değiştiğini anlatıyor.',
 };

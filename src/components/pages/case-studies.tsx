@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from '@/lib/router';
 import { goToGetStartedPricing } from '@/lib/pricing-navigation';
 import { useLanguage } from '@/lib/i18n/context';
@@ -54,6 +55,13 @@ const dashboardMetrics = [
   { labelKey: 'caseStudies.metricAvgTime', value: '16 days', icon: Clock, color: 'text-blue-500', bg: 'bg-blue-500/10' },
   { labelKey: 'caseStudies.metricAppsPublished', value: '15 testers', icon: TrendingUp, color: 'text-violet-500', bg: 'bg-violet-500/10' },
   { labelKey: 'caseStudies.metricAvgRating', value: '4.3★', icon: Star, color: 'text-yellow-500', bg: 'bg-yellow-500/10' },
+];
+
+/** Stories on the blog. The owner confirmed on 27 December 2026 that they are real and published with consent. */
+const BLOG_STORIES = [
+  { key: 'first', slug: 'case-study-first-app-published-in-16-days-with-fast-testers' },
+  { key: 'rejection', slug: 'case-study-recovering-from-google-play-rejection' },
+  { key: 'interview', slug: 'developer-interview-why-i-chose-professional-testers' },
 ];
 
 // ─── Main component ─────────────────────────────────────────────────────────
@@ -195,6 +203,31 @@ export default function CaseStudies({ initialReviews = [] }: { initialReviews?: 
           </Card>
         </section>
       ) : null}
+
+      {/* ── Stories on the blog ──────────────────────────────────────────── */}
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16" aria-labelledby="blog-stories">
+        <h2 id="blog-stories" className="text-2xl font-bold text-foreground sm:text-3xl">
+          {t('proof.blogStoriesTitle')}
+        </h2>
+        <p className="mt-3 max-w-2xl text-muted-foreground">{t('proof.blogStoriesNote')}</p>
+        <ul className="mt-8 grid gap-4 sm:gap-6 lg:grid-cols-3">
+          {BLOG_STORIES.map((story) => (
+            <li key={story.slug}>
+              <Link
+                href={`/blog/${story.slug}`}
+                className="flex h-full flex-col rounded-xl border border-border bg-card p-6 transition-colors hover:border-blue-500/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+              >
+                <h3 className="text-lg font-semibold leading-snug text-foreground">{t(`proof.story.${story.key}.title`)}</h3>
+                <p className="mt-3 flex-1 leading-relaxed text-muted-foreground">{t(`proof.story.${story.key}.body`)}</p>
+                <span className="mt-5 inline-flex items-center gap-1.5 font-medium text-blue-700 dark:text-blue-300">
+                  {t('proof.readStory')}
+                  <ArrowRight className="size-4" aria-hidden />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       {/* ── More Case Studies ─────────────────────────────────────────────── */}
       <section className="border-t border-border bg-card/50">

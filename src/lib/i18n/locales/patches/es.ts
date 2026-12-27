@@ -200,4 +200,13 @@ export const patchEs: Record<string, string> = {
   'faq.a6': 'Sí. Cada app necesita su propia prueba y cuesta 15 $. Los pedidos de más de 5 apps tienen un 10 % de descuento automático al pagar.',
   'pricing.entVolumeDiscount': '10 % de descuento en pedidos de más de 5 apps',
   'croHero.demoCaption': 'El panel donde sigues tu prueba. Datos de ejemplo de nuestra demo pública.',
+  'proof.blogStoriesTitle': 'Lee las historias completas',
+  'proof.blogStoriesNote': 'Qué hicieron los desarrolladores durante su prueba, paso a paso. Google toma la decisión final sobre cada app. Las historias están en inglés.',
+  'proof.readStory': 'Leer la historia',
+  'proof.story.first.title': 'Una primera app, de la prueba cerrada a Google Play',
+  'proof.story.first.body': 'Un desarrollador independiente empezó con 15 testers, publicó una corrección el día 8 y solicitó producción el día 16.',
+  'proof.story.rejection.title': 'Acceso a producción rechazado: qué salió mal',
+  'proof.story.rejection.body': 'Sin actualizaciones, con testers que se fueron y respuestas breves, Google lo rechazó. Mira qué corregir antes de volver a solicitarlo.',
+  'proof.story.interview.title': 'Entrevista: por qué Alex dejó de buscar testers por su cuenta',
+  'proof.story.interview.body': 'Cinco días pidiendo ayuda dieron cuatro testers, y dos se fueron. Alex, creador de PaletteFlow, explica qué cambió.',
 };
