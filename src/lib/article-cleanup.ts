@@ -60,6 +60,10 @@ const REPLACEMENTS: [string, string][] = [
   ['paying a modest fee to guarantee the tester side', 'paying a modest fee to cover the tester side'],
   ['Market presentation guarantees', 'Market presentation helps ensure'],
   ['Android Android', 'Android'],
+  // First-app story: the owner confirmed Google approved it within 48 hours of the day 16 application.
+  ['moved from closed track initialization to live store distribution in exactly 16 days.', 'went from starting the closed test to applying for production on day 16. Google approved the app within 48 hours.'],
+  ['is submitted with comprehensive testing metrics, resulting in immediate approval.', 'is submitted with details of the test. Google approves it within 48 hours.'],
+  ['reaching the public around day 16.', 'reaching the public within 48 hours of applying on day 16.'],
   // Google: with any account on the device in an app's beta, that app cannot be reviewed until you leave the beta.
   ['you are permitted to leave a review if you choose to join a beta program', 'you can leave the beta program and then write your review'],
   ['You can leave a review for an app even if any account on your device is part of a beta program for that application, provided you wish to write a review.', 'No. If any account on your device is in the app’s beta program, you cannot review that app. You can leave the beta program first and then write your review.'],
