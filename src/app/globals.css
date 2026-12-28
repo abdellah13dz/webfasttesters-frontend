@@ -1216,13 +1216,12 @@ body {
 /* Forward arrows point left where the text runs right to left. */
 .lucide-arrow-right:dir(rtl) { rotate: 180deg; }
 
-/* Home picture: the days fill in once, then stay. */
+/* Hero picture: the 16 days fill in once, then stay. */
 @media (prefers-reduced-motion: no-preference) {
-  .test-coverage-fill { animation: test-coverage-fill 1.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .hero-scene-days { animation: hero-scene-days 1.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
 }
-@keyframes test-coverage-fill {
-  from { clip-path: inset(0 100% 0 0); }
-  to { clip-path: inset(0 0 0 0); }
+@keyframes hero-scene-days {
+  from { inline-size: 0; }
 }
 
 /* Arabic and Hindi marks collide at the tight line height of large Latin headings. */

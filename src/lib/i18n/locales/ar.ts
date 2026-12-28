@@ -187,9 +187,9 @@ export const ar: Record<string, string> = {
 
   'croHero.badge': 'الاختبار المغلق على Google Play',
   'croHero.headlineGet': 'احصل على',
-  'croHero.headlineHighlight1': '15 مختبر Android حقيقي',
-  'croHero.headlineConnector': 'في',
-  'croHero.headlineHighlight2': '~ساعة واحدة',
+  'croHero.headlineHighlight1': '15 مختبرًا حقيقيًا',
+  'croHero.headlineConnector': '',
+  'croHero.headlineHighlight2': '',
   'croHero.subheadlinePrefix': 'أكمل متطلب',
   'croHero.subheadlineHighlight': 'الاختبار المغلق لمدة 14 يوماً',
   'croHero.subheadlineSuffix': '',

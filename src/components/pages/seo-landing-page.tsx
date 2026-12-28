@@ -10,7 +10,7 @@ import { getSeoLandingPage } from '@/lib/seo-landing-pages';
 import { Button } from '@/components/ui/button';
 import { ClosingBand } from '@/components/marketing/closing-band';
 import { FaqColumns } from '@/components/marketing/faq-columns';
-import { TestCoverageVisual } from '@/components/home/test-coverage-visual';
+import { ClosedTestScene } from '@/components/home/closed-test-scene';
 import { StepArt } from '@/components/marketing/step-art';
 import { PriceBoard } from '@/components/marketing/price-board';
 import { ArrowRight } from 'lucide-react';
@@ -163,7 +163,7 @@ export function SeoLandingPage({ config, proof }: SeoLandingPageProps) {
             </li>
           </ul>
           </div>
-          {config.heroArt === 'coverage' ? <TestCoverageVisual /> : null}
+          {config.heroArt === 'coverage' ? <ClosedTestScene /> : null}
           {config.heroArt && config.heroArt !== 'coverage' ? <StepArt name={config.heroArt} large /> : null}
           {config.heroScreenshot ? <FramedScreenshot name={config.heroScreenshot} priority /> : null}
         </div>

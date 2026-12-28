@@ -188,7 +188,7 @@ export const tr: Record<string, string> = {
   'croHero.headlineGet': '~1 Saatte',
   'croHero.headlineHighlight1': '15 Gerçek Android Testçi',
   'croHero.headlineConnector': '',
-  'croHero.headlineHighlight2': 'Edinin',
+  'croHero.headlineHighlight2': '',
   'croHero.subheadlinePrefix': "Google'ın",
   'croHero.subheadlineHighlight': '14 Günlük Kapalı Test',
   'croHero.subheadlineSuffix': '',
