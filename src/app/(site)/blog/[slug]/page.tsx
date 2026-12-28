@@ -6,6 +6,7 @@ import { isHtmlArticleContent } from '@/lib/article-content';
 import { readingMinutes } from '@/lib/article-cleanup';
 import { enhanceArticleHtml } from '@/lib/article-enhance';
 import { getArticleGuide } from '@/lib/article-guides';
+import { ARTICLE_REWRITES } from '@/lib/article-rewrites';
 import { BLOG_CANONICAL_REDIRECTS, getBlogCanonicalRedirect } from '@/lib/blog-canonical-redirects';
 import {
   articleEditedAt,
@@ -63,7 +64,7 @@ export default async function BlogSlugPage({ params }: Props) {
   const allArticles = await fetchPublishedArticleSummaries();
   const relatedArticles = pickRelatedArticles(article, allArticles, 6);
 
-  const content = article.content ?? '';
+  const content = ARTICLE_REWRITES[slug] ?? article.content ?? '';
   const enhanced = isHtmlArticleContent(content)
     ? enhanceArticleHtml(content, { title: article.title, redirects: BLOG_CANONICAL_REDIRECTS, slug, hasShortAnswer: Boolean(getArticleGuide(slug)) })
     : { html: content, toc: [] };

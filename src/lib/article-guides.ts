@@ -186,11 +186,45 @@ const SOURCES = {
   serviceTests: { label: 'Test your service', url: 'https://developer.android.com/training/testing/other-components/services' },
   pseudolocales: { label: 'Test your app with pseudolocales', url: 'https://developer.android.com/guide/topics/resources/pseudolocales' },
   prepare: { label: 'Control when app changes are reviewed and published', url: `${HELP}/9859654` },
+  deadlines: { label: 'Developer Program Deadlines', url: 'https://support.google.com/googleplay/android-developer/table/12921780' },
+  targetApi: { label: 'Target API level requirements', url: `${HELP}/11926878` },
+  accountDeletion: { label: 'Account deletion requirements', url: `${HELP}/13327111` },
+  savingState: { label: 'Save UI states', url: 'https://developer.android.com/topic/libraries/architecture/saving-states' },
+  exactAlarms: { label: 'Exact alarms are denied by default', url: 'https://developer.android.com/about/versions/14/changes/schedule-exact-alarms' },
+  doze: { label: 'Optimize for Doze and App Standby', url: 'https://developer.android.com/training/monitoring-device-state/doze-standby' },
+  permissions: { label: 'Permissions and APIs that access sensitive information', url: `${HELP}/9888170` },
+  functionality: { label: 'Functionality and user experience policy', url: `${HELP}/9898783` },
+  audience: { label: 'Manage target audience and app content settings', url: `${HELP}/9867159` },
+  families: { label: 'Google Play Families policies', url: `${HELP}/9893335` },
 } satisfies Record<string, ArticleSource>;
 
 const CHECKED = '2026-12-26';
 
 const GUIDES: Record<string, ArticleGuide> = {
+  'google-play-policy-changes-developers-should-watch': {
+    answer:
+      'The next Google Play deadline is January 27, 2027. It changes the rules for contacts, location, call log access, foreground services and discounted subscriptions. Memory and code size limits follow on February 15. New phone apps and updates must already target Android 16.',
+    sources: [SOURCES.deadlines, SOURCES.targetApi, SOURCES.accountDeletion, SOURCES.requirement],
+    checked: '2026-12-28',
+  },
+  'productivity-apps-meeting-google-play-testing-rules': {
+    answer:
+      'Test four things first: text that is not saved yet, reminders on a sleeping phone, export and restore, and use with a keyboard on a large screen. On a new personal account, Google also asks for 12 testers opted in for 14 days in a row.',
+    sources: [SOURCES.savingState, SOURCES.exactAlarms, SOURCES.doze, SOURCES.requirement],
+    checked: '2026-12-28',
+  },
+  'testing-utility-apps-play-store-compliance-tips': {
+    answer:
+      'Keep a utility app to the permissions its main feature needs, declare the sensitive ones in Play Console, and promise only what the app really does. Then test it with permissions refused, damaged files, full storage and no internet.',
+    sources: [SOURCES.permissions, SOURCES.functionality, SOURCES.deadlines, SOURCES.requirement],
+    checked: '2026-12-28',
+  },
+  'education-apps-and-google-play-compliance-testing': {
+    answer:
+      'Choose the real age of your learners first, because including children brings in Google’s Families policy. Then check the lessons with someone who knows the subject, collect as little student data as possible, and test shared school devices.',
+    sources: [SOURCES.audience, SOURCES.families, SOURCES.deadlines, SOURCES.requirement],
+    checked: '2026-12-28',
+  },
   'google-play-approval-time': {
     answer:
       'Most Google Play reviews finish within seven days, and Google says some take longer. If you have a new personal account, the bigger wait comes first: 14 days of closed testing, then a separate review of your production access request.',

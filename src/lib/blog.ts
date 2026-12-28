@@ -40,7 +40,22 @@ const CORRECTIONS: Record<string, { title: string; coverImage: string }> = {
   },
 };
 
+/** Articles whose text is replaced by article-rewrites.ts, with a description that fits it. */
+const REWRITTEN: Record<string, string> = {
+  'google-play-policy-changes-developers-should-watch':
+    'Google Play policy deadlines for 2027, who each one affects, and a quick check for your own app. Dates checked against Google’s official page.',
+  'productivity-apps-meeting-google-play-testing-rules':
+    'How to test a notes, task or calendar app: unsaved text, late reminders, exports, keyboards, and a two-week task plan for your closed testers.',
+  'testing-utility-apps-play-store-compliance-tips':
+    'Which permissions a file manager, scanner, cleaner or flashlight app really needs, which claims to avoid, and what to test before Google’s review.',
+  'education-apps-and-google-play-compliance-testing':
+    'Choose the right age group, check lessons and student data, prepare for classrooms, and run a closed test for an education app on Google Play.',
+};
+const REWRITTEN_DATE = '2026-12-28T18:00:00.000Z';
+
 function correctArticle(article: ApiArticle): ApiArticle {
+  const description = REWRITTEN[article.slug];
+  if (description) return { ...article, description, seoDescription: description };
   const fix = CORRECTIONS[article.slug];
   return fix ? { ...article, ...fix, seoTitle: fix.title } : article;
 }
@@ -109,6 +124,7 @@ const BULK_SAVE_END = Date.parse('2026-12-27T00:00:00Z');
 /** When the article was really edited after publication, or null. */
 export function articleEditedAt(article: Pick<ApiArticle, 'slug' | 'createdAt' | 'updatedAt' | 'content'>): string | null {
   const updated = article.updatedAt ? Date.parse(article.updatedAt) : NaN;
+  if (article.slug in REWRITTEN) return REWRITTEN_DATE;
   if (hasMergedSection(article.slug) && !(updated > Date.parse(MERGED_DATE))) return MERGED_DATE;
   if (!Number.isFinite(updated) || updated < BULK_SAVE_END) {
     return article.content && isCleanedArticle(article.content) ? CLEANUP_DATE : null;
