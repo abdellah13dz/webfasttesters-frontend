@@ -154,6 +154,48 @@ export const BLOG_CANONICAL_REDIRECTS: Record<string, string> = {
     '/blog/android-service-testing-servicetestrule',
   'localization-testing-guide-for-android-apps':
     '/blog/multi-language-app-testing',
+
+  // Merged on 28 December 2026 with the owner's approval. Kept sections: article-merged.ts
+  'google-play-closed-testing-guide-how-to-get-12-testers-for-14-days':
+    '/blog/google-play-closed-testing',
+  'google-play-store-submission-guide':
+    '/blog/publish-app-google-play',
+  'how-many-testers-do-you-need-for-google-play':
+    '/blog/need-12-testers-for-google-play-fastest-solution',
+  'best-way-to-find-android-beta-testers-in-2026':
+    '/blog/how-to-find-beta-testers-for-android-apps',
+  'google-play-testing-service-vs-diy':
+    '/blog/paid-testers-vs-free-testers',
+  'professional-testing-services-vs-community-testing':
+    '/blog/paid-testers-vs-free-testers',
+  'fast-testers-vs-manual-tester-recruitment-cost-analysis':
+    '/blog/how-much-does-google-play-closed-testing-cost',
+  'is-buying-google-play-testers-worth-it':
+    '/blog/how-much-does-google-play-closed-testing-cost',
+  'real-testers-vs-fake-testers':
+    '/blog/buy-google-play-testers-is-it-safe',
+  'how-long-does-google-play-closed-testing-take':
+    '/blog/fastest-way-to-get-google-play-production-access',
+  'google-play-testing-for-startups-on-a-deadline':
+    '/blog/startup-guide-launch-android-app-on-play-store-fast',
+  'when-can-you-request-google-play-production-access':
+    '/blog/what-happens-after-14-days-of-closed-testing',
+  'why-google-rejected-my-production-access-request':
+    '/blog/google-play-production-access-rejection-reasons',
+  'google-play-closed-testing-dashboard-metrics-explained':
+    '/blog/how-to-monitor-closed-testing-progress-in-play-console',
+  'google-play-closed-testing-opt-in-link-setup':
+    '/blog/how-to-create-a-closed-testing-track-in-play-console',
+  'preparing-your-app-before-publishing':
+    '/blog/android-app-release-checklist',
+  'first-app-on-google-play-complete-checklist':
+    '/blog/android-app-release-checklist',
+  'multi-language-apps-and-google-play-closed-testing':
+    '/blog/multi-language-app-testing',
+  'coppa-and-kids-apps-on-google-play-store':
+    '/blog/kids-apps-and-google-play-families-policy-testing',
+  'unity-games-and-google-play-14-day-testing-rule':
+    '/blog/testing-android-games-for-google-play-production',
 };
 
 export const BLOG_CANONICAL_REDIRECT_SLUGS = new Set(

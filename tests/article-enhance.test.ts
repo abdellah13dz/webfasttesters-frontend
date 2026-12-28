@@ -71,3 +71,20 @@ test('drops the stored quick answer only when the page has its own', () => {
   assert.match(hidden.html, /Kept/);
   assert.deepEqual(hidden.toc.map((item) => item.text), ['Next']);
 });
+
+test('puts sections from merged articles before the closing sections, once', () => {
+  const stored = '<h2>Quick answer</h2><p>q</p><h2>Body</h2><p>b</p><h2>Key takeaways</h2><p>k</p><h2>Frequently asked questions</h2><p>f</p>';
+  const { html } = enhanceArticleHtml(stored, { title: 'T', slug: 'publish-app-google-play' });
+  const order = ['Quick answer', 'Body', 'Your first submission compared', 'Key takeaways', 'Frequently asked'].map((t) => html.indexOf(t));
+  assert.deepEqual(order, [...order].sort((a, b) => a - b));
+  assert.equal(html.match(/Your first submission compared/g)?.length, 1);
+  assert.doesNotMatch(enhanceArticleHtml(stored, { title: 'T', slug: 'other' }).html, /first submission/);
+});
+
+test('drops links that point to the same page after a merge', () => {
+  const { html } = enhanceArticleHtml(
+    '<p>Text. See <a href="/blog/old">old</a>.</p><p>Read <a href="/blog/old">this</a> and <a href="/blog/b">b</a>.</p><ul><li><a href="/blog/old">Old</a></li><li><a href="/blog/b">B</a></li><li><a href="/blog/b2">B2</a></li></ul>',
+    { title: 'T', slug: 'new', redirects: { old: '/blog/new', b2: '/blog/b' } }
+  );
+  assert.equal(html, '<p>Text.</p><p>Read this and <a href="/blog/b">b</a>.</p><ul><li><a href="/blog/b">B</a></li></ul>');
+});

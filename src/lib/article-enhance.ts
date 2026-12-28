@@ -8,6 +8,7 @@
 
 import { correctClaims, removeInventedPractice, removePadding } from './article-cleanup.ts';
 import { addFigures } from './article-figures.ts';
+import { addMergedSections } from './article-merged.ts';
 import { normalizeArticleMarkup } from './article-normalize.ts';
 
 export interface ArticleTocItem {
@@ -141,6 +142,29 @@ function fixLinks(html: string, redirects: Record<string, string>): string {
   );
 }
 
+/** After a merge, an article can link to itself and lists can hold the same page twice. */
+function dropRepeatedLinks(html: string, slug?: string): string {
+  const self = slug ? `/blog/${slug}` : '';
+  let out = html.replace(/<ul\b[^>]*>(?:(?!<\/?ul\b)[\s\S])*<\/ul\s*>/gi, (list) => {
+    const seen = new Set<string>();
+    return list.replace(
+      /<li\b[^>]*>\s*(?:<strong>\s*)?<a\b[^>]*?\shref="([^"]*)"(?:(?!<\/?li\b)[\s\S])*<\/li\s*>\s*/gi,
+      (item, href: string) => {
+        if (href === self || seen.has(href)) return '';
+        seen.add(href);
+        return item;
+      }
+    );
+  });
+  if (self) {
+    const link = `<a\\b[^>]*?\\shref="${self}"[^>]*>((?:(?!</a>)[\\s\\S])*)</a>`;
+    out = out
+      .replace(new RegExp(`\\s*\\bSee (?:our |the )?${link}\\.`, 'gi'), '')
+      .replace(new RegExp(link, 'gi'), '$1');
+  }
+  return out;
+}
+
 const TOC_SKIP = /^(?:related (?:articles|guides)|continue learning|next steps|topic cluster|sources$)/i;
 
 function addHeadingIds(html: string): EnhancedArticle {
@@ -180,7 +204,9 @@ export function enhanceArticleHtml(html: string, options: EnhanceArticleOptions)
   out = fixH1(out, options.title);
   if (options.hasShortAnswer) out = removeStoredAnswer(out);
   out = labelStockExamples(out);
+  if (options.slug) out = addMergedSections(out, options.slug);
   out = fixLinks(out, options.redirects ?? {});
+  out = dropRepeatedLinks(out, options.slug);
   if (options.slug) out = addFigures(out, options.slug);
   return addHeadingIds(out);
 }

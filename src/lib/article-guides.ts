@@ -555,7 +555,7 @@ const GUIDES: Record<string, ArticleGuide> = {
     sources: [SOURCES.requirement],
     checked: '2026-12-27',
   },
-  'google-play-testing-service-vs-diy': {
+  'paid-testers-vs-free-testers': {
     answer:
       'Recruit testers yourself if you already know 12 or more people who will stay opted in for 14 days in a row. Use a service if you do not, or if starting again after a dropout would cost you more than $15 of your time.',
     diagram: 'rule-vs-service',

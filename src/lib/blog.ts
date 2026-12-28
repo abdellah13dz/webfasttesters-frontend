@@ -1,4 +1,5 @@
 import { CLEANUP_DATE, isCleanedArticle } from '@/lib/article-cleanup';
+import { hasMergedSection, MERGED_DATE } from '@/lib/article-merged';
 import { apiUrl } from '@/lib/api';
 import { BLOG_CANONICAL_REDIRECT_SLUGS } from '@/lib/blog-canonical-redirects';
 import { mergeKeywords } from '@/lib/seo-keywords';
@@ -106,8 +107,9 @@ export interface ApiArticle {
 const BULK_SAVE_END = Date.parse('2026-12-27T00:00:00Z');
 
 /** When the article was really edited after publication, or null. */
-export function articleEditedAt(article: Pick<ApiArticle, 'createdAt' | 'updatedAt' | 'content'>): string | null {
+export function articleEditedAt(article: Pick<ApiArticle, 'slug' | 'createdAt' | 'updatedAt' | 'content'>): string | null {
   const updated = article.updatedAt ? Date.parse(article.updatedAt) : NaN;
+  if (hasMergedSection(article.slug) && !(updated > Date.parse(MERGED_DATE))) return MERGED_DATE;
   if (!Number.isFinite(updated) || updated < BULK_SAVE_END) {
     return article.content && isCleanedArticle(article.content) ? CLEANUP_DATE : null;
   }

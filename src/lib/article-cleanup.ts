@@ -85,6 +85,15 @@ const REPLACEMENTS: [string, string][] = [
   ['containing a minimum of <strong>15 active testers</strong>', 'with at least <strong>12 opted-in testers</strong>'],
   ['THE MANDATORY 20-TESTER RULE', 'THE 12-TESTER RULE'],
   ['your core 20-user testing', 'your core testing'],
+  ['<strong>20 dedicated testers</strong>', '<strong>12 testers</strong>'],
+  ['Recruiting and managing over 20 independent Android users', 'Recruiting and managing 12 or more Android users'],
+  ['Dropping below 20 active opted-in testers mid-way through the track, which resets the continuous 14-day tracking clock.', 'Dropping below 12 opted-in testers. A replacement needs their own 14 days in a row.'],
+  ['Gathering 20 real individuals', 'Gathering 12 or more people'],
+  ['you gain access to 15-20 verified hardware testers', 'you get 15 real testers'],
+  ['<strong>20 unique, opt-in testers</strong>', '<strong>12 opted-in testers</strong>'],
+  ['recruiting 20 distinct users', 'recruiting 12 or more people'],
+  ['finding 20 dedicated Android users', 'finding 12 or more Android users'],
+  ['to 20 real, active Android users', 'to 15 real Android testers'],
 ];
 
 /** Success rates, customer counts and approval promises we have no evidence for. */
