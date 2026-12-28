@@ -93,7 +93,7 @@ export function ReviewWall({
                   />
                 ))}
               </p>
-              <blockquote dir="auto" className="break-words leading-relaxed text-foreground">
+              <blockquote dir="auto" className="whitespace-pre-line break-words leading-relaxed text-foreground">
                 {review.text}
               </blockquote>
               <figcaption className="mt-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm">

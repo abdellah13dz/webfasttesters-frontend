@@ -14,7 +14,7 @@ export const PAGE_UPDATED: Record<string, string> = {
   '/how-it-works': '2026-12-27',
   '/free-testers': '2026-08-24',
   '/android-app-testers': '2026-12-27',
-  '/reviews': '2026-12-27',
+  '/reviews': '2026-12-28',
   '/compare': '2026-12-27',
   '/faq': '2026-12-27',
   '/blog': '2026-12-27',
