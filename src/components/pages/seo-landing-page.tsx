@@ -13,6 +13,8 @@ import { FaqColumns } from '@/components/marketing/faq-columns';
 import { ClosedTestScene } from '@/components/home/closed-test-scene';
 import { StepArt } from '@/components/marketing/step-art';
 import { PriceBoard } from '@/components/marketing/price-board';
+import { SampleReports } from '@/components/marketing/sample-reports';
+import { TestPlanner } from '@/components/marketing/test-planner';
 import { ArrowRight } from 'lucide-react';
 import { AiCitationSummary } from '@/components/ai-citation-summary';
 import { Diagram } from '@/components/article/diagrams';
@@ -174,6 +176,11 @@ export function SeoLandingPage({ config, proof }: SeoLandingPageProps) {
           <PriceBoard title={t('mk.price.title')} subtitle={t('mk.price.subtitle')} onStart={() => startTesting('landing_price')} />
         </section>
       ) : null}
+      {config.sampleReports ? (
+        <div dir={dir} lang={language}>
+          <SampleReports />
+        </div>
+      ) : null}
 
       <div className="mx-auto grid max-w-7xl gap-12 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-16 lg:px-8">
         <article className="min-w-0">
@@ -229,6 +236,12 @@ export function SeoLandingPage({ config, proof }: SeoLandingPageProps) {
           </nav>
         </aside>
       </div>
+
+      {config.planner ? (
+        <div dir={dir} lang={language}>
+          <TestPlanner onStart={() => startTesting('landing_planner')} />
+        </div>
+      ) : null}
 
       <section className="border-t border-border py-14 sm:py-20" aria-labelledby="landing-faq">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

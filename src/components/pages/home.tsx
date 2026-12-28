@@ -13,6 +13,10 @@ import { PriceBoard } from '@/components/marketing/price-board';
 import { ReviewWall, pickWallReviews } from '@/components/marketing/review-wall';
 import { ShareAndSafety } from '@/components/marketing/share-and-safety';
 import { TestedAppsStrip } from '@/components/marketing/tested-apps-strip';
+import { GuideIndex } from '@/components/marketing/guide-index';
+import { OptionTable } from '@/components/marketing/option-table';
+import { SampleReports } from '@/components/marketing/sample-reports';
+import { TestPlanner } from '@/components/marketing/test-planner';
 import { TestJourney } from '@/components/marketing/test-journey';
 import { Button } from '@/components/ui/button';
 import { FastTestersTutorial } from '@/components/video-tutorial/fast-testers-tutorial';
@@ -74,9 +78,16 @@ export default function HomePage({
 
       <TestJourney />
 
+      <TestPlanner
+        onStart={() => {
+          trackCta('home_planner_cta', { cta_location: 'home_planner', destination_type: 'signup' });
+          goToGetStartedPricing(currentPath, navigate, 'home_planner');
+        }}
+      />
+
       <section
         ref={pricingSectionRef as React.RefObject<HTMLElement>}
-        className="border-t border-border/40 bg-muted/40 py-16 sm:py-24"
+        className="border-t border-border/40 py-16 sm:py-24"
       >
         <PriceBoard
           title={t('mk.price.title')}
@@ -111,7 +122,17 @@ export default function HomePage({
         </div>
       </section>
 
+      <SampleReports />
+
       <ShareAndSafety />
+
+      <section className="border-t border-border/40 py-16 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="text-balance text-3xl font-bold tracking-tight sm:text-4xl">{t('closedTestingGuide.c8.title')}</h2>
+          <p className="mb-8 mt-3 max-w-2xl text-lg text-muted-foreground">{t('closedTestingGuide.c8.lead')}</p>
+          <OptionTable />
+        </div>
+      </section>
 
       {reviews.length > 0 ? (
         <section
@@ -129,6 +150,8 @@ export default function HomePage({
       <HomeClosedTestingExplained />
 
       <HomeFaqSection />
+
+      <GuideIndex />
 
       <section className="border-t border-border/40 py-14 sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 md:grid-cols-2 md:gap-16 lg:px-8">

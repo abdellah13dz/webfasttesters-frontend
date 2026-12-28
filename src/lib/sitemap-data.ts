@@ -9,7 +9,7 @@ import { SITE_URL } from '@/lib/site-url';
  * Leave out addresses that redirect or are noindex.
  */
 export const PAGE_UPDATED: Record<string, string> = {
-  '/': '2026-12-27',
+  '/': '2026-12-28',
   '/pricing': '2026-12-27',
   '/how-it-works': '2026-12-27',
   '/free-testers': '2026-08-24',
@@ -19,9 +19,9 @@ export const PAGE_UPDATED: Record<string, string> = {
   '/faq': '2026-12-27',
   '/blog': '2026-12-27',
   '/google-play-12-testers': '2026-12-27',
-  '/google-play-14-day-testing': '2026-12-27',
+  '/google-play-14-day-testing': '2026-12-28',
   '/google-play-personal-developer-account': '2026-12-27',
-  '/google-play-testing-service': '2026-12-27',
+  '/google-play-testing-service': '2026-12-28',
   '/android-closed-testing': '2026-12-27',
   '/resources/google-play-checklist': '2026-08-04',
   '/google-play-production-access-12-testers': '2026-12-27',

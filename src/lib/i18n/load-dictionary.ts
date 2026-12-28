@@ -19,6 +19,7 @@ export async function loadDictionary(language: Exclude<Language, 'en'>): Promise
 const PAGE_NAMESPACES = new Set([
   'banner', 'header', 'footer', 'legal', 'croHero', 'howItWorks', 'pricing', 'seoLanding', 'proof',
   'cookies', 'chat', 'breadcrumbs', 'mobileCta', 'homeTrust', 'trustpilot', 'newsletter', 'common', 'blogArticle',
+  'nav', 'mk', 'heroScene',
 ]);
 
 export async function loadPageMessages(language: Exclude<Language, 'en'>): Promise<Dictionary> {

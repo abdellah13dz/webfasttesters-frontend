@@ -32,6 +32,10 @@ export interface SeoLandingPageConfig {
   heroArt?: 'coverage' | StepArtName;
   /** Price, app counter and what is included, right after the hero. */
   priceBoard?: boolean;
+  /** Sample of the two reports a customer receives. */
+  sampleReports?: boolean;
+  /** Account check and date calculator. */
+  planner?: boolean;
   /** Override default hero CTA (Start Closed Testing → app). */
   heroCta?: { label: string; href: string };
   heroSecondaryCta?: { label: string; href: string };
@@ -163,6 +167,7 @@ The three extra testers and two extra days are a margin, not a Google rule. Afte
 
   'google-play-14-day-testing': {
     slug: 'google-play-14-day-testing',
+    planner: true,
     heroScreenshot: 'timeline',
     screenshot: 'productionRequirements',
     title: 'Google Play 14-Day Closed Testing Requirement',
@@ -333,8 +338,9 @@ We add **15 real testers for 16 days** for $15 per app. You can download feedbac
   'google-play-testing-service': {
     slug: 'google-play-testing-service',
     priceBoard: true,
-    heroArt: 'testers',
-    screenshot: 'reports',
+    heroArt: 'coverage',
+    sampleReports: true,
+    planner: true,
     title: 'Google Play Testing Service: 15 Testers for $15',
     metaDescription:
       'Professional Google Play closed-testing service: 15 real Android testers for 16 days for $15, covering Google’s 12 testers / 14 consecutive days. Google decides production access.',
@@ -365,13 +371,30 @@ All three can meet Google’s rule. If you have 12 reliable people, you do not n
 - **Full QA.** We do not run test plans, automated tests or security audits.
 - **Wear OS-only or Android TV-only apps.** Your app must run on an Android phone or tablet.
 - **Fixing your app or its policy issues.** We report what testers find; the changes are yours.`),
-      section('How it works', `
+      section('What do the testers do?', `
+Each tester is a person with their own Android phone or tablet and their own Google account. During your test they:
+
+- open your opt-in link and accept the invitation
+- install your app from the Play Store, not from an APK file
+- stay opted in and use the app over the 16 days
+- report bugs, confusing screens and suggestions
+
+They do not leave public ratings. Google does not accept store reviews from closed testers, and we do not sell reviews or installs.`),
+      section('How to get 12 testers for Google Play in four steps', `
 1. **Create your account and pay $15.** Checkout is handled by Stripe.
 2. **Submit your app.** Set up your closed test, then add your opt-in link in our dashboard.
 3. **Testers join.** They opt in, install from Google Play and use your app during the 16 days.
 4. **Apply for production.** Download your reports, then apply from Play Console.
 
 New to closed testing? Follow the [setup guide with screenshots](/blog/google-play-closed-testing).`),
+      section('Which apps can you test?', `
+Native Android, Flutter, React Native, Unity and other apps all work the same way for a tester, because they install from the Play Store. Games, business apps and apps in other languages are welcome too.
+
+Check these three points first:
+
+- **Login:** give us a test account if people cannot register by themselves.
+- **Country:** select all countries on your closed testing track. A tester whose Play country is missing cannot install the app.
+- **Price:** closed testers have to buy a paid app. [Ask us](/contact-us) before you order if yours is not free to download.`),
       section('What you need before you start', `
 - A Google Play developer account with your app setup finished
 - A build on the **Closed testing** track, approved by Google
@@ -393,6 +416,7 @@ Google lets you choose your own closed testers, by email list or Google Group, a
 We do not use bots or emulators, and we do not sell installs, ratings or reviews. If a service offers those, avoid it: they can put your developer account at risk.`),
     ],
     faq: [
+      { question: 'Can I buy 12 testers for Google Play?', answer: 'You can pay a service to bring real people to your closed test. Google’s rule counts testers who opted in and stayed for 14 days in a row. We add 15, so you have three more than the minimum.' },
       { question: 'Do you guarantee production access?', answer: 'No, and no service can. We provide the testers and the testing period. Google reviews your app and decides.' },
       { question: 'What if a tester drops out?', answer: 'You start with 15 testers, three more than Google’s minimum, so one or two leaving does not put you below 12.' },
       { question: 'How soon do testers start?', answer: 'Usually within about an hour of submitting a working closed testing link. If your release is still in review, testers can only join after Google approves it.' },

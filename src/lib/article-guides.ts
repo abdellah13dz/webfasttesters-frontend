@@ -75,7 +75,7 @@ const CTA: Record<ArticleTopic, ArticleCtaCopy> = {
   general: {
     title: 'Publishing from a new personal account?',
     body: 'Google may require a closed test with 12 testers for 14 days first. Fast Testers supplies 15 testers for 16 days for $15.',
-    label: 'See the testing service',
+    label: 'See our closed testing service',
     destination: '/google-play-testing-service',
   },
 };
@@ -105,20 +105,20 @@ const NEXT: Record<ArticleTopic, ArticleNextLink[]> = {
     { label: 'Get the closed test done first', href: '/google-play-production-access-12-testers' },
   ],
   requirement: [
-    { label: 'Get 15 testers for $15', href: '/google-play-testing-service' },
+    { label: 'Google Play closed testing service: 15 testers for $15', href: '/google-play-testing-service' },
     { label: 'How the 14 days are counted', href: '/google-play-14-day-testing' },
     { label: 'Does the rule apply to your account?', href: '/google-play-personal-developer-account' },
     { label: 'Who our Android testers are', href: '/android-app-testers' },
   ],
   setup: [
-    { label: 'Get 15 testers for $15', href: '/google-play-testing-service' },
+    { label: 'Google Play closed testing service: 15 testers for $15', href: '/google-play-testing-service' },
     { label: 'What Google asks after the test', href: '/google-play-production-access-questions' },
     { label: 'Set up your closed test, step by step', href: '/google-play-setup-guide' },
     { label: 'Internal, closed or open testing?', href: '/android-closed-testing' },
   ],
   production: [
     { label: 'Production access questions and notes template', href: '/google-play-production-access-questions' },
-    { label: 'Get 15 testers for $15', href: '/google-play-testing-service' },
+    { label: 'Google Play closed testing service: 15 testers for $15', href: '/google-play-testing-service' },
     { label: 'Apps that finished their test with us', href: '/tested-apps' },
   ],
   service: [
@@ -129,12 +129,12 @@ const NEXT: Record<ArticleTopic, ArticleNextLink[]> = {
   ],
   internal: [
     { label: 'The 12 testers rule', href: '/google-play-12-testers' },
-    { label: 'Get 15 testers for $15', href: '/google-play-testing-service' },
+    { label: 'Google Play closed testing service: 15 testers for $15', href: '/google-play-testing-service' },
     { label: 'Internal, closed or open testing?', href: '/android-closed-testing' },
   ],
   general: [
     { label: 'Does the 12 testers rule apply to you?', href: '/google-play-personal-developer-account' },
-    { label: 'Get 15 testers for $15', href: '/google-play-testing-service' },
+    { label: 'Google Play closed testing service: 15 testers for $15', href: '/google-play-testing-service' },
     { label: 'Set up your closed test, step by step', href: '/google-play-setup-guide' },
     { label: 'Who our Android testers are', href: '/android-app-testers' },
   ],

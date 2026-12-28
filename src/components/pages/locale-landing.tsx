@@ -5,6 +5,9 @@ import { ArrowRight, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { FramedScreenshot } from '@/components/article/framed-screenshot';
+import { ClosedTestScene } from '@/components/home/closed-test-scene';
+import { SampleReports } from '@/components/marketing/sample-reports';
+import { TestPlanner } from '@/components/marketing/test-planner';
 import { useAnalytics } from '@/lib/analytics';
 import { useLanguage } from '@/lib/i18n/context';
 import type { LocaleLanding } from '@/lib/locale-landing';
@@ -63,7 +66,7 @@ export function LocaleLandingPage({ content, proof }: { content: LocaleLanding; 
               </li>
             </ul>
           </div>
-          <FramedScreenshot name="timeline" priority />
+          <ClosedTestScene />
         </div>
       </section>
 
@@ -99,7 +102,14 @@ export function LocaleLandingPage({ content, proof }: { content: LocaleLanding; 
         </dl>
       </section>
 
-      <section className="border-y border-border bg-muted/40">
+      <TestPlanner
+        onStart={() => {
+          trackCta('hero_cta', { cta_location: 'locale_planner', destination_type: 'signup' }, 'signup_click');
+          goToGetStartedPricing(currentPath, navigate, 'locale_planner');
+        }}
+      />
+
+      <section className="border-t border-border">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           <h2 className="text-2xl font-bold sm:text-3xl">{t('howItWorks.title')}</h2>
           <ol className="mt-8 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
@@ -139,7 +149,9 @@ export function LocaleLandingPage({ content, proof }: { content: LocaleLanding; 
         </div>
       </section>
 
-      <section className="border-t border-border">
+      <SampleReports />
+
+      <section>
         <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           <h2 className="text-2xl font-bold sm:text-3xl">{content.compareTitle}</h2>
           <div className="mt-6 overflow-x-auto rounded-xl border border-border">
