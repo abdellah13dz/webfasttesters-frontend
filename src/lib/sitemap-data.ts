@@ -9,7 +9,7 @@ import { SITE_URL } from '@/lib/site-url';
  * Leave out addresses that redirect or are noindex.
  */
 export const PAGE_UPDATED: Record<string, string> = {
-  '/': '2026-12-28',
+  '/': '2026-12-29',
   '/pricing': '2026-12-27',
   '/how-it-works': '2026-12-27',
   '/free-testers': '2026-08-24',

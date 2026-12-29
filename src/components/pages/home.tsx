@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { CroHero } from '@/components/home/cro-hero';
 import { HeroDecorBackground } from '@/components/home/hero-video-embed';
@@ -10,7 +10,7 @@ import { HomeTrustBar } from '@/components/home/home-trust-bar';
 import { LiveDemoDashboard } from '@/components/live-demo-dashboard';
 import { ClosingBand } from '@/components/marketing/closing-band';
 import { PriceBoard } from '@/components/marketing/price-board';
-import { ReviewWall, pickWallReviews } from '@/components/marketing/review-wall';
+import { ReviewWall } from '@/components/marketing/review-wall';
 import { ShareAndSafety } from '@/components/marketing/share-and-safety';
 import { TestedAppsStrip } from '@/components/marketing/tested-apps-strip';
 import { GuideIndex } from '@/components/marketing/guide-index';
@@ -25,7 +25,6 @@ import { useAnalytics } from '@/lib/analytics';
 import { APP_DEMO_URL } from '@/lib/app-urls';
 import { useLanguage } from '@/lib/i18n/context';
 import { goToGetStartedPricing, usePricingSectionScroll } from '@/lib/pricing-navigation';
-import { fetchPublicReviews } from '@/lib/reviews-api';
 import { useRouter } from '@/lib/router';
 import type { TestedApp } from '@/lib/tested-apps';
 import type { Review } from '@/lib/types/review';
@@ -36,30 +35,20 @@ const OTHER_WAYS = [
 ];
 
 export default function HomePage({
-  initialReviews = [],
+  reviews = [],
   apps = [],
   appCount = 0,
 }: {
-  initialReviews?: Review[];
+  reviews?: Review[];
   apps?: TestedApp[];
   appCount?: number;
 }) {
   const { navigate, currentPath } = useRouter();
   const { t } = useLanguage();
   const { trackCta } = useAnalytics();
-  const [reviews, setReviews] = useState<Review[]>(() => pickWallReviews(initialReviews));
   const pricingSectionRef = useSectionViewTracking('view_pricing', '/');
   const reviewsSectionRef = useSectionViewTracking('reviews_view', '/');
   usePricingSectionScroll('home');
-
-  useEffect(() => {
-    if (initialReviews.length > 0) return;
-    fetchPublicReviews({ limit: 30 })
-      .then((all) => setReviews(pickWallReviews(all)))
-      .catch(() => {
-        // The section stays hidden when reviews cannot be loaded.
-      });
-  }, [initialReviews.length]);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -139,7 +128,7 @@ export default function HomePage({
           ref={reviewsSectionRef as React.RefObject<HTMLElement>}
           className="border-t border-border/40 bg-muted/40 py-16 sm:py-24"
         >
-          <ReviewWall reviews={reviews} />
+          <ReviewWall reviews={reviews} lead={t('proof.selected')} />
         </section>
       ) : null}
 

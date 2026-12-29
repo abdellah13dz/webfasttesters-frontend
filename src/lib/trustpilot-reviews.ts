@@ -1,3 +1,4 @@
+import { getReviewSource } from '@/lib/review-source';
 import type { Review } from '@/lib/types/review';
 
 const REVIEW_URL = 'https://www.trustpilot.com/reviews/';
@@ -40,4 +41,11 @@ export const TRUSTPILOT_REVIEWS: Review[] = FIVE_STAR.map(([id, date, author, te
 export function withTrustpilotReviews(reviews: Review[]): Review[] {
   const known = new Set(TRUSTPILOT_REVIEWS.map(({ author, text }) => author + text));
   return [...TRUSTPILOT_REVIEWS, ...reviews.filter(({ author, text }) => !known.has(author + text))];
+}
+
+/** The five-star reviews left on Trustpilot, for the home page. */
+export function onlyTrustpilotReviews(reviews: Review[]): Review[] {
+  return withTrustpilotReviews(reviews).filter(
+    ({ link, rating }) => rating === 5 && getReviewSource(link) === 'Trustpilot',
+  );
 }

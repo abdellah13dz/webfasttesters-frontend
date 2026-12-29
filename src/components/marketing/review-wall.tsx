@@ -19,14 +19,6 @@ const PLATFORMS = [
   },
 ];
 
-/** Reviews a reader can check: every one links to the site it was left on. */
-export function pickWallReviews(reviews: Review[], limit = 6): Review[] {
-  return reviews
-    .filter((review) => getReviewSource(review.link) && review.text.length < 320)
-    .sort((a, b) => Number(b.featured) - Number(a.featured) || Number(Boolean(b.appLink)) - Number(Boolean(a.appLink)))
-    .slice(0, limit);
-}
-
 export function ReviewWall({
   reviews,
   title,
